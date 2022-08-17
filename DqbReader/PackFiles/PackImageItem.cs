@@ -1,9 +1,9 @@
 ﻿using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
-namespace DqbPackRead
+namespace DqbReader.PackFiles
 	{
-	internal class ImageItem : Item
+	public class PackImageItem : PackItem
 		{
 		public Int32 Width { get; }
 		public Int32 Height { get; }
@@ -14,8 +14,8 @@ namespace DqbPackRead
 
 		protected override Int32 DataOffset => base.DataOffset + 4;
 
-		public ImageItem(Pack pack, Int32 offset, Int32 width, Int32 height)
-			: base(pack, offset, ItemType.Image)
+		public PackImageItem(PackFile pack, Int32 offset, Int32 width, Int32 height)
+			: base(pack, offset, PackItemType.Image)
 			{
 			Width = width;
 			Height = height;
@@ -30,15 +30,15 @@ namespace DqbPackRead
 			var Img = new Image<A8>(Width, Height);
 
 			Img.ProcessPixelRows(p =>
-			{
-				for(var y = 0; y<Height; y++)
+				{
+				for (var y = 0; y < Height; y++)
 					{
 					var r = p.GetRowSpan(y);
 
 					for (var x = 0; x < Width; x++)
 						r[x] = new A8(OutputData[y * Width + x]);
 					}
-			});
+				});
 
 			Img.Save(outputFile);
 			}
@@ -50,7 +50,7 @@ namespace DqbPackRead
 			var Img = new Image<Rgba32>(Width, Height);
 
 			Img.ProcessPixelRows(p =>
-			{
+				{
 				for (var y = 0; y < Height; y++)
 					{
 					var r = p.GetRowSpan(y);
@@ -71,7 +71,7 @@ namespace DqbPackRead
 							}
 						}
 					}
-			});
+				});
 
 			Img.Save(outputFile);
 			}
