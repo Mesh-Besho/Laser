@@ -1,3 +1,11 @@
-﻿
-using var game = new Laser.Game1();
-game.Run();
+﻿namespace Laser
+	{
+	public static class Program
+		{
+		public static void Main()
+			{
+			using var game = new LaserGame();
+			game.Run();
+			}
+		}
+	}

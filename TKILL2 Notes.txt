@@ -1,0 +1,64 @@
+MG Bullets HUD
+
+From	To						Color
+4, 14 	5 + MaxBullets, 18		Black
+5, 15 	4 + Bullets, 17			(45 - (Bullets / 12))
+
+
+
+Shields HUD
+
+From			To								Color
+4, 186 - 6		5 + MaxHealth / 10, 186 - 2		Black
+5, 185 - 5		4 + Health / 10, 186 - 3		(45 - (Health / 120))
+
+
+
+Text HUD
+
+160 - ((LEN(Text) / 2) * 8), 96
+
+
+
+Missile HUD Overlay
+
+Full screen color 27, 3 frame pattern On Off On
+
+
+Score HUD
+
+(316 - (LEN(Score) * 8), 4
+
+
+
+Targets:
+
+HARD hp += 4, THEN score hp * 100
+MED	hp = 2, THEN score hp * 100
+EASY score hp * 100
+
+SPECIAL 1  hp 1
+SPECIAL 2  hp 2
+SPECIAL 3  hp 7
+
+
+Lasers:
+
+ALL score = 5000
+
+RED hurts 100, chargeup 64, hp 3
+BLUE hurts 300, chargup 64, hp 5
+GREEN hurts 30, chargeup 20, hp 20
+
+
+RED/BLUE:
+	IF Charge > MaxCharge-3
+		FOR k from (Charge - 60) * 75 - 75  to  (charge - 60) * 75 - 20
+			Ellipse x, y, k, k
+		
+GREEN:
+	IF Charge > MaxCharge-10
+		FOR l from (Charge * 20)  to  (charge * 22)
+			Ellipse x, y, k - 50, k - 50
+
+

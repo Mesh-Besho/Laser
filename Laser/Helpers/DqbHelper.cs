@@ -1,0 +1,56 @@
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using DqbReader;
+
+namespace Laser
+	{
+	internal static class DqbHelper
+		{
+		public static SpriteFont LoadDqbFont(GraphicsDevice device, String filePath)
+			{
+			var File = new DqbFont(filePath);
+
+			var Pixels = new Color[128 * 128];
+			var Characters = new List<Char>();
+			var Bounds = new List<Rectangle>();
+			var Cropping = new List<Rectangle>();
+			var Kerning = new List<Vector3>();
+
+			for (var i = 0; i<256;i++)
+				{
+				var SlotX = i % 16;
+				var SlotY = i / 16;
+
+				var Glyph = File.Glyphs[i];
+				var Width = File.Widths[i];
+
+				for (var y = 0; y < File.Height; y++)
+					for (var x = 0; x < Width; x++)
+						{
+						var Yes = (Glyph[y] & (Byte)(1 << (7-x))) > 0;
+						var Px = (SlotX * 8) + x;
+						var Py = (SlotY * 8) + y;
+						var O = (Py * 128) + Px;
+						Pixels[O] = Yes ? Color.White : Color.Transparent;
+
+						Console.WriteLine($"Char {i}:   Grid: {SlotX},{SlotY}   Pixel: {Px},{Py} ({O}) = {Yes}");
+						}
+
+				Characters.Add((Char)i);
+				Bounds.Add(new Rectangle(SlotX * 8, SlotY * 8, Width, File.Height));
+				Cropping.Add(new Rectangle());
+				Kerning.Add(new Vector3(0, Width, 0));
+				}
+
+			var Tex = new Texture2D(device, 128, 128);
+			Tex.SetData(Pixels);
+
+			using (var f = System.IO.File.OpenWrite(filePath + ".png"))
+				Tex.SaveAsPng(f, 128, 128);
+
+			return new SpriteFont(Tex, Bounds, Cropping, Characters, 8, 0, Kerning, '?');
+			}
+		}
+	}

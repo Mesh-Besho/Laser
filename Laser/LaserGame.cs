@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace Laser
 	{
-	public class Game1 : Game
+	public class LaserGame : Game
 		{
 		private GraphicsDeviceManager _graphics;
 		private SpriteBatch _SpriteBatch;
@@ -17,15 +17,19 @@ namespace Laser
 
 		private SpriteFont _systemFont;
 
-		Queue<CodeBlock> _Blocks = new Queue<CodeBlock>();
-
-		public Game1()
+		private Queue<CodeBlock> _Blocks = new Queue<CodeBlock>();
+		private CodeBlock _CurrentBlock;
+		
+		public LaserGame()
 			{
+			Content.RootDirectory = "Content";
+
 			_graphics = new GraphicsDeviceManager(this);
+			_graphics.PreferredBackBufferWidth = 320 * 3;
+			_graphics.PreferredBackBufferHeight = 200 * 3;
+			_graphics.ApplyChanges();
 
 			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / 30d);
-
-			Content.RootDirectory = "Content";
 			IsMouseVisible = true;
 			}
 
@@ -34,11 +38,11 @@ namespace Laser
 			_Target = new RenderTarget2D(GraphicsDevice, 320, 200);
 			_SpriteBatch = new SpriteBatch(GraphicsDevice);
 
-			Window.AllowUserResizing = true;
 			Window.Title = "LASER";
 
-			_Blocks.Enqueue(new BlackPauseCodeBlack(TimeSpan.FromSeconds(1)));
-			_Blocks.Enqueue(new LogoCodeBlock(Content));
+			_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
+			_Blocks.Enqueue(new LogoCodeBlock(this));
+			_Blocks.Enqueue(new LevelBlock(this, 0));
 
 			base.Initialize();
 			}
@@ -50,27 +54,36 @@ namespace Laser
 
 		protected override void Update(GameTime gameTime)
 			{
-			CodeBlock CurrentCode = null;
+			var Block = GetCurrentBlock();
 
-			while(_Blocks.Count > 0)
-				{
-				CurrentCode = _Blocks.Peek();
-
-				if (!CurrentCode.IsFinished)
-					break;
-
-				_Blocks.Dequeue();
-				}
-
-			if(CurrentCode == null)
+			if (Block == null)
 				{
 				Exit();
 				return;
 				}
 
-			CurrentCode.Update(gameTime);
+			Block.Update(gameTime);
 
 			base.Update(gameTime);
+			}
+
+		private CodeBlock GetCurrentBlock()
+			{
+			var IsNewBlock = false;
+
+			while (_CurrentBlock == null || _CurrentBlock.IsFinished)
+				{
+				_CurrentBlock = _Blocks.Dequeue();
+				IsNewBlock = true;
+				}
+
+			if (_CurrentBlock != null && IsNewBlock)
+				{
+				// Apply settings
+				IsMouseVisible = _CurrentBlock.ShowMouse;
+				}
+
+			return _CurrentBlock;
 			}
 
 		protected override void Draw(GameTime gameTime)
@@ -78,12 +91,8 @@ namespace Laser
 			GraphicsDevice.SetRenderTarget(_Target);
 
 			_SpriteBatch.Begin();
-
-			if(_Blocks.Count > 0)
-				_Blocks.Peek().Draw(GraphicsDevice, _SpriteBatch, gameTime);
-			
+			_CurrentBlock?.Draw(GraphicsDevice, _SpriteBatch, gameTime);
 			_SpriteBatch.End();
-
 
 			GraphicsDevice.SetRenderTarget(null);
 
