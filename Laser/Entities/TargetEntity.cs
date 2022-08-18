@@ -1,4 +1,5 @@
 ﻿using Laser.Helpers;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 
@@ -25,6 +26,12 @@ namespace Laser.Entities
 			Sprite = new Sprite(Manager.Content.Load<Texture2D>("Target"));
 			Sprite.SetOriginCenter();
 			Position = level.GetStartPosition(instruction.Offset, Sprite);
+			}
+
+		internal Boolean HitTest(Vector2 mousePosition)
+			{
+			var Bounds = new Rectangle((Position - Sprite.Origin).ToPoint(), Sprite.Size.ToPoint());
+			return Bounds.Contains(mousePosition.ToPoint());
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

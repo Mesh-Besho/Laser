@@ -4,9 +4,11 @@ using Laser.Levels;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Laser
 	{
@@ -16,7 +18,8 @@ namespace Laser
 		public MovementDirection Movement { get; private set; }
 
 		private ContentManager _Content;
-		private SpriteFont _Font;
+		private MouseCrosshairEntity _Mouse;
+		private WeaponEntity _Weapon;
 
 		private Texture2D _Background;
 		private Texture2D _Foreground;
@@ -45,8 +48,10 @@ namespace Laser
 			LevelNumber = levelNumber;
 			_Background = game.Content.Load<Texture2D>("Extracted07");
 			_Foreground = game.Content.Load<Texture2D>($"Levels\\l{levelNumber}back");
-
-			_Font = DqbHelper.LoadDqbFont(game.GraphicsDevice, Path.Combine(game.Content.RootDirectory, "HiTech.fnt"));
+			
+			AddEntity(_Mouse = new MouseCrosshairEntity(this));
+			//AddEntity(_Weapon = new BasicWeaponEntity(this));
+			AddEntity(_Weapon = new MachineGunWeaponEntity(this));
 
 			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"l{levelNumber}.lvl");
 			_Script = new LevelScript(_ScriptPath);
@@ -63,17 +68,15 @@ namespace Laser
 		
 		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
 
+		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
+
 		#endregion
 
-		private void AddEntity(Entity entity)
-			{ 
-			_Entities.Add(entity);
-			}
+		private void AddEntity(Entity entity) => _Entities.Add(entity);
 
-		private void DestroyEntity(Entity entity)
-			{
-			_Entities.Remove(entity);
-			}
+		private void DestroyEntity(Entity entity) => _Entities.Remove(entity);
+
+		public T[] GetEntities<T>() where T : Entity => _Entities.OfType<T>().ToArray();
 
 		internal override void Update(GameTime gameTime)
 			{
@@ -162,7 +165,6 @@ namespace Laser
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
-
 			var ViewSize = graphicsDevice.Viewport.Bounds.Size;
 
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);
@@ -175,8 +177,8 @@ namespace Laser
 
 			if (_Text != null)
 				{
-				var TextSize = _Font.MeasureString(_Text.Text);
-				Print3d(spriteBatch, _Font, _Text.Text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), ColorHelper.GetCgaColor(_Text.Color));
+				var TextSize = Game.GameFont.MeasureString(_Text.Text);
+				Print3d(spriteBatch, Game.GameFont, _Text.Text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), ColorHelper.GetCgaColor(_Text.Color));
 				}
 			}
 

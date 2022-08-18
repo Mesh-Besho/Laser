@@ -20,12 +20,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Remove="Content\HITECH.FNT" />
+    <None Remove="Content\LASER.LDT" />
     <None Remove="Icon.ico" />
     <None Remove="Icon.bmp" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\HITECH.FNT">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Content\LASER.LDT">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>

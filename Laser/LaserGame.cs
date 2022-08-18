@@ -1,21 +1,30 @@
-﻿using Microsoft.Xna.Framework;
+﻿using DqbReader.PackFiles;
+using Laser.Helpers;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Laser
 	{
-	public class LaserGame : Game
+	internal class LaserGame : Game
 		{
 		private GraphicsDeviceManager _graphics;
 		private SpriteBatch _SpriteBatch;
 		private RenderTarget2D _Target;
+		
+		public SpriteFont SystemFont { get; private set; }
+		public SpriteFont GameFont { get; private set; }
+		public Texture2D Pixel { get; private set; }
 
 		private FrameCounter _frameCounter = new FrameCounter();
 
-		private SpriteFont _systemFont;
+		internal GameOptions Options { get; }
+		internal MouseState MouseInfo { get; private set; }
+		internal Vector2 MousePosition { get; private set; }
 
 		private Queue<CodeBlock> _Blocks = new Queue<CodeBlock>();
 		private CodeBlock _CurrentBlock;
@@ -31,6 +40,8 @@ namespace Laser
 
 			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / 30d);
 			IsMouseVisible = true;
+
+			Options = new GameOptions();
 			}
 
 		protected override void Initialize()
@@ -40,16 +51,28 @@ namespace Laser
 
 			Window.Title = "LASER";
 
-			_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
-			_Blocks.Enqueue(new LogoCodeBlock(this));
-			_Blocks.Enqueue(new LevelBlock(this, 0));
+			//_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
+			//_Blocks.Enqueue(new LogoCodeBlock(this));
+			_Blocks.Enqueue(new LevelBlock(this, 2));
 
 			base.Initialize();
 			}
 
 		protected override void LoadContent()
 			{
-			_systemFont = Content.Load<SpriteFont>("SystemFont");
+			SystemFont = Content.Load<SpriteFont>("SystemFont");
+			GameFont = DqbHelper.LoadDqbFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "HiTech.fnt"));
+
+			using (var pack = PackFile.Open(Path.Combine(Content.RootDirectory, "Laser.ldt")))
+				{
+				var VgaPalette = pack.Contents.OfType<PackPaletteItem>().First().GetValue();
+				ColorHelper.Initialize(VgaPalette);
+				}
+
+			Pixel = new Texture2D(GraphicsDevice, 1, 1);
+			Pixel.SetData(new[] { Color.White });
+
+			DrawHelper.Initialize(Pixel);
 			}
 
 		protected override void Update(GameTime gameTime)
@@ -62,6 +85,9 @@ namespace Laser
 				return;
 				}
 
+			MouseInfo = Mouse.GetState();
+			MousePosition = ScreenToGame(MouseInfo.Position).ToVector2();
+
 			Block.Update(gameTime);
 
 			base.Update(gameTime);
@@ -73,14 +99,20 @@ namespace Laser
 
 			while (_CurrentBlock == null || _CurrentBlock.IsFinished)
 				{
-				_CurrentBlock = _Blocks.Dequeue();
+				if (!_Blocks.TryDequeue(out var block))
+					{
+					_CurrentBlock = null;
+					break;
+					}
+
+				_CurrentBlock = block;
 				IsNewBlock = true;
 				}
 
 			if (_CurrentBlock != null && IsNewBlock)
 				{
 				// Apply settings
-				IsMouseVisible = _CurrentBlock.ShowMouse;
+				IsMouseVisible = _CurrentBlock?.ShowMouse ?? true;
 				}
 
 			return _CurrentBlock;
@@ -103,11 +135,21 @@ namespace Laser
 			var deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
 			_frameCounter.Update(deltaTime);
 			var fps = string.Format("FPS: {0}", _frameCounter.AverageFramesPerSecond);
-			_SpriteBatch.DrawString(_systemFont, fps, new Vector2(1, 1), Color.Wheat);
-			
+			_SpriteBatch.DrawString(SystemFont, fps, new Vector2(1, 1), Color.Wheat);
+
+			var Ms = Mouse.GetState().Position;
+			_SpriteBatch.DrawString(SystemFont, ScreenToGame(Ms).ToString(), new Vector2(1, 16), Color.Wheat);
+
 			_SpriteBatch.End();
 
 			base.Draw(gameTime);
+			}
+
+		internal Point ScreenToGame(Point position)
+			{
+			var X = (Int32)(((Single)position.X / Window.ClientBounds.Width) * 320f);
+			var Y = (Int32)(((Single)position.Y / Window.ClientBounds.Height) * 200f);
+			return new Point(X, Y);
 			}
 		}
 

@@ -7,7 +7,6 @@ namespace Laser
 	internal class StarfieldBitmapBlock : CodeBlock
 		{
 		private Double _ElapsedSeconds = 0;
-		private Texture2D _Pixel;
 
 		public Texture2D Foreground { get; set; }
 		public TimeSpan FadeInTime { get; set; }
@@ -28,9 +27,6 @@ namespace Laser
 			: this(game)
 			{
 			Foreground = game.Content.Load<Texture2D>(bitmapName);
-
-			_Pixel = new Texture2D(game.GraphicsDevice, 1, 1);
-			_Pixel.SetData(new[] { Color.White });
 
 			_Stars = new Vector2[320];
 
@@ -86,7 +82,7 @@ namespace Laser
 			graphicsDevice.Clear(Color.Black);
 
 			for (var starIndex = 0; starIndex < _Stars.Length; starIndex++)
-				spriteBatch.Draw(_Pixel, _Stars[starIndex], BrightMix);
+				spriteBatch.Draw(Game.Pixel, _Stars[starIndex], BrightMix);
 
 			spriteBatch.Draw(Foreground, graphicsDevice.Viewport.Bounds, BrightMix);
 			}

@@ -17,5 +17,7 @@ namespace Laser.Entities
 		internal abstract void Update();
 
 		internal virtual void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch) { }
+
+		public void Finish() => Manager.DestroyEntity(this);
 		}
 	}

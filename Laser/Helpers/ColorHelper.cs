@@ -1,13 +1,20 @@
-﻿using Microsoft.Xna.Framework;
+﻿using DqbReader;
+using Microsoft.Xna.Framework;
 using System;
+using System.Linq;
 
 namespace Laser.Helpers
 	{
 	internal static class ColorHelper
 		{
 		private static Color[] _CgaColors;
+		private static Color[] _VgaColors;
+		
+		internal static Color GetCgaColor(Int32 color) => _CgaColors[color];
 
-		static ColorHelper()
+		internal static Color GetVgaColor(Int32 color) => _VgaColors[color];
+
+		internal static void Initialize(DqbPalette vgaPalette)
 			{
 			_CgaColors = new[]
 				{
@@ -28,8 +35,10 @@ namespace Laser.Helpers
 				new Color(0xFF, 0xFF, 0x55), // 14
 				new Color(0xFF, 0xFF, 0xFF)  // 15
 				};
-			}
 
-		internal static Color GetCgaColor(Int32 color) => _CgaColors[color];
+			_VgaColors = vgaPalette.Colors
+				.Select(c => new Color(c.R, c.G, c.B))
+				.ToArray();
+			}
 		}
 	}

@@ -11,15 +11,19 @@ namespace Laser.Entities
 
 		protected Sprite Sprite { get; set; }
 		public Vector2 Position { get; set; }
+		public Int32 FrameCount { get; private set; }
 
 		protected LevelEntity(LevelBlock level)
 			: base(level)
 			{
 			Level = level;
+			FrameCount = -1;
 			}
 
 		internal override void Update()
 			{
+			FrameCount++;
+
 			if (Level.Movement == MovementDirection.Up)
 				Position += Vector2.UnitY;
 
