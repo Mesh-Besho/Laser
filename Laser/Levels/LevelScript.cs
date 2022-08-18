@@ -1,0 +1,129 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+
+namespace Laser.Levels
+	{
+	internal class LevelScript
+		{
+		public String Path { get; }
+
+		public LevelInstruction[] Instructions { get; }
+
+		public LevelScript(String scriptPath)
+			{
+			Path = scriptPath;
+
+			var Lines = File.ReadAllLines(scriptPath);
+
+			Instructions = Lines
+				.Select(ParseInstruction)
+				.Where(l => l != null)
+				.ToArray();
+			}
+
+		private LevelInstruction ParseInstruction(String line)
+			{
+			if (line.StartsWith('!'))
+				return null;
+
+			var Bits = line
+				.ToUpper()
+				.Split(',')
+				.Select(p => p.Trim())
+				.ToArray();
+
+			if (Bits[0] == "SECTION" || Bits[0] == "ENDSECTION") // No idea what this does, is only found in L0
+				return null;
+
+			if (Bits[0] == "END") // Every level file ends with 'END,0'. Parameter appears to be unused
+				return null;
+
+			if (Bits[0] == MoveLevelInstruction.CommandString)
+				return ParseMoveInstruction(Bits);
+
+			if (Bits[0] == PauseLevelInstruction.CommandString)
+				return ParsePauseInstruction(Bits);
+
+			if (Bits[0] == WriteLevelInstruction.CommandString)
+				return ParseWriteInstruction(Bits);
+
+			if (Bits[0] == NewTargetLevelInstruction.CommandString)
+				return ParseNewTargetInstruction(Bits);
+
+			if (Bits[0] == NewLaserLevelInstruction.CommandString)
+				return ParseNewLaserInstruction(Bits);
+
+			throw new Exception($"Unknown level script command '{Bits[0]}'");
+			}
+
+		private MoveLevelInstruction ParseMoveInstruction(String[] bits)
+			{
+			if (bits.Length != 2)
+				throw new Exception($"{MoveLevelInstruction.CommandString} command expects 1 parameter");
+
+			if (!Int32.TryParse(bits[1], out var param1) || param1 < 0 || param1 > 4)
+				throw new Exception($"{MoveLevelInstruction.CommandString} command parameter 1 should be integer from 0 to 4, representing direction");
+
+			return new MoveLevelInstruction((MovementDirection)param1);
+			}
+
+		private PauseLevelInstruction ParsePauseInstruction(String[] bits)
+			{
+			if (bits.Length != 2)
+				throw new Exception($"{PauseLevelInstruction.CommandString} command expects 1 parameter");
+
+			if (!Int32.TryParse(bits[1], out var param1) || param1 < 1 || param1 > 1000)
+				throw new Exception($"{PauseLevelInstruction.CommandString} command parameter 1 should be integer from 1 to 1000, representing units to pause reading for");
+
+			return new PauseLevelInstruction(param1);
+			}
+
+		private WriteLevelInstruction ParseWriteInstruction(String[] bits)
+			{
+			if (bits.Length != 4)
+				throw new Exception($"{WriteLevelInstruction.CommandString} command expects 3 parameters");
+
+			if (!Int32.TryParse(bits[1], out var param1) || param1 < 1 || param1 > 1000)
+				throw new Exception($"{WriteLevelInstruction.CommandString} command parameter 1 should be integer from 1 to 1000, representing units duration for text to be displayed");
+
+			var param2 = bits[2].Replace('_', ' ');
+
+			if (!Int32.TryParse(bits[3], out var param3) || param3 < 0 || param3 > 15)
+				throw new Exception($"{WriteLevelInstruction.CommandString} command parameter 3 should be integer from 0 to 15, representing CGA colour code for text");
+
+			return new WriteLevelInstruction(param1, param2, param3);
+			}
+
+		private NewTargetLevelInstruction ParseNewTargetInstruction(String[] bits)
+			{
+			if (bits.Length != 4)
+				throw new Exception($"{NewTargetLevelInstruction.CommandString} command expects 3 parameters");
+
+			if (!Int32.TryParse(bits[1], out var param1) || param1 < 0 || param1 > 319)
+				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 1 should be integer from 0 to 319, representing pixel offset along moving edge");
+
+			if (!Int32.TryParse(bits[2], out var param2) || param2 < 0 || param2 > 3)
+				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 2 should be integer from 0 to 3, representing target type");
+
+			if (!Int32.TryParse(bits[3], out var param3) || param3 < 0 || param3 > 15)
+				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 3 should be integer from 0 to 255, representing target hit points");
+
+			return new NewTargetLevelInstruction(param1, (TargetType)param2, param3);
+			}
+
+		private NewLaserLevelInstruction ParseNewLaserInstruction(String[] bits)
+			{
+			if (bits.Length != 3)
+				throw new Exception($"{NewLaserLevelInstruction.CommandString} command expects 2 parameters");
+
+			if (!Int32.TryParse(bits[1], out var param1) || param1 < 0 || param1 > 319)
+				throw new Exception($"{NewLaserLevelInstruction.CommandString} command parameter 1 should be integer from 0 to 319, representing pixel offset along moving edge");
+
+			if (!Int32.TryParse(bits[2], out var param2) || param2 < 0 || param2 > 3)
+				throw new Exception($"{NewLaserLevelInstruction.CommandString} command parameter 2 should be integer from 1 to 3, representing laser type");
+
+			return new NewLaserLevelInstruction(param1, (LaserType)param2);
+			}
+		}
+	}
