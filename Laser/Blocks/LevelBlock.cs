@@ -1,14 +1,15 @@
-﻿using Laser.Entities;
-using Laser.Helpers;
-using Laser.Levels;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+using Laser.Entities;
+using Laser.Helpers;
+using Laser.Input;
+using Laser.Levels;
 
 namespace Laser
 	{
@@ -80,6 +81,12 @@ namespace Laser
 
 		internal override void Update(GameTime gameTime)
 			{
+			if (Game.Input.GetButton(Keys.P).State == Input.ButtonState.Pressing)
+				_Paused = !_Paused;
+
+			if (_Paused)
+				return;
+
 			if(!_Reader.Advance(out var command))
 				{
 				Finish();
@@ -162,6 +169,8 @@ namespace Laser
 			throw new ArgumentOutOfRangeException(nameof(direction));
 			}
 
+		private Boolean _Paused;
+
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
@@ -176,10 +185,19 @@ namespace Laser
 				entity.Draw(graphicsDevice, spriteBatch);
 
 			if (_Text != null)
+				Print3dCenter(spriteBatch, Game.GameFont, _Text.Text, ColorHelper.GetCgaColor(_Text.Color));
+
+			if (_Paused)
 				{
-				var TextSize = Game.GameFont.MeasureString(_Text.Text);
-				Print3d(spriteBatch, Game.GameFont, _Text.Text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), ColorHelper.GetCgaColor(_Text.Color));
+				spriteBatch.Draw(Game.Pixel, new Rectangle(0, 0, ViewSize.X, ViewSize.Y), Color.Black * 0.5f);
+				Print3dCenter(spriteBatch, Game.GameFont, "P A U S E D", ColorHelper.GetCgaColor(15));
 				}
+			}
+
+		private void Print3dCenter(SpriteBatch spriteBatch, SpriteFont font, String text, Color color)
+			{
+			var TextSize = font.MeasureString(text);
+			Print3d(spriteBatch, font, text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), color);
 			}
 
 		private void Print3d(SpriteBatch spriteBatch, SpriteFont font, String text, Int32 x, Int32 y, Color color)

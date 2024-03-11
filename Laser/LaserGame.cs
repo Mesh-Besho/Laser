@@ -1,12 +1,13 @@
-﻿using DqbReader.PackFiles;
-using Laser.Helpers;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using DqbReader.PackFiles;
+using Laser.Helpers;
+using Laser.Input;
 
 namespace Laser
 	{
@@ -15,7 +16,7 @@ namespace Laser
 		private GraphicsDeviceManager _graphics;
 		private SpriteBatch _SpriteBatch;
 		private RenderTarget2D _Target;
-		
+
 		public SpriteFont SystemFont { get; private set; }
 		public SpriteFont GameFont { get; private set; }
 		public Texture2D Pixel { get; private set; }
@@ -25,6 +26,7 @@ namespace Laser
 		internal GameOptions Options { get; }
 		internal MouseState MouseInfo { get; private set; }
 		internal Vector2 MousePosition { get; private set; }
+		internal InputStateManager Input { get; private set; }
 
 		private Queue<CodeBlock> _Blocks = new Queue<CodeBlock>();
 		private CodeBlock _CurrentBlock;
@@ -56,6 +58,8 @@ namespace Laser
 			_Blocks.Enqueue(new LevelBlock(this, 2));
 
 			base.Initialize();
+			
+			Input = new InputStateManager();
 			}
 
 		protected override void LoadContent()
@@ -85,6 +89,7 @@ namespace Laser
 				return;
 				}
 
+			Input.Update(gameTime.ElapsedGameTime);
 			MouseInfo = Mouse.GetState();
 			MousePosition = ScreenToGame(MouseInfo.Position).ToVector2();
 
