@@ -1,20 +1,27 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace Laser.Entities
 	{
 	internal abstract class Entity
 		{
 		public IEntityManager Manager { get; }
+		public Int32 DrawZ { get; protected set; }
+		public Int32 FrameCount { get; private set; }
 
 		protected Entity(IEntityManager manager)
 			{
 			Manager = manager;
+			FrameCount = 0;
 			}
 
 		/// <summary>
 		/// Update one 'script frame'.
 		/// </summary>
-		internal abstract void Update();
+		internal virtual void Update()
+			{
+			FrameCount++;
+			}
 
 		internal virtual void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch) { }
 

@@ -2,6 +2,8 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
+using System.Runtime.InteropServices;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Laser.Helpers
 	{
@@ -13,6 +15,10 @@ namespace Laser.Helpers
 		internal static Color GetCgaColor(Int32 color) => _CgaColors[color];
 
 		internal static Color GetVgaColor(Int32 color) => _VgaColors[color];
+
+		internal static Color[] LaserChargeColorsRed { get; private set; }
+		internal static Color[] LaserChargeColorsBlue { get; private set; }
+		internal static Color[] LaserChargeColorsGreen { get; private set; }
 
 		internal static void Initialize(DqbPalette vgaPalette)
 			{
@@ -39,6 +45,64 @@ namespace Laser.Helpers
 			_VgaColors = vgaPalette.Colors
 				.Select(c => new Color(c.R, c.G, c.B))
 				.ToArray();
+
+			LaserChargeColorsRed = new Color[150];
+			LaserChargeColorsBlue = new Color[150];
+			LaserChargeColorsGreen = new Color[150];
+
+			for (var n = 0; n < 150; n++)
+				{
+				var m = n;
+				if (m >= 60) m = 63;
+
+				LaserChargeColorsRed[n] = DqbFindCol(m, 0, 0);
+				LaserChargeColorsBlue[n] = DqbFindCol(0, 0, m);
+				LaserChargeColorsGreen[n] = DqbFindCol(0, m, 0);
+				}
+			}
+
+		/// <summary>
+		/// Finds the 'best' color in the VGA palette for the given RGB values.
+		/// </summary>
+		/// <param name="r">Red value from 0 to 63.</param>
+		/// <param name="g">Green value from 0 to 63.</param>
+		/// <param name="b">Blue value from 0 to 63.</param>
+		/// <returns>Best color match.</returns>
+		/// <remarks>Ported from DirectQB assembly source, PALETTE.ASM.</remarks>
+		public static Color DqbFindCol(Int32 r, Int32 g, Int32 b)
+			{
+			var BestR = 64;
+			var BestB = 64;
+			var BestG = 64;
+			var BestIndex = 0;
+			var TryIndex = 0;
+
+			while (TryIndex < 256)
+				{
+				var TryR = _VgaColors[TryIndex].R / 4;
+				var TryG = _VgaColors[TryIndex].G / 4;
+				var TryB = _VgaColors[TryIndex].B / 4;
+				
+				TryR -= r;
+				TryG -= g;
+				TryB -= b;
+				
+				if (TryR < 0) TryR = 0 - TryR;
+				if (TryG < 0) TryG = 0 - TryG;
+				if (TryB < 0) TryB = 0 - TryB;
+
+				if (TryG <= BestG && TryB <= BestB && TryR <= BestR)
+					{
+					BestG = TryG;
+					BestB = TryB;
+					BestR = TryR;
+					BestIndex = TryIndex;
+					}
+
+				TryIndex++;
+				}
+
+			return GetVgaColor(BestIndex);
 			}
 		}
 	}

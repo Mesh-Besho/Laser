@@ -6,11 +6,14 @@ namespace Laser.Entities
 	internal abstract class WeaponEntity : Entity
 		{
 		public LevelBlock Level { get; }
+		public PlayerEntity Owner { get; }
+
 		protected Int32 HoldCount { get; set; }
 
-		public WeaponEntity(LevelBlock level)
+		public WeaponEntity(LevelBlock level, PlayerEntity owner)
 			: base(level)
 			{
+			Owner = owner;
 			Level = level;
 			}
 
@@ -25,17 +28,19 @@ namespace Laser.Entities
 
 		protected void Shoot()
 			{
-			var Targets = Manager.GetEntities<TargetEntity>();
+			var Targets = Manager.GetEntities<TargetBaseEntity>();
+			var HitLocation = Level.Game.MousePosition;
 
 			foreach (var target in Targets)
 				{
-				if (target.HitTest(Level.Game.MousePosition))
+				if (target.HitTest(HitLocation))
 					{
-					Manager.AddEntity(new ExplosionEntity(Level, Level.Game.MousePosition));
-					Manager.DestroyEntity(target);
+					target.OnHit(this, HitLocation);
 					return;
 					}
 				}
 			}
+
+		internal abstract WeaponInfo GetInfo();
 		}
 	}

@@ -7,23 +7,19 @@ namespace Laser.Entities
 	{
 	internal abstract class LevelEntity : Entity
 		{
-		public LevelBlock Level { get; }
-
 		protected Sprite Sprite { get; set; }
+
+		public LevelBlock Level { get; }
 		public Vector2 Position { get; set; }
-		public Int32 FrameCount { get; private set; }
 
 		protected LevelEntity(LevelBlock level)
 			: base(level)
 			{
 			Level = level;
-			FrameCount = -1;
 			}
 
 		internal override void Update()
 			{
-			FrameCount++;
-
 			if (Level.Movement == MovementDirection.Up)
 				Position += Vector2.UnitY;
 
@@ -45,12 +41,14 @@ namespace Laser.Entities
 
 			if (!ValidBounds.Contains(Position))
 				Manager.DestroyEntity(this);
+
+			base.Update();
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (Sprite != null)
-				spriteBatch.Draw(Sprite, Position, Color.White);
+				spriteBatch.Draw(Sprite, FrameCount % Sprite.FrameCount, Position, Color.White);
 			}
 		}
 	}

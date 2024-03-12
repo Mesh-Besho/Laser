@@ -14,6 +14,8 @@ namespace Laser.Entities
 		public MouseCrosshairEntity(LevelBlock level)
 			: base(level)
 			{
+			DrawZ = LevelBlock.LayerMouse;
+
 			_Level = level;
 			_Sprite = new Sprite(Manager.Content.Load<Texture2D>("CursorCrosshair"));
 			_Sprite.SetOriginCenter();
@@ -36,7 +38,7 @@ namespace Laser.Entities
 			var Position = _Level.Game.MousePosition;
 
 			if (_Level.Game.Options.IsMouseCursorEnabled)
-				spriteBatch.Draw(_Sprite, Position, Color);
+				spriteBatch.Draw(_Sprite, 0, Position, Color);
 
 			if (_Level.Game.Options.IsMouseCrosshairEnabled)
 				{

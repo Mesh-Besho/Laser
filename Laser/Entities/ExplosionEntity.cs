@@ -9,19 +9,21 @@ namespace Laser.Entities
 			: base(level)
 			{
 			Position = position;
+
+			var Tex = Manager.Content.Load<Texture2D>("Extracted04");
+			Sprite = new Sprite(Tex, Vector2.Zero, Vector2.Zero, new Vector2(32, 45), 7);
+			Sprite.SetOriginCenter();
 			}
 
 		internal override void Update()
 			{
-			base.Update();
-
-			if (FrameCount > 20)
+			if (FrameCount >= Sprite.FrameCount - 1)
+				{
 				Finish();
-			}
+				return;
+				}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
-			{
-			spriteBatch.DrawString(Level.Game.GameFont, "BANG!", Position, Color.OrangeRed);
+			base.Update();
 			}
 		}
 	}

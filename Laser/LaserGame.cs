@@ -55,7 +55,7 @@ namespace Laser
 
 			//_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
 			//_Blocks.Enqueue(new LogoCodeBlock(this));
-			_Blocks.Enqueue(new LevelBlock(this, 2));
+			_Blocks.Enqueue(new LevelBlock(this, 0));
 
 			base.Initialize();
 			

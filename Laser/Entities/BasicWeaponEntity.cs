@@ -4,8 +4,8 @@ namespace Laser.Entities
 	{
 	internal class BasicWeaponEntity : WeaponEntity
 		{
-		public BasicWeaponEntity(LevelBlock level)
-			: base(level)
+		public BasicWeaponEntity(LevelBlock level, PlayerEntity owner)
+			: base(level, owner)
 			{
 			}
 
@@ -19,5 +19,7 @@ namespace Laser.Entities
 			Manager.AddEntity(new WeaponFireEntity(Level, ColorHelper.GetCgaColor(12)));
 			Shoot();
 			}
+
+		internal override WeaponInfo GetInfo() => new WeaponInfo("Laser");
 		}
 	}

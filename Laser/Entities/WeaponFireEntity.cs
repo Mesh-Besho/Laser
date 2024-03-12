@@ -6,7 +6,6 @@ namespace Laser.Entities
 	{
 	internal class WeaponFireEntity : Entity
 		{
-		private static Int32 _EverDrawn;
 		private readonly LevelBlock _Level;
 		private readonly Color _Color;
 		private Int32 _FrameCount;
@@ -17,6 +16,7 @@ namespace Laser.Entities
 			_Level = level;
 			_Color = color;
 			_FrameCount = -1;
+			DrawZ = LevelBlock.LayerWeapon;
 			}
 
 		internal override void Update()
@@ -34,8 +34,6 @@ namespace Laser.Entities
 			{
 			if (_FrameCount < 0)
 				return;
-
-			_EverDrawn++;
 
 			var Position = _Level.Game.MousePosition;
 

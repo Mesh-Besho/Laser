@@ -62,3 +62,13 @@ GREEN:
 			Ellipse x, y, k - 50, k - 50
 
 
+Max Health:
+Easy: 1000
+Med: 750
+Hard: 500
+
+
+Max MG Bullets:
+Easy: 100
+Med: 75
+Hard: 50

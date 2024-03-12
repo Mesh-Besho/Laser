@@ -8,19 +8,28 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Laser.Entities;
 using Laser.Helpers;
-using Laser.Input;
 using Laser.Levels;
 
 namespace Laser
 	{
 	internal class LevelBlock : CodeBlock, IEntityManager
 		{
+		public const Int32 LayerBackgroundBack =	000;
+		public const Int32 LayerBackgroundFront =	001;
+		public const Int32 LayerTargets =			010;
+		public const Int32 LayerExplosion =			011;
+		public const Int32 LayerWeapon =			020;
+		public const Int32 LayerPauseOverlay =		065;
+		public const Int32 LayerText =				070;
+		public const Int32 LayerMouse =				100;
+
 		public Int32 LevelNumber { get; }
 		public MovementDirection Movement { get; private set; }
 
 		private ContentManager _Content;
 		private MouseCrosshairEntity _Mouse;
-		private WeaponEntity _Weapon;
+		private HudEntity _Hud;
+		private PlayerEntity _Player;
 
 		private Texture2D _Background;
 		private Texture2D _Foreground;
@@ -49,11 +58,11 @@ namespace Laser
 			LevelNumber = levelNumber;
 			_Background = game.Content.Load<Texture2D>("Extracted07");
 			_Foreground = game.Content.Load<Texture2D>($"Levels\\l{levelNumber}back");
-			
-			AddEntity(_Mouse = new MouseCrosshairEntity(this));
-			//AddEntity(_Weapon = new BasicWeaponEntity(this));
-			AddEntity(_Weapon = new MachineGunWeaponEntity(this));
 
+			AddEntity(_Player = new PlayerEntity(this));
+			AddEntity(_Hud = new HudEntity(this));
+			AddEntity(_Mouse = new MouseCrosshairEntity(this));
+			
 			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"l{levelNumber}.lvl");
 			_Script = new LevelScript(_ScriptPath);
 			_Reader = new LevelScriptReader(_Script);
@@ -181,32 +190,22 @@ namespace Laser
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY - ViewSize.Y, ViewSize.X, ViewSize.Y), Color.White);
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX - ViewSize.X, _BackgroundScrollY - ViewSize.Y, ViewSize.X, ViewSize.Y), Color.White);
 
-			foreach (var entity in _Entities)
+			var SortedEntities = _Entities
+				.OrderBy(e => e.DrawZ);
+
+			foreach (var entity in SortedEntities)
 				entity.Draw(graphicsDevice, spriteBatch);
 
 			if (_Text != null)
-				Print3dCenter(spriteBatch, Game.GameFont, _Text.Text, ColorHelper.GetCgaColor(_Text.Color));
+				spriteBatch.DrawString3dCenter(Game.GameFont, _Text.Text, ColorHelper.GetCgaColor(_Text.Color));
 
 			if (_Paused)
 				{
 				spriteBatch.Draw(Game.Pixel, new Rectangle(0, 0, ViewSize.X, ViewSize.Y), Color.Black * 0.5f);
-				Print3dCenter(spriteBatch, Game.GameFont, "P A U S E D", ColorHelper.GetCgaColor(15));
+				spriteBatch.DrawString3dCenter(Game.GameFont, "P A U S E D", ColorHelper.GetCgaColor(15));
 				}
 			}
 
-		private void Print3dCenter(SpriteBatch spriteBatch, SpriteFont font, String text, Color color)
-			{
-			var TextSize = font.MeasureString(text);
-			Print3d(spriteBatch, font, text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), color);
-			}
-
-		private void Print3d(SpriteBatch spriteBatch, SpriteFont font, String text, Int32 x, Int32 y, Color color)
-			{
-			spriteBatch.DrawString(font, text, new Vector2(x - 1, y - 1), Color.Black);
-			spriteBatch.DrawString(font, text, new Vector2(x - 1, y + 1), Color.Black);
-			spriteBatch.DrawString(font, text, new Vector2(x + 1, y - 1), Color.Black);
-			spriteBatch.DrawString(font, text, new Vector2(x + 1, y + 1), Color.Black);
-			spriteBatch.DrawString(font, text, new Vector2(x, y), color);
-			}
+		internal PlayerEntity GetPlayer() => _Player;
 		}
 	}
