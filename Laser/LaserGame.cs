@@ -38,9 +38,13 @@ namespace Laser
 			_graphics = new GraphicsDeviceManager(this);
 			_graphics.PreferredBackBufferWidth = 320 * 3;
 			_graphics.PreferredBackBufferHeight = 200 * 3;
+			//_graphics.HardwareModeSwitch = false;
+			//_graphics.IsFullScreen = true;
+			//_graphics.SynchronizeWithVerticalRetrace = true;
 			_graphics.ApplyChanges();
 
 			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / 30d);
+			IsFixedTimeStep = true;
 			IsMouseVisible = true;
 
 			Options = new GameOptions();
@@ -55,7 +59,7 @@ namespace Laser
 
 			//_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
 			//_Blocks.Enqueue(new LogoCodeBlock(this));
-			_Blocks.Enqueue(new LevelBlock(this, 0));
+			_Blocks.Enqueue(new LevelCodeBlock(this, 7));
 
 			base.Initialize();
 			
@@ -104,6 +108,13 @@ namespace Laser
 
 			while (_CurrentBlock == null || _CurrentBlock.IsFinished)
 				{
+				if (_CurrentBlock?.Successor != null)
+					{
+					_CurrentBlock = _CurrentBlock.Successor;
+					IsNewBlock = true;
+					break;
+					}
+
 				if (!_Blocks.TryDequeue(out var block))
 					{
 					_CurrentBlock = null;

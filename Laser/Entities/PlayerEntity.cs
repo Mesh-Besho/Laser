@@ -1,10 +1,11 @@
 ﻿using System;
+using Microsoft.Xna.Framework;
 
 namespace Laser.Entities
 	{
 	internal class PlayerEntity : Entity
 		{
-		public LevelBlock Level { get; }
+		public LevelCodeBlock Level { get; }
 		public WeaponEntity PrimaryWeapon { get; private set; }
 		public WeaponEntity SecondaryWeapon { get; private set; }
 
@@ -13,7 +14,7 @@ namespace Laser.Entities
 
 		public Int32 Score { get; private set; }
 
-		public PlayerEntity(LevelBlock level)
+		public PlayerEntity(LevelCodeBlock level)
 			: base(level)
 			{
 			Level = level;
@@ -27,13 +28,22 @@ namespace Laser.Entities
 				Manager.AddEntity(PrimaryWeapon = new BasicWeaponEntity(Level, this));
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			if (Health < HealthTarget)
 				Health += Math.Min(10, HealthTarget - Health);
 
 			else if (Health > HealthTarget)
 				Health -= Math.Min(10, Health - HealthTarget);
+
+			if (Health <= 0)
+				Die();
+			}
+
+		public void Die()
+			{
+			Level?.OnPlayerDie(this);
+			Finish();
 			}
 
 		public void AdjustHealthTarget(Int32 value)
@@ -60,6 +70,13 @@ namespace Laser.Entities
 			{
 			if (ReferenceEquals(PrimaryWeapon, weapon))
 				Manager.AddEntity(PrimaryWeapon = new BasicWeaponEntity(Level, this));
+			}
+
+		internal void GiveWeapon(WeaponEntity weapon)
+			{
+			Manager.DestroyEntity(PrimaryWeapon);
+			PrimaryWeapon = weapon;
+			Manager.AddEntity(PrimaryWeapon);
 			}
 		}
 	}

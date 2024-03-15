@@ -1,5 +1,6 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace Laser.Entities
 	{
@@ -18,7 +19,7 @@ namespace Laser.Entities
 		/// <summary>
 		/// Update one 'script frame'.
 		/// </summary>
-		internal virtual void Update()
+		internal virtual void Update(GameTime gameTime)
 			{
 			FrameCount++;
 			}

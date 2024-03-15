@@ -1,7 +1,7 @@
-﻿using Laser.Levels;
+﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using Laser.Levels;
 
 namespace Laser.Entities
 	{
@@ -9,16 +9,16 @@ namespace Laser.Entities
 		{
 		protected Sprite Sprite { get; set; }
 
-		public LevelBlock Level { get; }
+		public LevelCodeBlock Level { get; }
 		public Vector2 Position { get; set; }
 
-		protected LevelEntity(LevelBlock level)
+		protected LevelEntity(LevelCodeBlock level)
 			: base(level)
 			{
 			Level = level;
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			if (Level.Movement == MovementDirection.Up)
 				Position += Vector2.UnitY;
@@ -42,7 +42,7 @@ namespace Laser.Entities
 			if (!ValidBounds.Contains(Position))
 				Manager.DestroyEntity(this);
 
-			base.Update();
+			base.Update(gameTime);
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

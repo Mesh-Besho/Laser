@@ -6,22 +6,22 @@ namespace Laser.Entities
 	{
 	internal class MouseCrosshairEntity : Entity
 		{
-		private readonly LevelBlock _Level;
+		private readonly LevelCodeBlock _Level;
 		private readonly Sprite _Sprite;
 		private Int32 _ColorIndex = 16;
 		private Int32 _ColorIndexDirection = 1;
 
-		public MouseCrosshairEntity(LevelBlock level)
+		public MouseCrosshairEntity(LevelCodeBlock level)
 			: base(level)
 			{
-			DrawZ = LevelBlock.LayerMouse;
+			DrawZ = LevelCodeBlock.LayerMouse;
 
 			_Level = level;
 			_Sprite = new Sprite(Manager.Content.Load<Texture2D>("CursorCrosshair"));
 			_Sprite.SetOriginCenter();
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			_ColorIndex += _ColorIndexDirection;
 

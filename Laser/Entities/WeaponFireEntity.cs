@@ -6,20 +6,20 @@ namespace Laser.Entities
 	{
 	internal class WeaponFireEntity : Entity
 		{
-		private readonly LevelBlock _Level;
+		private readonly LevelCodeBlock _Level;
 		private readonly Color _Color;
 		private Int32 _FrameCount;
 
-		public WeaponFireEntity(LevelBlock level, Color color)
+		public WeaponFireEntity(LevelCodeBlock level, Color color)
 			: base(level)
 			{
 			_Level = level;
 			_Color = color;
 			_FrameCount = -1;
-			DrawZ = LevelBlock.LayerWeapon;
+			DrawZ = LevelCodeBlock.LayerWeapon;
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			_FrameCount++;
 

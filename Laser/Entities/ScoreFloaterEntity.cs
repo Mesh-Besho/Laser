@@ -10,7 +10,7 @@ namespace Laser.Entities
 		private SpriteFont _Font;
 		private String _Text;
 
-		public ScoreFloaterEntity(LevelBlock level, Int32 score, Vector2 position)
+		public ScoreFloaterEntity(LevelCodeBlock level, Int32 score, Vector2 position)
 			: base(level)
 			{
 			_Text = score.ToString();
@@ -19,10 +19,10 @@ namespace Laser.Entities
 			var Size = _Font.MeasureString(_Text);
 
 			Position = new Vector2(position.X - Size.X / 2f, position.Y);
-			DrawZ = LevelBlock.LayerExplosion;
+			DrawZ = LevelCodeBlock.LayerExplosion;
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			if (FrameCount >= 23)
 				{
@@ -32,7 +32,7 @@ namespace Laser.Entities
 
 			Position = new Vector2(Position.X, Position.Y - 2);
 
-			base.Update();
+			base.Update(gameTime);
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

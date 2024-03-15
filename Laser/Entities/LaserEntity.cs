@@ -17,10 +17,10 @@ namespace Laser.Entities
 		private readonly Sprite[] _BeamSprites;
 		private readonly Color _BeamColor;
 
-		public LaserEntity(LevelBlock level, NewLaserLevelInstruction instruction)
+		public LaserEntity(LevelCodeBlock level, NewLaserLevelInstruction instruction)
 			: base(level)
 			{
-			DrawZ = LevelBlock.LayerTargets;
+			DrawZ = LevelCodeBlock.LayerTargets;
 			Type = instruction.Type;
 
 			if (Type == LaserType.Red)
@@ -73,7 +73,7 @@ namespace Laser.Entities
 				.ToArray();
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			Charge++;
 
@@ -83,7 +83,7 @@ namespace Laser.Entities
 				Level.GetPlayer().AdjustHealthTarget(-Damage);
 				}
 
-			base.Update();
+			base.Update(gameTime);
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

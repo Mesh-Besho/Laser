@@ -1,0 +1,54 @@
+﻿using System.Linq;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Laser.Entities;
+
+namespace Laser
+	{
+	internal abstract class EntitiesCodeBlock : CodeBlock, IEntityManager
+		{ 
+		private readonly EntityCollection _Entities;
+
+		public EntitiesCodeBlock(LaserGame game)
+			: base(game)
+			{
+			_Entities = new EntityCollection();
+			}
+
+        internal override void Update(GameTime gameTime)
+			{
+			foreach (var entity in GetEntities())
+				entity.Update(gameTime);
+			}
+
+		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+			{
+			var SortedEntities = GetEntities()
+				.OrderBy(e => e.DrawZ);
+
+			foreach (var entity in SortedEntities)
+				entity.Draw(graphicsDevice, spriteBatch);
+			}
+
+		#region IEntityManager
+
+		ContentManager IEntityManager.Content => Game.Content;
+
+		void IEntityManager.AddEntity(Entity entity) => AddEntity(entity);
+
+		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
+
+		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
+
+		protected void AddEntity(Entity entity) => _Entities.Add(entity);
+
+		protected void DestroyEntity(Entity entity) => _Entities.Remove(entity);
+
+		public T[] GetEntities<T>() where T : Entity => _Entities.Get<T>();
+
+		public Entity[] GetEntities() => _Entities.Get();
+
+		#endregion
+		}
+	}

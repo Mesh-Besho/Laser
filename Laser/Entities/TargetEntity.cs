@@ -7,13 +7,13 @@ namespace Laser.Entities
 		{
 		public TargetType Type { get; set; }
 
-		protected TargetEntity(LevelBlock level)
+		protected TargetEntity(LevelCodeBlock level)
 			: base(level)
 			{
-			DrawZ = LevelBlock.LayerTargets;
+			DrawZ = LevelCodeBlock.LayerTargets;
 			}
 
-		public TargetEntity(LevelBlock level, NewTargetLevelInstruction instruction)
+		public TargetEntity(LevelCodeBlock level, NewTargetLevelInstruction instruction)
 			: this(level)
 			{
 			Type = instruction.Type;

@@ -1,17 +1,18 @@
-﻿using Laser.Helpers;
+﻿using Microsoft.Xna.Framework;
+using Laser.Helpers;
 
 namespace Laser.Entities
 	{
 	internal class BasicWeaponEntity : WeaponEntity
 		{
-		public BasicWeaponEntity(LevelBlock level, PlayerEntity owner)
+		public BasicWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
 			: base(level, owner)
 			{
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
-			base.Update();
+			base.Update(gameTime);
 
 			if (HoldCount != 0)
 				return;

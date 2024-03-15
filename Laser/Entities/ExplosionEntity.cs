@@ -5,7 +5,7 @@ namespace Laser.Entities
 	{
 	internal class ExplosionEntity : LevelEntity
 		{
-		public ExplosionEntity(LevelBlock level, Vector2 position)
+		public ExplosionEntity(LevelCodeBlock level, Vector2 position)
 			: base(level)
 			{
 			Position = position;
@@ -15,7 +15,7 @@ namespace Laser.Entities
 			Sprite.SetOriginCenter();
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			if (FrameCount >= Sprite.FrameCount - 1)
 				{
@@ -23,7 +23,7 @@ namespace Laser.Entities
 				return;
 				}
 
-			base.Update();
+			base.Update(gameTime);
 			}
 		}
 	}

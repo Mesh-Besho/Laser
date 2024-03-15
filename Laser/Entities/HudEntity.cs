@@ -1,26 +1,25 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
-using Laser.Helpers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Laser.Helpers;
 
 namespace Laser.Entities
 	{
 	internal class HudEntity : Entity
 		{
-		private readonly LevelBlock _Level;
+		private readonly LevelCodeBlock _Level;
 		
 		private String _ScoreText;
 		private Int32 _ScoreWidth;
 
-		public HudEntity(LevelBlock level)
+		public HudEntity(LevelCodeBlock level)
 			: base(level)
 			{
 			_Level = level;
-			DrawZ = LevelBlock.LayerText;
+			DrawZ = LevelCodeBlock.LayerText;
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
 			var Player = _Level.GetPlayer();
 			var Font = _Level.Game.GameFont;

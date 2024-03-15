@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,7 +10,7 @@ using Laser.Levels;
 
 namespace Laser
 	{
-	internal class LevelBlock : CodeBlock, IEntityManager
+	internal class LevelCodeBlock : EntitiesCodeBlock
 		{
 		public const Int32 LayerBackgroundBack =	000;
 		public const Int32 LayerBackgroundFront =	001;
@@ -42,15 +40,12 @@ namespace Laser
 		private WriteLevelInstruction _Text;
 		private Int32 _TextTtl;
 
-		private List<Entity> _Entities;
-
-		private LevelBlock(LaserGame game)
+		private LevelCodeBlock(LaserGame game)
 			: base(game)
 			{
-			_Entities = new List<Entity>();
 			}
 
-		public LevelBlock(LaserGame game, Int32 levelNumber)
+		public LevelCodeBlock(LaserGame game, Int32 levelNumber)
 			: this(game)
 			{
 			_Content = game.Content;
@@ -70,24 +65,6 @@ namespace Laser
 
 		public override Boolean ShowMouse => false;
 
-		#region IEntityManager
-
-		ContentManager IEntityManager.Content => _Content;
-
-		void IEntityManager.AddEntity(Entity entity) => AddEntity(entity);
-		
-		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
-
-		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
-
-		#endregion
-
-		private void AddEntity(Entity entity) => _Entities.Add(entity);
-
-		private void DestroyEntity(Entity entity) => _Entities.Remove(entity);
-
-		public T[] GetEntities<T>() where T : Entity => _Entities.OfType<T>().ToArray();
-
 		internal override void Update(GameTime gameTime)
 			{
 			if (Game.Input.GetButton(Keys.P).State == Input.ButtonState.Pressing)
@@ -96,7 +73,13 @@ namespace Laser
 			if (_Paused)
 				return;
 
-			if(!_Reader.Advance(out var command))
+			if (Game.Input.GetButton(Keys.M).IsDown)
+				_Player.GiveWeapon(new MachineGunWeaponEntity(this, _Player));
+
+			if (Game.Input.GetButton(Keys.X).IsDown)
+				_Player.Die();
+
+			if (!_Reader.Advance(out var command))
 				{
 				Finish();
 				return;
@@ -155,8 +138,7 @@ namespace Laser
 					_Text = null;
 				}
 
-			foreach (var entity in _Entities.ToArray())
-				entity.Update();
+			base.Update(gameTime);
 			}
 
 		internal Vector2 GetStartPosition(Int32 offset, Sprite sprite = null) => GetStartPosition(Movement, offset, sprite);
@@ -190,11 +172,7 @@ namespace Laser
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY - ViewSize.Y, ViewSize.X, ViewSize.Y), Color.White);
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX - ViewSize.X, _BackgroundScrollY - ViewSize.Y, ViewSize.X, ViewSize.Y), Color.White);
 
-			var SortedEntities = _Entities
-				.OrderBy(e => e.DrawZ);
-
-			foreach (var entity in SortedEntities)
-				entity.Draw(graphicsDevice, spriteBatch);
+			base.Draw(graphicsDevice, spriteBatch, gameTime);
 
 			if (_Text != null)
 				spriteBatch.DrawString3dCenter(Game.GameFont, _Text.Text, ColorHelper.GetCgaColor(_Text.Color));
@@ -207,5 +185,10 @@ namespace Laser
 			}
 
 		internal PlayerEntity GetPlayer() => _Player;
+
+		internal void OnPlayerDie(PlayerEntity playerEntity)
+			{
+			Finish(new DeathCodeBlock(Game));
+			}
 		}
 	}

@@ -8,7 +8,7 @@ namespace Laser.Entities
 		public Int32 Score { get; set; }
 		public Int32 HitPoints { get; set; }
 
-		protected TargetBaseEntity(LevelBlock level)
+		protected TargetBaseEntity(LevelCodeBlock level)
 			: base(level)
 			{
 			}

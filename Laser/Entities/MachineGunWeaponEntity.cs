@@ -1,4 +1,5 @@
 ﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Laser.Helpers;
 
@@ -9,15 +10,15 @@ namespace Laser.Entities
 		private Int32 _Ammo;
 		private Int32 _MaxAmmo;
 
-		public MachineGunWeaponEntity(LevelBlock level, PlayerEntity owner)
+		public MachineGunWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
 			: base(level, owner)
 			{
 			_Ammo = _MaxAmmo = level.Game.Options.MaxMachineGunAmmo;
 			}
 
-		internal override void Update()
+		internal override void Update(GameTime gameTime)
 			{
-			base.Update();
+			base.Update(gameTime);
 
 			if (Level.Game.MouseInfo.LeftButton != ButtonState.Pressed)
 				return;

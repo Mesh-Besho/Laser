@@ -1,6 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 
 namespace Laser
 	{
@@ -16,13 +16,21 @@ namespace Laser
 		public virtual Boolean ShowMouse => true;
 
 		public Boolean IsFinished { get; private set; }
+		public CodeBlock Successor { get; private set; }
 
 		protected void Finish()
 			{
 			IsFinished = true;
 			}
 
-		internal abstract void Update(GameTime gameTime);
+        protected void Finish(CodeBlock successor)
+			{
+			Successor = successor;
+			Finish();
+			}
+
+        internal abstract void Update(GameTime gameTime);
+
 		internal abstract void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime);
 		}
 	}
