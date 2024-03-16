@@ -48,15 +48,14 @@ namespace Laser
 
 		private void DoExplode(IEntityManager manager)
 			{
-			var Chaos = new Random();
 			var ExplosionTexture = Game.Content.Load<Texture2D>("Extracted04");
 			var ExplosionSprite = new Sprite(ExplosionTexture, Vector2.Zero, Vector2.Zero, new Vector2(32, 45), 7);
 			ExplosionSprite.SetOriginCenter();
 
 			for (var i = 0; i < 200; i++)
 				{
-				var RandomX = Chaos.Next(320);
-				var RandomY = Chaos.Next(200);
+				var RandomX = LaserGame.Chaos.Next(320);
+				var RandomY = LaserGame.Chaos.Next(200);
 
 				AddEntity(new SpriteEntity(this, ExplosionSprite, new Vector2(RandomX, RandomY)));
 				}

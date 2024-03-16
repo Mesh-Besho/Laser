@@ -36,12 +36,17 @@ namespace Laser.Entities
 			// Score
 			spriteBatch.DrawString3D(Font, _ScoreText, 316 - _ScoreWidth, 4, Color.White);
 
-			// Weapon
-			var Weapon = Player.PrimaryWeapon.GetInfo();
-			spriteBatch.DrawString3D(Font, Weapon.Name, 4, 4, Color.White);
+			// Primary Weapon
+			var Weapon = Player.PrimaryWeapon?.GetInfo();
+			spriteBatch.DrawString3D(Font, Weapon?.Name ?? "No Weapon", 4, 4, Color.White);
 
-			if (Weapon.HasAmmo)
-				DrawBar(spriteBatch, 4, 14, Weapon.AmmoCurrent, Weapon.AmmoMax, 45 - (Weapon.AmmoMax / 12));
+			if (Weapon != null && Weapon.Value.HasAmmo)
+				DrawBar(spriteBatch, 4, 14, Weapon.Value.AmmoCurrent, Weapon.Value.AmmoMax, 45 - (Weapon.Value.AmmoMax / 12));
+
+			// Secondary Weapon
+			Weapon = Player.SecondaryWeapon?.GetInfo();
+			if (Weapon != null && Weapon.Value.HasAmmo)
+				DrawAmmo(spriteBatch, 4, 22, Player.SecondaryWeapon, Weapon.Value);
 
 			// Shield
 			var CurrentHealth = Player.Health;
@@ -50,9 +55,23 @@ namespace Laser.Entities
 			spriteBatch.DrawString3D(Font, "Shields", 4, 188, Color.White);
 			}
 
+		private void DrawAmmo(SpriteBatch spriteBatch, int x, int y, WeaponEntity weapon, WeaponInfo info)
+			{
+			var Sprite = weapon.AmmoSprite;
+
+			if (Sprite == null)
+				return;
+
+			for (var i = 0; i < info.AmmoCurrent; i++)
+				{
+				spriteBatch.Draw(Sprite, FrameCount % Sprite.FrameCount, new Vector2(x, y), Color.White);
+				x += (Int32)Sprite.Size.X + 2;
+				}
+			}
+
 		private void DrawBar(SpriteBatch spriteBatch, int x, int y, int fill, int max, int vgaColor)
 			{
-			var Scale = max / 100;
+			var Scale = (Int32)(max / 100f);
 			spriteBatch.DrawRectangle(new Rectangle(x, y, 2 + max / Scale, 5), Color.Black);
 			spriteBatch.DrawRectangle(new Rectangle(x+1, y+1, fill / Scale, 3), ColorHelper.GetVgaColor(vgaColor));
 			}

@@ -48,7 +48,9 @@ namespace Laser.Entities
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (Sprite != null)
-				spriteBatch.Draw(Sprite, FrameCount % Sprite.FrameCount, Position, Color.White);
+				spriteBatch.Draw(Sprite, FrameCount % Sprite.FrameCount, Position, GetDrawTint());
 			}
+
+		protected virtual Color GetDrawTint() => Color.White;
 		}
 	}

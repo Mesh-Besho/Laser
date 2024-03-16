@@ -65,6 +65,9 @@ namespace Laser
 
 		public override Boolean ShowMouse => false;
 
+		// Currently all levels are classic
+		internal Boolean IsClassic => true;
+
 		internal override void Update(GameTime gameTime)
 			{
 			if (Game.Input.GetButton(Keys.P).State == Input.ButtonState.Pressing)
@@ -74,7 +77,7 @@ namespace Laser
 				return;
 
 			if (Game.Input.GetButton(Keys.M).IsDown)
-				_Player.GiveWeapon(new MachineGunWeaponEntity(this, _Player));
+				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, _Player));
 
 			if (Game.Input.GetButton(Keys.X).IsDown)
 				_Player.Die();
@@ -96,8 +99,27 @@ namespace Laser
 
 			else if (command is NewTargetLevelInstruction newTargetInstruction)
 				{
-				var Target = new TargetEntity(this, newTargetInstruction);
-				AddEntity(Target);
+				switch(newTargetInstruction.Type)
+					{
+					case TargetType.Normal:
+						AddEntity(new TargetEntity(this, newTargetInstruction));
+						break;
+
+					case TargetType.MachineGun:
+						AddEntity(new MachineGunPowerUpEntity(this, newTargetInstruction));
+						break;
+
+					case TargetType.Rocket:
+						AddEntity(new RocketPowerUpEntity(this, newTargetInstruction));
+						break;
+
+					case TargetType.Health:
+						AddEntity(new HealthPowerUpEntity(this, newTargetInstruction));
+						break;
+
+					default:
+						throw new Exception($"Unknown type parameter for {NewTargetLevelInstruction.CommandString} instruction");
+					}
 				}
 
 			else if (command is NewLaserLevelInstruction newLaserInstruction)

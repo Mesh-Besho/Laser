@@ -13,6 +13,8 @@ namespace Laser
 	{
 	internal class LaserGame : Game
 		{
+		public static readonly Random Chaos = new Random();
+
 		private GraphicsDeviceManager _graphics;
 		private SpriteBatch _SpriteBatch;
 		private RenderTarget2D _Target;

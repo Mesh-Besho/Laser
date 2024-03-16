@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 
 namespace Laser.Entities
 	{
@@ -8,26 +7,43 @@ namespace Laser.Entities
 		{
 		public LevelCodeBlock Level { get; }
 		public PlayerEntity Owner { get; }
+		
+		public String Name { get; protected set; }
+		public Sprite AmmoSprite { get; protected set; }
 
-		protected Int32 HoldCount { get; set; }
+		public Int32 Ammo { get; set; }
+		public Int32 MaxAmmo { get; protected set; }
+		public Int32 Damage { get; protected set; }
+
+		protected Boolean IsTriggerDown { get; private set; }
+		protected Int32 HoldCount { get; private set; }
 
 		public WeaponEntity(LevelCodeBlock level, PlayerEntity owner)
 			: base(level)
 			{
 			Owner = owner;
 			Level = level;
+			Damage = 1;
 			}
 
 		internal override void Update(GameTime gameTime)
 			{
-			if (Level.Game.MouseInfo.LeftButton == ButtonState.Pressed)
+			if (IsTriggerDown)
 				HoldCount++;
-
-			else
-				HoldCount = -1;
 			}
 
-		protected void Shoot()
+		internal virtual void TriggerDown()
+			{
+			IsTriggerDown = true;
+			}
+		
+		internal virtual void TriggerUp()
+			{
+			IsTriggerDown = false;
+			HoldCount = 0;
+			}
+
+		protected virtual void OnFire()
 			{
 			var Targets = Manager.GetEntities<TargetBaseEntity>();
 			var HitLocation = Level.Game.MousePosition;
@@ -42,6 +58,25 @@ namespace Laser.Entities
 				}
 			}
 
-		internal abstract WeaponInfo GetInfo();
+		internal virtual WeaponInfo GetInfo() => new WeaponInfo(Name, Ammo, MaxAmmo);
+
+		internal virtual void ScavengeAmmo(WeaponEntity newWeapon)
+			{
+			if(newWeapon == null || newWeapon.GetType() != GetType())
+				return;
+
+			AdjustAmmo(newWeapon.Ammo);
+			}
+
+		internal void AdjustAmmo(Int32 value)
+			{
+			Ammo += value;
+
+			if (Ammo < 0)
+				Ammo = 0;
+
+			else if (Ammo > MaxAmmo)
+				Ammo = MaxAmmo;
+			}
 		}
 	}

@@ -1,4 +1,3 @@
-﻿using Microsoft.Xna.Framework;
 using Laser.Helpers;
 
 namespace Laser.Entities
@@ -8,19 +7,23 @@ namespace Laser.Entities
 		public BasicWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
 			: base(level, owner)
 			{
+			Name = "Laser";
 			}
 
-		internal override void Update(GameTime gameTime)
+		internal override void TriggerDown()
 			{
-			base.Update(gameTime);
+			base.TriggerDown();
 
-			if (HoldCount != 0)
-				return;
-			
-			Manager.AddEntity(new WeaponFireEntity(Level, ColorHelper.GetCgaColor(12)));
-			Shoot();
+			OnFire();
 			}
 
-		internal override WeaponInfo GetInfo() => new WeaponInfo("Laser");
+		protected override void OnFire()
+			{
+			Manager.AddEntity(new WeaponFireEntity(Level, ColorHelper.GetCgaColor(12)));
+
+			base.OnFire();
+			}
+
+		internal override WeaponInfo GetInfo() => new WeaponInfo(Name);
 		}
 	}

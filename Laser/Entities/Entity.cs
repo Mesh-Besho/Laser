@@ -13,6 +13,7 @@ namespace Laser.Entities
 		protected Entity(IEntityManager manager)
 			{
 			Manager = manager;
+			DrawZ = 0;
 			FrameCount = 0;
 			}
 

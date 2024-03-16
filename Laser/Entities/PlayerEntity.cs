@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace Laser.Entities
 	{
@@ -14,6 +15,9 @@ namespace Laser.Entities
 
 		public Int32 Score { get; private set; }
 
+		private Boolean _LeftMouseDown;
+		private Boolean _RightMouseDown;
+
 		public PlayerEntity(LevelCodeBlock level)
 			: base(level)
 			{
@@ -21,11 +25,13 @@ namespace Laser.Entities
 
 			Health = HealthTarget = level.Game.Options.MaxHealth;
 
-			if(level.Game.Options.CheatStartWithMachineGun)
-				Manager.AddEntity(PrimaryWeapon = new MachineGunWeaponEntity(Level, this));
+			if (level.Game.Options.CheatStartWithMachineGun)
+				GivePrimaryWeapon<MachineGunWeaponEntity>();
 
 			else
-				Manager.AddEntity(PrimaryWeapon = new BasicWeaponEntity(Level, this));
+				GivePrimaryWeapon<BasicWeaponEntity>();
+
+			GiveSecondaryWeapon<RocketWeaponEntity>(Level.Game.Options.InitialRocketAmmo);
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -38,6 +44,39 @@ namespace Laser.Entities
 
 			if (Health <= 0)
 				Die();
+
+			if (Level.Game.MouseInfo.LeftButton == ButtonState.Pressed)
+				{
+				if (!_LeftMouseDown)
+					PrimaryWeapon?.TriggerDown();
+
+				_LeftMouseDown = true;
+				}
+
+			else
+				{
+				if (_LeftMouseDown)
+					PrimaryWeapon?.TriggerUp();
+				
+				_LeftMouseDown = false;
+				}
+
+			if (Level.Game.MouseInfo.RightButton == ButtonState.Pressed)
+				{
+				if (!_RightMouseDown)
+					SecondaryWeapon?.TriggerDown();
+
+				_RightMouseDown = true;
+				}
+
+			else
+				{
+				if (_RightMouseDown)
+					SecondaryWeapon?.TriggerUp();
+
+				_RightMouseDown = false;
+				}
+
 			}
 
 		public void Die()
@@ -49,6 +88,7 @@ namespace Laser.Entities
 		public void AdjustHealthTarget(Int32 value)
 			{
 			HealthTarget += value;
+
 			if (HealthTarget < 0)
 				HealthTarget = 0;
 
@@ -72,11 +112,63 @@ namespace Laser.Entities
 				Manager.AddEntity(PrimaryWeapon = new BasicWeaponEntity(Level, this));
 			}
 
-		internal void GiveWeapon(WeaponEntity weapon)
+		internal void GivePrimaryWeapon<T>(Int32? ammo = null)
 			{
-			Manager.DestroyEntity(PrimaryWeapon);
-			PrimaryWeapon = weapon;
-			Manager.AddEntity(PrimaryWeapon);
+			var Weapon = CreateWeapon<T>();
+			Weapon.Ammo = ammo ?? Weapon.Ammo;
+
+			GivePrimaryWeapon(Weapon);
+			}
+
+		internal void GiveSecondaryWeapon<T>(Int32? ammo = null)
+			{
+			var Weapon = CreateWeapon<T>();
+			Weapon.Ammo = ammo ?? Weapon.Ammo;
+
+			GiveSecondaryWeapon(Weapon);
+			}
+
+		internal void GivePrimaryWeapon(WeaponEntity weapon)
+			{
+			var Existing = PrimaryWeapon;
+			GiveWeapon(ref Existing, weapon);
+			PrimaryWeapon = Existing;
+			}
+
+		internal void GiveSecondaryWeapon(WeaponEntity weapon)
+			{
+			var Existing = SecondaryWeapon;
+			GiveWeapon(ref Existing, weapon);
+			SecondaryWeapon = Existing;
+			}
+
+		private void GiveWeapon(ref WeaponEntity currentWeapon, WeaponEntity newWeapon)
+			{
+			if (currentWeapon != null && currentWeapon.GetType() == newWeapon.GetType())
+				currentWeapon.ScavengeAmmo(newWeapon);
+
+			else
+				{
+				if (currentWeapon != null)
+					Manager.DestroyEntity(currentWeapon);
+
+				currentWeapon = newWeapon;
+				Manager.AddEntity(currentWeapon);
+				}
+			}
+
+		private WeaponEntity CreateWeapon<T>()
+			{
+			if (typeof(T) == typeof(BasicWeaponEntity))
+				return new BasicWeaponEntity(Level, this);
+
+			if (typeof(T) == typeof(MachineGunWeaponEntity))
+				return new MachineGunWeaponEntity(Level, this);
+
+			if (typeof(T) == typeof(RocketWeaponEntity))
+				return new RocketWeaponEntity(Level, this);
+
+			throw new ArgumentOutOfRangeException();
 			}
 		}
 	}

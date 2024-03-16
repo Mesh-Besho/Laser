@@ -16,6 +16,8 @@ namespace Laser
 
 		public DifficultyLevel Difficulty { get; set; }
 
+		public Int32 InitialRocketAmmo => 3;
+
 		public Int32 MaxHealth
 			{
 			get
@@ -43,6 +45,8 @@ namespace Laser
 				return 100;
 				}
 			}
+
+		public Int32 MaxRocketAmmo => 20;
 
 		public Boolean CheatStartWithMachineGun { get; set; } = true;
 		}

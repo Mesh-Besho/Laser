@@ -1,5 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using System;
+﻿using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace Laser.Entities
 	{
@@ -8,9 +9,22 @@ namespace Laser.Entities
 		public Int32 Score { get; set; }
 		public Int32 HitPoints { get; set; }
 
-		protected TargetBaseEntity(LevelCodeBlock level)
+		public TargetBaseEntity(LevelCodeBlock level, String textureName, NewTargetLevelInstruction instruction = null)
 			: base(level)
 			{
+			DrawZ = LevelCodeBlock.LayerTargets;
+
+			if (textureName != null)
+				{
+				Sprite = new Sprite(Manager.Content.Load<Texture2D>(textureName));
+				Sprite.SetOriginCenter();
+				}
+
+			if (instruction != null)
+				{
+				HitPoints = instruction.Hitpoints;
+				Position = level.GetStartPosition(instruction.Offset, Sprite);
+				}
 			}
 
 		internal Boolean HitTest(Vector2 mousePosition)
@@ -23,13 +37,13 @@ namespace Laser.Entities
 
 		internal virtual void OnHit(WeaponEntity weapon, Vector2 hitLocation)
 			{
-			HitPoints--;
+			HitPoints-= weapon.Damage;
 
-			if (HitPoints == 0)
+			if (HitPoints <= 0)
 				OnDestroy(weapon, hitLocation);
 			}
 
-		private void OnDestroy(WeaponEntity weapon, Vector2 hitLocation)
+		internal virtual void OnDestroy(WeaponEntity weapon, Vector2 hitLocation)
 			{
 			Level.GetPlayer().AdjustScore(Score);
 
