@@ -49,7 +49,7 @@ namespace Laser
 
 			for (var i = 0; i < frameCount; i++)
 				{
-				_Frames[i] = new Rectangle((Int32)(CellX * size.X), (Int32)(CellY * size.Y), (Int32)size.X, (Int32)size.Y);
+				_Frames[i] = new Rectangle((Int32)offset.X + (Int32)(CellX * size.X), (Int32)offset.Y + (Int32)(CellY * size.Y), (Int32)size.X, (Int32)size.Y);
 
 				CellX++;
 

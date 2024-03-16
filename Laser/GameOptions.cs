@@ -16,6 +16,8 @@ namespace Laser
 
 		public DifficultyLevel Difficulty { get; set; }
 
+		public Boolean ShowTrainingLevel => false;
+
 		public Int32 InitialRocketAmmo => 3;
 
 		public Int32 MaxHealth

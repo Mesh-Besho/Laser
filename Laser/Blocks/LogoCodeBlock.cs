@@ -1,6 +1,6 @@
 ﻿namespace Laser
 	{
-	internal class LogoCodeBlock : StarfieldBitmapBlock
+	internal class LogoCodeBlock : StarfieldBitmapCodeBlock
 		{
 		public LogoCodeBlock(LaserGame game)
 			: base(game, "Extracted02")
