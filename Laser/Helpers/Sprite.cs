@@ -86,5 +86,26 @@ namespace Laser
 			// In this game we want only integer positions to keep the pixel grid sharp.
 			Origin = new Vector2((Int32)(Size.X / 2), (Int32)(Size.Y / 2));
 			}
+
+		internal Color[] GetCollisionTextureData(out Int32 width, out Int32 height)
+			{
+			var Area = GetSourceRectangle(0);
+			var Data = new Color[Area.Width * Area.Height];
+			Texture.GetData<Color>(0, Area, Data, 0, Data.Length);
+			
+			width = Area.Width;
+			height = Area.Height;
+			return Data;
+			}
+
+		internal Color GetPixel(Int32 x, Int32 y)
+			{
+			var SpriteArea = GetSourceRectangle(0);
+			var PixelArea = new Rectangle(SpriteArea.X + x, SpriteArea.Y + y, 1, 1);
+			var Data = new Color[1];
+			Texture.GetData<Color>(0, PixelArea, Data, 0, Data.Length);
+
+			return Data[0];
+			}
 		}
 	}

@@ -22,7 +22,8 @@ namespace Laser
 		public const Int32 LayerMouse =				100;
 
 		public Int32 LevelNumber { get; }
-		public MovementDirection Movement { get; private set; }
+		public MovementDirection Movement => _SuspendFile ? MovementDirection.Stopped : _Movement;
+		private MovementDirection _Movement;
 
 		private ContentManager _Content;
 		private MouseCrosshairEntity _Mouse;
@@ -33,7 +34,8 @@ namespace Laser
 		private Texture2D _Foreground;
 		private LevelScript _Script;
 		private LevelScriptReader _Reader;
-		
+		private Boolean _SuspendFile;
+
 		private Int32 _BackgroundScrollX;
 		private Int32 _BackgroundScrollY;
 
@@ -82,6 +84,12 @@ namespace Laser
 			if (Game.Input.GetButton(Keys.X).IsDown)
 				_Player.Die();
 
+			if (Game.Input.GetButton(Keys.Scroll).State == Input.ButtonState.Pressing)
+				_SuspendFile = !_SuspendFile;
+
+			if (_SuspendFile)
+				goto SkipFile;
+
 			if (!_Reader.Advance(out var command))
 				{
 				Finish();
@@ -89,7 +97,7 @@ namespace Laser
 				}
 
 			if(command is MoveLevelInstruction moveInstruction)
-				Movement = moveInstruction.Direction;
+				_Movement = moveInstruction.Direction;
 
 			else if (command is WriteLevelInstruction writeInstruction)
 				{
@@ -159,6 +167,8 @@ namespace Laser
 				if (_TextTtl == 0)
 					_Text = null;
 				}
+
+			SkipFile:
 
 			base.Update(gameTime);
 			}

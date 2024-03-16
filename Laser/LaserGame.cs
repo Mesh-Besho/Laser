@@ -38,14 +38,15 @@ namespace Laser
 			Content.RootDirectory = "Content";
 
 			_graphics = new GraphicsDeviceManager(this);
-			_graphics.PreferredBackBufferWidth = 320 * 3;
-			_graphics.PreferredBackBufferHeight = 200 * 3;
+			_graphics.PreferredBackBufferWidth = 320 * 6;
+			_graphics.PreferredBackBufferHeight = 200 * 6;
 			//_graphics.HardwareModeSwitch = false;
 			//_graphics.IsFullScreen = true;
 			//_graphics.SynchronizeWithVerticalRetrace = true;
 			_graphics.ApplyChanges();
 
-			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / 30d);
+			const Double DesiredFps = 30d;
+			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / DesiredFps);
 			IsFixedTimeStep = true;
 			IsMouseVisible = true;
 

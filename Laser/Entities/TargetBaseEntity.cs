@@ -29,10 +29,16 @@ namespace Laser.Entities
 
 		internal Boolean HitTest(Vector2 mousePosition)
 			{
-			// Does original do pixel-perfect or bounding box?
-
+			// Bounding box first
 			var Bounds = new Rectangle((Position - Sprite.Origin).ToPoint(), Sprite.Size.ToPoint());
-			return Bounds.Contains(mousePosition.ToPoint());
+			if (Bounds.Contains(mousePosition.ToPoint()))
+				{
+				// Pixel-perfect test if collision is likely
+				var Pixel = Sprite.GetPixel((Int32)mousePosition.X - Bounds.X, (Int32)mousePosition.Y - Bounds.Y);
+				return Pixel.A > 0;
+				}
+
+			return false;
 			}
 
 		internal virtual void OnHit(WeaponEntity weapon, Vector2 hitLocation)
