@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Diagnostics;
+using System.Text;
 using DqbReader.PackFiles;
 
 namespace DqbReader
@@ -66,8 +67,90 @@ namespace DqbReader
 				}
 			}
 
+		public DqbFont CreateBold()
+			{
+			var Bold = new DqbFont { Height = Height };
+
+			for (var i = 0; i < 256; i++)
+				{
+				var Normal = Glyphs[i];
+				Bold.Glyphs[i] = CreateBoldGlyph(Normal);
+				Bold.Widths[i] = Widths[i];
+				}
+
+			return Bold;
+			}
+
+		private Byte[] CreateBoldGlyph(Byte[] normal)
+			{
+			var Bold = new Byte[8];
+
+			for (var y = 0; y < 8; y++)
+				{
+				var NormalByte = normal[y];
+				Byte BoldByte = 0x00;
+
+				for (var x = 7; x >= 0; x--)
+					{
+					var NormalBit = (NormalByte & (Byte)(1 << (7 - x))) > 0;
+					var NormalBitLeft = x >= 1 ? ((NormalByte & (Byte)(1 << (8 - x))) > 0) : false;
+					BoldByte |= (NormalBit || NormalBitLeft) ? (Byte)(1 << (7 - x)) : (Byte)0;
+					}
+
+				Bold[y] = BoldByte;
+				}
+
+			return Bold;
+			}
+
+		public DqbFont CreateItalic()
+			{
+			var Italic = new DqbFont { Height = Height };
+
+			for (var i = 0; i < 256; i++)
+				{
+				var Normal = Glyphs[i];
+				Italic.Glyphs[i] = CreateItalicGlyph(Normal);
+				Italic.Widths[i] = Widths[i];
+				}
+
+			return Italic;
+			}
+
+		private Byte[] CreateItalicGlyph(Byte[] normal)
+			{
+			var Italic = new Byte[8];
+
+			for (var y = 0; y < 8; y++)
+				{
+				var NormalByte = normal[y];
+				Byte ItalicByte = 0x00;
+
+				for (var x = 7; x >= 0; x--)
+					{
+					Boolean NormalBit = false;
+
+					if (y < 1)
+						NormalBit = x >= 2 ? ((NormalByte & (Byte)(1 << (9 - x))) > 0) : false;
+
+					else if (y >= 5)
+						NormalBit = (NormalByte & (Byte)(1 << (7 - x))) > 0;
+
+					else
+						NormalBit = x >= 1 ? ((NormalByte & (Byte)(1 << (8 - x))) > 0) : false;
+
+					ItalicByte |= (NormalBit) ? (Byte)(1 << (7 - x)) : (Byte)0;
+					}
+
+				Italic[y] = ItalicByte;
+				}
+
+			return Italic;
+			}
+
 		public void RenderConsole(Char c)
 			{
+			var Output = new StringBuilder();
 			var Index = Encoding.ASCII.GetBytes(new[] { c })[0];
 
 			var Glyph = Glyphs[Index];
@@ -77,12 +160,15 @@ namespace DqbReader
 				{
 				for (var col = 0; col < Width; col++)
 					{
-					var Yes = (Glyph[row] & (Byte)(1 << (7 - col))) > 0; 
-					Console.Write(Yes ? '*' : ' ');
+					var Yes = (Glyph[row] & (Byte)(1 << (7 - col))) > 0;
+					Output.Append(Yes ? '*' : ' ');
 					}
 
-				Console.WriteLine();
+				Output.AppendLine();
 				}
+
+			Console.Write(Output);
+			Debug.Write(Output);
 			}
 		}
 	}

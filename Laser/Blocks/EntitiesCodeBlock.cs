@@ -39,11 +39,15 @@ namespace Laser
 
 		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
 
+		void IEntityManager.ClearEntities() => ClearEntities();
+
 		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
 
-		protected void AddEntity(Entity entity) => _Entities.Add(entity);
+		protected virtual void AddEntity(Entity entity) => _Entities.Add(entity);
 
-		protected void DestroyEntity(Entity entity) => _Entities.Remove(entity);
+		protected virtual void DestroyEntity(Entity entity) => _Entities.Remove(entity);
+
+		protected virtual void ClearEntities() => _Entities.Clear();
 
 		public T[] GetEntities<T>() where T : Entity => _Entities.Get<T>();
 

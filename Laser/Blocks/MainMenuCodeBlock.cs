@@ -1,21 +1,19 @@
 ﻿using System;
-using System.IO;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Laser.Entities;
-using Laser.Helpers;
-using Laser.Levels;
 
 namespace Laser
 	{
 	internal class MainMenuCodeBlock : EntitiesCodeBlock
 		{
+		private const Int32 CreditsSeconds = 10;
+
 		private Texture2D _Background;
 		private Sprite _StartItemSprite;
 		private Sprite _OptionsItemSprite;
 		private Sprite _QuitItemSprite;
+
+		private Single _ElapsedSeconds = 0;
 
 		internal MainMenuCodeBlock(LaserGame game)
 			: base(game)
@@ -42,6 +40,19 @@ namespace Laser
 			}
 
 		public override Boolean ShowMouse => true;
+
+		internal override void Update(GameTime gameTime)
+			{
+			base.Update(gameTime);
+
+			_ElapsedSeconds += (Single)gameTime.ElapsedGameTime.TotalSeconds;
+
+			if(_ElapsedSeconds > CreditsSeconds)
+				{
+				_ElapsedSeconds = 0;
+				ScheduleChild(new CreditsCodeBlock(Game));
+				}
+			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{

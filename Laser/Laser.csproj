@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net6.0</TargetFramework>
@@ -19,15 +19,19 @@
     <None Remove="Content\obj\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Content\EGA.FNT" />
     <None Remove="Content\HITECH.FNT" />
     <None Remove="Content\LASER.LDT" />
     <None Remove="Icon.ico" />
     <None Remove="Icon.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Content\HITECH.FNT">
+    <Content Include="Content\EGA.FNT">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+		<Content Include="Content\HITECH.FNT">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
     <Content Include="Content\LASER.LDT">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

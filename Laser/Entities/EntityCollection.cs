@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Laser.Entities;
 
@@ -16,6 +17,8 @@ namespace Laser
 		internal void Add(Entity entity) => _Entities.Add(entity);
 
 		internal void Remove(Entity entity) => _Entities.Remove(entity);
+
+		internal void Clear() => _Entities.Clear();
 
 		public T[] Get<T>() where T : Entity => _Entities.OfType<T>().ToArray();
 

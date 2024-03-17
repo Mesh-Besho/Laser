@@ -5,10 +5,13 @@ namespace Laser
 	{
 	internal interface IEntityManager
 		{
+		LaserGame Game { get; }
 		ContentManager Content { get; }
 
 		void AddEntity(Entity entity);
 		void DestroyEntity(Entity entity);
+		void ClearEntities();
+
 		T[] GetEntities<T>() where T : Entity;
 		}
 	}

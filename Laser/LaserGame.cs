@@ -21,6 +21,10 @@ namespace Laser
 
 		public SpriteFont SystemFont { get; private set; }
 		public SpriteFont GameFont { get; private set; }
+		public SpriteFont EgaFont { get; private set; }
+		public SpriteFont EgaBoldFont { get; private set; }
+		public SpriteFont EgaItalicFont { get; private set; }
+		public SpriteFont EgaBoldItalicFont { get; private set; }
 		public Texture2D Pixel { get; private set; }
 
 		private Boolean ShowDebug { get; set; }
@@ -80,7 +84,11 @@ namespace Laser
 		protected override void LoadContent()
 			{
 			SystemFont = Content.Load<SpriteFont>("SystemFont");
-			GameFont = DqbHelper.LoadDqbFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "HiTech.fnt"));
+			GameFont = FontHelper.LoadDqbFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "HiTech.fnt"));
+			EgaFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"));
+			EgaBoldFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), bold: true);
+			EgaItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), italic: true);
+			EgaBoldItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), bold: true, italic: true);
 
 			using (var pack = PackFile.Open(Path.Combine(Content.RootDirectory, "Laser.ldt")))
 				{
