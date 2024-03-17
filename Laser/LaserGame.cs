@@ -11,7 +11,7 @@ using Laser.Input;
 
 namespace Laser
 	{
-	internal class LaserGame : Game
+	internal class LaserGame : Game, ICodeBlockScheduler
 		{
 		public static readonly Random Chaos = new Random();
 
@@ -23,17 +23,20 @@ namespace Laser
 		public SpriteFont GameFont { get; private set; }
 		public Texture2D Pixel { get; private set; }
 
-		private FrameCounter _frameCounter = new FrameCounter();
+		private Boolean ShowDebug { get; set; }
+		private FrameCounter _FrameCounter = new FrameCounter();
 
 		internal GameOptions Options { get; }
 		internal MouseState MouseInfo { get; private set; }
 		internal Vector2 MousePosition { get; private set; }
 		internal InputStateManager Input { get; private set; }
 
-		private Queue<CodeBlock> _Blocks = new Queue<CodeBlock>();
+		private Stack<Queue<CodeBlock>> _BlockQueueStack;
 		private CodeBlock _CurrentBlock;
-		
-		public LaserGame()
+		private CodeBlock _LastBlock;
+		private Boolean _ScheduleModified;
+
+        public LaserGame()
 			{
 			Content.RootDirectory = "Content";
 
@@ -60,12 +63,17 @@ namespace Laser
 
 			Window.Title = "LASER";
 
-			//_Blocks.Enqueue(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
-			//_Blocks.Enqueue(new LogoCodeBlock(this));
-			_Blocks.Enqueue(new MainMenuCodeBlock(this));
-			
+			var InitialBlocks = new CodeBlock[]
+				{
+				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
+				new LogoCodeBlock(this),
+				new MainMenuCodeBlock(this)
+				};
+
+			_BlockQueueStack = new Stack<Queue<CodeBlock>>(new[] { new Queue<CodeBlock>(InitialBlocks) });
+
 			base.Initialize();
-			
+
 			Input = new InputStateManager();
 			}
 
@@ -88,53 +96,114 @@ namespace Laser
 
 		protected override void Update(GameTime gameTime)
 			{
-			var Block = GetCurrentBlock();
+			_CurrentBlock = GetBlock();
 
-			if (Block == null)
+			if (_CurrentBlock == null)
 				{
 				Exit();
 				return;
 				}
 
+			_LastBlock = _CurrentBlock;
+
 			Input.Update(gameTime.ElapsedGameTime);
 			MouseInfo = Mouse.GetState();
 			MousePosition = ScreenToGame(MouseInfo.Position).ToVector2();
 
-			Block.Update(gameTime);
+			_CurrentBlock.Update(gameTime);
+
+			if (Input.GetButton(Keys.D).State == Laser.Input.ButtonState.Pressing)
+				ShowDebug = !ShowDebug;
 
 			base.Update(gameTime);
 			}
 
-		private CodeBlock GetCurrentBlock()
+		private void ApplySettings(CodeBlock code)
 			{
-			var IsNewBlock = false;
+			IsMouseVisible = code.ShowMouse;
+			}
 
-			while (_CurrentBlock == null || _CurrentBlock.IsFinished)
+		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, params CodeBlock[] codeBlock)
+			{
+			Queue<CodeBlock> Queue;
+
+			if (mode == CodeBlockScheduleMode.Next)
+				Queue = _BlockQueueStack.Peek();
+
+			else if (mode == CodeBlockScheduleMode.Child)
 				{
-				if (_CurrentBlock?.Successor != null)
-					{
-					_CurrentBlock = _CurrentBlock.Successor;
-					IsNewBlock = true;
-					break;
-					}
-
-				if (!_Blocks.TryDequeue(out var block))
-					{
-					_CurrentBlock = null;
-					break;
-					}
-
-				_CurrentBlock = block;
-				IsNewBlock = true;
+				Queue = new Queue<CodeBlock>();
+				_BlockQueueStack.Push(Queue);
 				}
 
-			if (_CurrentBlock != null && IsNewBlock)
+			else
+				throw new ArgumentOutOfRangeException(nameof(mode));
+
+			foreach (var block in codeBlock)
+				Queue.Enqueue(block);
+
+			_ScheduleModified = true;
+			}
+
+		private CodeBlock GetBlock()
+			{
+			CodeBlock CurrentBlock;
+
+			while (true)
 				{
-				// Apply settings
-				IsMouseVisible = _CurrentBlock?.ShowMouse ?? true;
+				CurrentBlock = GetBlockInner();
+
+				// Same block as before
+				if (ReferenceEquals(_LastBlock, CurrentBlock))
+					return CurrentBlock;
+
+				// Different block
+				_LastBlock?.OnStop();
+
+				if (CurrentBlock == null)
+					return null;
+
+				_ScheduleModified = false;
+				CurrentBlock?.Start(this);
+
+				if (!_ScheduleModified)
+					break;
+
+				//CurrentBlock.OnStop();
 				}
 
-			return _CurrentBlock;
+			ApplySettings(CurrentBlock);
+			return CurrentBlock;
+			}
+
+		private CodeBlock GetBlockInner()
+			{
+			while (true)
+				{
+				if (!_BlockQueueStack.TryPeek(out var currentQueue))
+					return null;
+
+				while (true)
+					{
+					if (!currentQueue.TryPeek(out var currentBlock))
+						{
+						// End of queue. Can pop?
+						_BlockQueueStack.Pop();
+						break;
+						}
+
+					// Found a queue with something in it
+
+					if (currentBlock.IsFinished)
+						{
+						// Finished, next block?
+						currentQueue.Dequeue();
+						continue;
+						}
+
+					return currentBlock;
+					}
+				}
 			}
 
 		protected override void Draw(GameTime gameTime)
@@ -151,17 +220,47 @@ namespace Laser
 			
 			_SpriteBatch.Draw(_Target, GraphicsDevice.Viewport.Bounds, Color.White);
 
-			var deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-			_frameCounter.Update(deltaTime);
-			var fps = string.Format("FPS: {0}", _frameCounter.AverageFramesPerSecond);
-			_SpriteBatch.DrawString(SystemFont, fps, new Vector2(1, 1), Color.Wheat);
-
-			var Ms = Mouse.GetState().Position;
-			_SpriteBatch.DrawString(SystemFont, ScreenToGame(Ms).ToString(), new Vector2(1, 16), Color.Wheat);
+			if (ShowDebug)
+				DrawDebug();
 
 			_SpriteBatch.End();
 
 			base.Draw(gameTime);
+
+			_FrameCounter.Update((Single)gameTime.ElapsedGameTime.TotalSeconds);
+			}
+
+		private void DrawDebug()
+			{
+			var Lines = new List<String> { String.Empty };
+
+			// FPS
+			Lines.Add($"FPS: {_FrameCounter.AverageFramesPerSecond}");
+			Lines.Add("");
+
+			// Mouse
+			var Ms = Mouse.GetState().Position;
+			Lines.Add(ScreenToGame(Ms).ToString());
+			Lines.Add("");
+
+			// Blocks
+			var Queues = _BlockQueueStack.ToArray();
+			for (var qi = 0; qi < Queues.Length; qi++)
+				{
+				var Blocks = Queues[qi].ToArray();
+
+				for (var bi = 0; bi < Blocks.Length; bi++)
+					Lines.Add(Blocks[bi].ToString());
+
+				Lines.Add(qi == Queues.Length - 1 ? "" : "^^^");
+				}
+
+			var MaxLength = Lines.Max(l => l.Length);
+
+			_SpriteBatch.DrawRectangle(new Rectangle(0, 0, 16 + MaxLength * 10, 16 * Lines.Count), new Color(0, 0, 0, 220));
+
+			for (var i = 0; i < Lines.Count; i++)
+				_SpriteBatch.DrawString(SystemFont, Lines[i], new Vector2(16, i * 16), Color.Wheat);
 			}
 
 		internal Point ScreenToGame(Point position)
@@ -169,43 +268,6 @@ namespace Laser
 			var X = (Int32)(((Single)position.X / Window.ClientBounds.Width) * 320f);
 			var Y = (Int32)(((Single)position.Y / Window.ClientBounds.Height) * 200f);
 			return new Point(X, Y);
-			}
-		}
-
-	public class FrameCounter
-		{
-		public FrameCounter()
-			{
-			}
-
-		public long TotalFrames { get; private set; }
-		public float TotalSeconds { get; private set; }
-		public float AverageFramesPerSecond { get; private set; }
-		public float CurrentFramesPerSecond { get; private set; }
-
-		public const int MAXIMUM_SAMPLES = 100;
-
-		private Queue<float> _sampleBuffer = new Queue<float>();
-
-		public  bool Update(float deltaTime)
-			{
-			CurrentFramesPerSecond = 1.0f / deltaTime;
-
-			_sampleBuffer.Enqueue(CurrentFramesPerSecond);
-
-			if (_sampleBuffer.Count > MAXIMUM_SAMPLES)
-				{
-				_sampleBuffer.Dequeue();
-				AverageFramesPerSecond = _sampleBuffer.Average(i => i);
-				}
-			else
-				{
-				AverageFramesPerSecond = CurrentFramesPerSecond;
-				}
-
-			TotalFrames++;
-			TotalSeconds += deltaTime;
-			return true;
 			}
 		}
 	}

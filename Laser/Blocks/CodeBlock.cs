@@ -8,25 +8,67 @@ namespace Laser
 		{
 		public LaserGame Game { get; }
 
+		public Boolean IsStarted { get; private set; }
+		public Boolean IsFinished { get; private set; }
+
+		private ICodeBlockScheduler _Scheduler;
+
 		public CodeBlock(LaserGame game)
 			{
 			Game = game;
 			}
 
+		public override String ToString() => GetType().Name.Replace("CodeBlock", String.Empty);
+
 		public virtual Boolean ShowMouse => true;
 
-		public Boolean IsFinished { get; private set; }
-		public CodeBlock Successor { get; private set; }
-
-		protected void Finish()
+		internal void Start(ICodeBlockScheduler scheduler)
 			{
-			IsFinished = true;
+			if (IsStarted)
+				return;
+
+			_Scheduler = scheduler;
+
+			OnStart();
+
+			IsStarted = true;
 			}
 
-        protected void Finish(CodeBlock successor)
+		internal void Stop()
 			{
-			Successor = successor;
-			Finish();
+			if (!IsStarted)
+				return;
+
+			OnStop();
+
+			IsStarted = false;
+			}
+
+		protected internal virtual void OnStart()
+			{
+			}
+
+		protected internal virtual void OnStop()
+			{
+			}
+
+		protected void ScheduleChild(params CodeBlock[] children)
+			{
+			if (children == null || children.Length == 0)
+				return;
+
+			_Scheduler.ScheduleBlock(CodeBlockScheduleMode.Child, children);
+			}
+
+        protected void Finish(CodeBlock successor = null)
+			{
+			if (IsFinished)
+				return;
+
+			if (successor != null)
+				_Scheduler.ScheduleBlock(CodeBlockScheduleMode.Next, successor);
+
+			IsFinished = true;
 			}
 
         internal abstract void Update(GameTime gameTime);

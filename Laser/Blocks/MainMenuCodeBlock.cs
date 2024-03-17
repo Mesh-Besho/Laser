@@ -53,8 +53,7 @@ namespace Laser
 		internal void OnStartPressed()
 			{
 			var FirstLevel = Game.Options.ShowTrainingLevel ? 0 : 1;
-			var StartBlocks = new NestedCodeBlock(Game, new TitleCardCodeBlock(Game, FirstLevel), new LevelCodeBlock(Game, FirstLevel));
-			Finish(StartBlocks);
+			ScheduleChild(new LevelCodeBlock(Game, FirstLevel));
 			}
 
 		internal void OnOptionsPressed()
@@ -63,6 +62,7 @@ namespace Laser
 
 		internal void OnQuitPressed()
 			{
+			Finish();
 			}
 		}
 	}

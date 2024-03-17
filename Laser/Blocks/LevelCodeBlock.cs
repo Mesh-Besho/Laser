@@ -65,6 +65,15 @@ namespace Laser
 			_Reader = new LevelScriptReader(_Script);
 			}
 
+		public override string ToString() => $"Level({LevelNumber})";
+
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			ScheduleChild(new TitleCardCodeBlock(Game, LevelNumber));
+			}
+
 		public override Boolean ShowMouse => false;
 
 		// Currently all levels are classic
