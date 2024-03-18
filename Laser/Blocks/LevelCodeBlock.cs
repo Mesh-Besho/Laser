@@ -101,7 +101,7 @@ namespace Laser
 
 			if (!_Reader.Advance(out var command))
 				{
-				Finish();
+				Finish(new LevelCodeBlock(Game, LevelNumber + 1));
 				return;
 				}
 

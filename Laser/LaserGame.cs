@@ -10,8 +10,8 @@ using Laser.Helpers;
 using Laser.Input;
 
 namespace Laser
-	{
-	internal class LaserGame : Game, ICodeBlockScheduler
+{
+    internal class LaserGame : Game, ICodeBlockScheduler
 		{
 		public static readonly Random Chaos = new Random();
 
@@ -34,12 +34,19 @@ namespace Laser
 		internal Vector2 MousePosition { get; private set; }
 		internal InputStateManager Input { get; private set; }
 
-		private Stack<Queue<CodeBlock>> _BlockQueueStack;
+		private Stack<Queue<QueuedCodeBlock>> _BlockQueueStack;
 		private CodeBlock _CurrentBlock;
 		private CodeBlock _LastBlock;
+		private TransitionCodeBlock _TransitionCodeBlock;
 		private Boolean _ScheduleModified;
 
-        public LaserGame()
+		private class QueuedCodeBlock
+			{
+			public CodeBlock Code { get; set; }
+			public Func<CodeBlock, CodeBlock, TransitionCodeBlock> TransitionFactory { get; set; }
+			}
+
+		public LaserGame()
 			{
 			Content.RootDirectory = "Content";
 
@@ -71,9 +78,9 @@ namespace Laser
 				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
 				new LogoCodeBlock(this),
 				new MainMenuCodeBlock(this)
-				};
+				}.Select(c => new QueuedCodeBlock { Code = c });
 
-			_BlockQueueStack = new Stack<Queue<CodeBlock>>(new[] { new Queue<CodeBlock>(InitialBlocks) });
+			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>(new[] { new Queue<QueuedCodeBlock>(InitialBlocks) });
 
 			base.Initialize();
 
@@ -103,7 +110,7 @@ namespace Laser
 
 		protected override void Update(GameTime gameTime)
 			{
-			_CurrentBlock = GetBlock();
+			_CurrentBlock = GetBlock(out var transitionFactory);
 
 			if (_CurrentBlock == null)
 				{
@@ -111,12 +118,25 @@ namespace Laser
 				return;
 				}
 
+			if (!ReferenceEquals(_LastBlock, _CurrentBlock) && transitionFactory != null)
+				_TransitionCodeBlock = transitionFactory(_LastBlock, _CurrentBlock);
+
 			_LastBlock = _CurrentBlock;
 
 			Input.Update(gameTime.ElapsedGameTime);
 			MousePosition = ScreenToGame(Input.MousePosition).ToVector2();
 
-			_CurrentBlock.Update(gameTime);
+			if (_TransitionCodeBlock != null)
+				{
+				if (_TransitionCodeBlock.IsFinished || !ReferenceEquals(_TransitionCodeBlock.NewBlock, _CurrentBlock))
+					_TransitionCodeBlock = null;
+
+				else
+					_TransitionCodeBlock.Update(gameTime);
+				}
+
+			if (_TransitionCodeBlock == null)
+				_CurrentBlock.Update(gameTime);
 
 			if (Input.GetButton(Keys.D).State == Laser.Input.ButtonState.Pressing)
 				ShowDebug = !ShowDebug;
@@ -131,14 +151,14 @@ namespace Laser
 
 		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, params CodeBlock[] codeBlock)
 			{
-			Queue<CodeBlock> Queue;
+			Queue<QueuedCodeBlock> Queue;
 
 			if (mode == CodeBlockScheduleMode.Next)
 				Queue = _BlockQueueStack.Peek();
 
 			else if (mode == CodeBlockScheduleMode.Child)
 				{
-				Queue = new Queue<CodeBlock>();
+				Queue = new Queue<QueuedCodeBlock>();
 				_BlockQueueStack.Push(Queue);
 				}
 
@@ -146,18 +166,25 @@ namespace Laser
 				throw new ArgumentOutOfRangeException(nameof(mode));
 
 			foreach (var block in codeBlock)
-				Queue.Enqueue(block);
+				{
+				var QueuedBlock = new QueuedCodeBlock { Code = block };
+
+				if (block is CreditsCodeBlock)
+					QueuedBlock.TransitionFactory = (a, b) => new CrossFadeTransitionCodeBlock(a, b, TimeSpan.FromSeconds(0.5));
+
+				Queue.Enqueue(QueuedBlock);
+				}
 
 			_ScheduleModified = true;
 			}
 
-		private CodeBlock GetBlock()
+		private CodeBlock GetBlock(out Func<CodeBlock, CodeBlock, TransitionCodeBlock> transitionFactory)
 			{
 			CodeBlock CurrentBlock;
 
 			while (true)
 				{
-				CurrentBlock = GetBlockInner();
+				CurrentBlock = GetBlockInner(out transitionFactory);
 
 				// Same block as before
 				if (ReferenceEquals(_LastBlock, CurrentBlock))
@@ -182,8 +209,10 @@ namespace Laser
 			return CurrentBlock;
 			}
 
-		private CodeBlock GetBlockInner()
+		private CodeBlock GetBlockInner(out Func<CodeBlock, CodeBlock, TransitionCodeBlock> transitionFactory)
 			{
+			transitionFactory = default;
+
 			while (true)
 				{
 				if (!_BlockQueueStack.TryPeek(out var currentQueue))
@@ -200,14 +229,15 @@ namespace Laser
 
 					// Found a queue with something in it
 
-					if (currentBlock.IsFinished)
+					if (currentBlock.Code.IsFinished)
 						{
 						// Finished, next block?
 						currentQueue.Dequeue();
 						continue;
 						}
 
-					return currentBlock;
+					transitionFactory = currentBlock.TransitionFactory;
+					return currentBlock.Code;
 					}
 				}
 			}
@@ -215,9 +245,11 @@ namespace Laser
 		protected override void Draw(GameTime gameTime)
 			{
 			GraphicsDevice.SetRenderTarget(_Target);
-
 			_SpriteBatch.Begin();
-			_CurrentBlock?.Draw(GraphicsDevice, _SpriteBatch, gameTime);
+			if (_TransitionCodeBlock != null)
+				_TransitionCodeBlock.Draw(GraphicsDevice, _SpriteBatch, gameTime);
+			else
+				_CurrentBlock?.Draw(GraphicsDevice, _SpriteBatch, gameTime);
 			_SpriteBatch.End();
 
 			GraphicsDevice.SetRenderTarget(null);
@@ -256,7 +288,7 @@ namespace Laser
 				var Blocks = Queues[qi].ToArray();
 
 				for (var bi = 0; bi < Blocks.Length; bi++)
-					Lines.Add(Blocks[bi].ToString());
+					Lines.Add(Blocks[bi].Code.ToString());
 
 				Lines.Add(qi == Queues.Length - 1 ? "" : "^^^");
 				}

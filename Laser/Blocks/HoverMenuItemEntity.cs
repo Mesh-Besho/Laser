@@ -33,7 +33,7 @@ namespace Laser
 
 			_IsHovered = _Bounds.Contains(_Menu.Game.MousePosition);
 
-			if (_IsHovered && _Menu.Game.Input.GetButton(MouseButtons.Primary).IsDown)
+			if (_IsHovered && _Menu.Game.Input.GetButton(MouseButtons.Primary).State == ButtonState.Pressing)
 				_Callback();
 			}
 
