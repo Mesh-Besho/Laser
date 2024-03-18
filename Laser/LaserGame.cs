@@ -31,7 +31,6 @@ namespace Laser
 		private FrameCounter _FrameCounter = new FrameCounter();
 
 		internal GameOptions Options { get; }
-		internal MouseState MouseInfo { get; private set; }
 		internal Vector2 MousePosition { get; private set; }
 		internal InputStateManager Input { get; private set; }
 
@@ -115,8 +114,7 @@ namespace Laser
 			_LastBlock = _CurrentBlock;
 
 			Input.Update(gameTime.ElapsedGameTime);
-			MouseInfo = Mouse.GetState();
-			MousePosition = ScreenToGame(MouseInfo.Position).ToVector2();
+			MousePosition = ScreenToGame(Input.MousePosition).ToVector2();
 
 			_CurrentBlock.Update(gameTime);
 

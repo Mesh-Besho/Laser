@@ -1,61 +1,129 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
 namespace Laser.Input
 	{
+	internal static class InputExtensions
+		{
+		public static Boolean IsButtonDown(this MouseState state, MouseButtons button)
+			{
+			if (button == MouseButtons.Primary)
+				return state.LeftButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed;
+
+			if (button == MouseButtons.Secondary)
+				return state.RightButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed;
+
+			return false;
+			}
+
+		public static MouseButtons[] GetPressedButtons(this MouseState state)
+			{
+			var Output = new List<MouseButtons>(2);
+
+			if (state.LeftButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed)
+				Output.Add(MouseButtons.Primary);
+
+			if (state.RightButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed)
+				Output.Add(MouseButtons.Secondary);
+
+			return Output.ToArray();
+			}
+		}
+
 	internal class InputStateManager
 		{
-		private Dictionary<Keys, ButtonInputInfo> _KeyboardStates;
+		private Dictionary<Keys, ButtonInputInfo> _KeyboardButtonStates;
+		private Dictionary<MouseButtons, ButtonInputInfo> _MouseButtonStates;
+
+		public Point MousePosition { get; private set; }
+
+		private static readonly ButtonInputInfo _DefaultInfo = new ButtonInputInfo(ButtonState.Released);
 
 		public InputStateManager()
 			{
-			_KeyboardStates = new Dictionary<Keys, ButtonInputInfo>();
+			_KeyboardButtonStates = new Dictionary<Keys, ButtonInputInfo>();
+			_MouseButtonStates = new Dictionary<MouseButtons, ButtonInputInfo>();
 			}
 
 		public void Update(TimeSpan deltaTime)
 			{
 			var KeyState = Keyboard.GetState();
+			UpdateButtons(_KeyboardButtonStates, KeyState, v => v.GetPressedKeys(), (s, v) => s.IsKeyDown(v), deltaTime);
 
-			foreach (var keyState in _KeyboardStates.ToArray())
+			var MouseState = Mouse.GetState();
+			UpdateButtons(_MouseButtonStates, MouseState, v => v.GetPressedButtons(), (s, v) => s.IsButtonDown(v), deltaTime);
+			MousePosition = MouseState.Position;
+			}
+
+		private void UpdateButtons<TEnum, TState>(Dictionary<TEnum, ButtonInputInfo> existingState, TState newState, Func<TState, TEnum[]> getAllPressed, Func<TState, TEnum, Boolean> isPressed, TimeSpan deltaTime)
+			{
+			foreach (var keyState in existingState.ToArray())
 				{
 				if (keyState.Value.State == ButtonState.Releasing)
 					{
 					// If current state is releasing, it is either going to become 'Released' or has been re-pressed and should go to 'Pressing'.
 					// Either way this is achieved by removing it from the current states. If it is being re-pressed it will get added in next step.
-					_KeyboardStates.Remove(keyState.Key);
+					existingState.Remove(keyState.Key);
 					}
 
-				else if (KeyState.IsKeyDown(keyState.Key))
+				else if (isPressed(newState, keyState.Key))
 					{
 					if (keyState.Value.State == ButtonState.Pressing)
-						_KeyboardStates[keyState.Key] = keyState.Value.Update(ButtonState.Pressed, deltaTime.Ticks);
+						existingState[keyState.Key] = keyState.Value.Update(ButtonState.Pressed, deltaTime.Ticks);
 
 					else if (keyState.Value.State == ButtonState.Pressed)
-						_KeyboardStates[keyState.Key] = keyState.Value.Update(ButtonState.Pressed, deltaTime.Ticks);
+						existingState[keyState.Key] = keyState.Value.Update(ButtonState.Pressed, deltaTime.Ticks);
 					}
 
 				else
 					{
 					// The only remaining possibility is that a key has just been released
-					_KeyboardStates[keyState.Key] = keyState.Value.Update(ButtonState.Releasing, 0);
+					existingState[keyState.Key] = keyState.Value.Update(ButtonState.Releasing, 0);
 					}
 				}
 
-			foreach (var pressedKey in KeyState.GetPressedKeys())
+			foreach (var pressedKey in getAllPressed(newState))
 				{
 				// Add down time only if not already present
-				_KeyboardStates.TryAdd(pressedKey, new ButtonInputInfo(pressedKey, ButtonState.Pressing));
+				existingState.TryAdd(pressedKey, new ButtonInputInfo(ButtonState.Pressing));
 				}
 			}
 
-		public ButtonInputInfo GetButton(Keys key)
+		public ButtonInputInfo GetButton(Keys button)
 			{
-			if (_KeyboardStates.TryGetValue(key, out var state))
+			if (_KeyboardButtonStates.TryGetValue(button, out var state))
 				return state;
 
-			return new ButtonInputInfo(key, ButtonState.Released);
+			return _DefaultInfo;
+			}
+
+		public ButtonInputInfo GetButton(MouseButtons button)
+			{
+			if (_MouseButtonStates.TryGetValue(button, out var state))
+				return state;
+
+			return _DefaultInfo;
+			}
+
+		/// <summary>
+		/// User is pressing (previously unpressed) the proverbial 'Any' key, as in most keyboard keys, mouse buttons, gamepad buttons,
+		/// anything that could indicate a wish to skip or proceed past something.
+		/// </summary>
+		public Boolean IsPressingProverbialAnyKey
+			{
+			get
+				{
+				if (_KeyboardButtonStates.Values.Any(b => b.State == ButtonState.Pressing))
+					return true;
+
+				if (_MouseButtonStates.Values.Any(b => b.State == ButtonState.Pressing))
+					return true;
+
+				return false;
+				}
 			}
 		}
 	}

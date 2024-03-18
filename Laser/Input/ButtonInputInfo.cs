@@ -1,17 +1,14 @@
 ﻿using System;
-using Microsoft.Xna.Framework.Input;
 
 namespace Laser.Input
 	{
 	internal struct ButtonInputInfo
 		{
-		public readonly Keys Key;
 		public readonly ButtonState State;
 		public readonly Int64 DownTime;
 
-		public ButtonInputInfo(Keys key, ButtonState state, Int64 time = 0)
+		public ButtonInputInfo(ButtonState state, Int64 time = 0)
 			{
-			Key = key;
 			State = state;
 			DownTime = time;
 			}
@@ -24,7 +21,7 @@ namespace Laser.Input
 		/// <returns>New instance of <see cref="ButtonInputInfo"/>.</returns>
 		public ButtonInputInfo Update(ButtonState state, Int64 deltaTime)
 			{
-			return new ButtonInputInfo(Key, state, DownTime + deltaTime);
+			return new ButtonInputInfo(state, DownTime + deltaTime);
 			}
 
 		/// <summary>

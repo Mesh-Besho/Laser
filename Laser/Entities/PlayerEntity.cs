@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using Laser.Input;
 
 namespace Laser.Entities
 	{
@@ -45,7 +46,7 @@ namespace Laser.Entities
 			if (Health <= 0)
 				Die();
 
-			if (Level.Game.MouseInfo.LeftButton == ButtonState.Pressed)
+			if (Level.Game.Input.GetButton(MouseButtons.Primary).IsDown)
 				{
 				if (!_LeftMouseDown)
 					PrimaryWeapon?.TriggerDown();
@@ -61,7 +62,7 @@ namespace Laser.Entities
 				_LeftMouseDown = false;
 				}
 
-			if (Level.Game.MouseInfo.RightButton == ButtonState.Pressed)
+			if (Level.Game.Input.GetButton(MouseButtons.Secondary).IsDown)
 				{
 				if (!_RightMouseDown)
 					SecondaryWeapon?.TriggerDown();

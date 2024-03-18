@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Laser.Entities;
+using Laser.Input;
 
 namespace Laser
 	{
@@ -32,7 +33,7 @@ namespace Laser
 
 			_IsHovered = _Bounds.Contains(_Menu.Game.MousePosition);
 
-			if (_IsHovered && _Menu.Game.MouseInfo.LeftButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed)
+			if (_IsHovered && _Menu.Game.Input.GetButton(MouseButtons.Primary).IsDown)
 				_Callback();
 			}
 

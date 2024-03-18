@@ -45,12 +45,18 @@ namespace Laser
 			{
 			base.Update(gameTime);
 
-			_ElapsedSeconds += (Single)gameTime.ElapsedGameTime.TotalSeconds;
-
-			if(_ElapsedSeconds > CreditsSeconds)
-				{
+			if (Game.Input.IsPressingProverbialAnyKey)
 				_ElapsedSeconds = 0;
-				ScheduleChild(new CreditsCodeBlock(Game));
+
+			else
+				{
+				_ElapsedSeconds += (Single)gameTime.ElapsedGameTime.TotalSeconds;
+
+				if (_ElapsedSeconds > CreditsSeconds)
+					{
+					_ElapsedSeconds = 0;
+					ScheduleChild(new CreditsCodeBlock(Game));
+					}
 				}
 			}
 

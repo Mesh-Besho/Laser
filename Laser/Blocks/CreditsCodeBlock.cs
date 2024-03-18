@@ -134,6 +134,17 @@ namespace Laser
 			AddEntity(new ShinyTextEntity(this, Line.Text, Position, Line.Font, Line.Color));
 			}
 
+		internal override void Update(GameTime gameTime)
+			{
+			if (Game.Input.IsPressingProverbialAnyKey)
+				{
+				Finish();
+				return;
+				}
+
+			base.Update(gameTime);
+			}
+
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, Vector2.Zero, Color.White);

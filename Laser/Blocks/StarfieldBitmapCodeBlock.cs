@@ -56,7 +56,7 @@ namespace Laser
 			if (!_Blocked)
 				_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
 
-			else if (WaitForInput && IsInputPressed())
+			else if (WaitForInput && Game.Input.IsPressingProverbialAnyKey)
 				{
 				_AllowBlock = false;
 				_ElapsedSeconds = FadeInTime.TotalSeconds + HoldTime.TotalSeconds;
@@ -71,11 +71,6 @@ namespace Laser
 
 			UpdateStars(_LightStars, 2);
 			UpdateStars(_DarkStars, 1);
-			}
-
-		private Boolean IsInputPressed()
-			{
-			return Game.MouseInfo.LeftButton == Microsoft.Xna.Framework.Input.ButtonState.Pressed;
 			}
 
 		private void UpdateStars(Vector2[] stars, Int32 movement)
