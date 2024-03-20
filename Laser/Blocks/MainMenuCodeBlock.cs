@@ -69,7 +69,7 @@ namespace Laser
 
 		internal void OnStartPressed()
 			{
-			var FirstLevel = Game.Options.ShowTrainingLevel ? 0 : 1;
+			var FirstLevel = Game.Options.CheatStartAtLevel ?? (Game.Options.ShowTrainingLevel ? 0 : 1);
 			ScheduleChild(new LevelCodeBlock(Game, FirstLevel));
 			}
 

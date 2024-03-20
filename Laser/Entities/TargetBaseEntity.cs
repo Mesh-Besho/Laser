@@ -43,7 +43,7 @@ namespace Laser.Entities
 
 		internal virtual void OnHit(WeaponEntity weapon, Vector2 hitLocation)
 			{
-			HitPoints-= weapon.Damage;
+			HitPoints -= weapon.Damage;
 
 			if (HitPoints <= 0)
 				OnDestroy(weapon, hitLocation);

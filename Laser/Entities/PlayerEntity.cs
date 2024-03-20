@@ -30,7 +30,7 @@ namespace Laser.Entities
 				GivePrimaryWeapon<MachineGunWeaponEntity>();
 
 			else
-				GivePrimaryWeapon<BasicWeaponEntity>();
+				GivePrimaryWeapon<LaserWeaponEntity>();
 
 			GiveSecondaryWeapon<RocketWeaponEntity>(Level.Game.Options.InitialRocketAmmo);
 			}
@@ -110,7 +110,7 @@ namespace Laser.Entities
 		internal void OnWeaponExpired(WeaponEntity weapon)
 			{
 			if (ReferenceEquals(PrimaryWeapon, weapon))
-				Manager.AddEntity(PrimaryWeapon = new BasicWeaponEntity(Level, this));
+				Manager.AddEntity(PrimaryWeapon = new LaserWeaponEntity(Level, this));
 			}
 
 		internal void GivePrimaryWeapon<T>(Int32? ammo = null)
@@ -160,8 +160,8 @@ namespace Laser.Entities
 
 		private WeaponEntity CreateWeapon<T>()
 			{
-			if (typeof(T) == typeof(BasicWeaponEntity))
-				return new BasicWeaponEntity(Level, this);
+			if (typeof(T) == typeof(LaserWeaponEntity))
+				return new LaserWeaponEntity(Level, this);
 
 			if (typeof(T) == typeof(MachineGunWeaponEntity))
 				return new MachineGunWeaponEntity(Level, this);

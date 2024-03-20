@@ -1,6 +1,7 @@
 ﻿using System;
 using Laser.Entities;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Laser
@@ -14,12 +15,14 @@ namespace Laser
 		private Double _ElapsedSeconds = 0;
 		private Texture2D _Background1;
 		private Texture2D _Background2;
+		private SoundEffect _Sound;
 
 		public DeathCodeBlock(LaserGame game)
 			: base(game)
 			{
 			_Background1 = game.Content.Load<Texture2D>("Extracted05");
 			_Background2 = game.Content.Load<Texture2D>("Extracted06");
+			_Sound = game.Content.Load<SoundEffect>("Sounds\\FireRocket");
 
 			AddEntity(new DelayedActionEntity(this, TimeSpan.FromSeconds(ExplodeSeconds), DoExplode));
 			}
@@ -59,6 +62,8 @@ namespace Laser
 
 				AddEntity(new SpriteEntity(this, ExplosionSprite, new Vector2(RandomX, RandomY)));
 				}
+
+			AddEntity(new SoundEntity(this, _Sound));
 			}
 		}
 	}

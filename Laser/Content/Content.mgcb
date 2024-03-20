@@ -865,35 +865,35 @@
 /processorParam:TextureFormat=Color
 /build:Rocket.png
 
-#begin S01.wav
+#begin Sounds/Explosion.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:S01.wav
+/build:Sounds/Explosion.wav
 
-#begin S02.wav
+#begin Sounds/FireLaser.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:S02.wav
+/build:Sounds/FireLaser.wav
 
-#begin S03.wav
+#begin Sounds/FireMachineGun.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:S03.wav
+/build:Sounds/FireMachineGun.wav
 
-#begin S04.wav
+#begin Sounds/FireRocket.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:S04.wav
+/build:Sounds/FireRocket.wav
 
-#begin S05.wav
+#begin Sounds/PowerUpMachineGun.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
-/build:S05.wav
+/build:Sounds/PowerUpMachineGun.wav
 
 #begin SystemFont.spritefont
 /importer:FontDescriptionImporter

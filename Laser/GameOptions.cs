@@ -51,5 +51,8 @@ namespace Laser
 		public Int32 MaxRocketAmmo => 20;
 
 		public Boolean CheatStartWithMachineGun { get; set; } = true;
+		public Int32? CheatStartAtLevel { get; set; } = 0;
+
+		public Single SoundVolumeEffects => 0.2f;
 		}
 	}
