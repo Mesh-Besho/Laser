@@ -71,9 +71,9 @@ namespace Laser.Entities
 
 		private void DrawBar(SpriteBatch spriteBatch, int x, int y, int fill, int max, int vgaColor)
 			{
-			var Scale = (Int32)(max / 100f);
-			spriteBatch.DrawRectangle(new Rectangle(x, y, 2 + max / Scale, 5), Color.Black);
-			spriteBatch.DrawRectangle(new Rectangle(x+1, y+1, fill / Scale, 3), ColorHelper.GetVgaColor(vgaColor));
+			var Scale = max / 100f;
+			spriteBatch.DrawRectangle(new Rectangle(x, y, 2 + (Int32)(max / Scale), 5), Color.Black);
+			spriteBatch.DrawRectangle(new Rectangle(x+1, y+1, (Int32)(fill / Scale), 3), ColorHelper.GetVgaColor(vgaColor));
 			}
 		}
 	}

@@ -11,6 +11,6 @@ namespace Laser.Entities
 			Score = HitPoints * 100;
 			}
 
-		protected override Color GetDrawTint() => ColorHelper.GetCgaColor(HitPoints + 8);
+		protected override Color GetDrawTint() => ColorHelper.GetVgaColor(HitPoints + 8);
 		}
 	}
