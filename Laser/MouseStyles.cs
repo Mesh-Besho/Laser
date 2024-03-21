@@ -3,6 +3,7 @@
 	public enum MouseStyles
 		{
 		Cursor = 1,
-		Crosshair = 2
+		Crosshair = 2,
+		Both = Cursor | Crosshair,
 		}
 	}

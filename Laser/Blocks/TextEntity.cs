@@ -12,6 +12,8 @@ namespace Laser
 		private readonly Vector2 _Position;
 		private readonly SpriteFont _Font;
 		private readonly Color _Color;
+
+		public Rectangle Bounds { get; }
 		
 		public Boolean IsFinished { get; private set; }
 
@@ -31,6 +33,9 @@ namespace Laser
 			_Position = position;
 			_Font = font;
 			_Color = color;
+
+			var Size = font.MeasureString(text);
+			Bounds = new Rectangle((Int32)position.X, (Int32)position.Y, (Int32)Size.X, (Int32)Size.Y);
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

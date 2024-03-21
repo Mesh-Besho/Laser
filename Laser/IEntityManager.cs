@@ -9,6 +9,7 @@ namespace Laser
 		ContentManager Content { get; }
 
 		void AddEntity(Entity entity);
+		void AddEntity(params Entity[] entities);
 		void DestroyEntity(Entity entity);
 		void ClearEntities();
 

@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using Laser.Entities;
 
 namespace Laser
 	{
@@ -8,10 +10,11 @@ namespace Laser
 		{
 		private const Int32 CreditsSeconds = 10;
 
-		private Texture2D _Background;
-		private Sprite _StartItemSprite;
-		private Sprite _OptionsItemSprite;
-		private Sprite _QuitItemSprite;
+		private readonly Texture2D _Background;
+		private readonly Sprite _StartItemSprite;
+		private readonly Sprite _OptionsItemSprite;
+		private readonly Sprite _QuitItemSprite;
+		private readonly SoundEffect _SelectSound;
 
 		private Single _ElapsedSeconds = 0;
 
@@ -37,6 +40,8 @@ namespace Laser
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(108, 86), _StartItemSprite, OnStartPressed));
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(108, 120), _OptionsItemSprite, OnOptionsPressed));
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(118, 155), _QuitItemSprite, OnQuitPressed));
+
+			_SelectSound = Game.Content.Load<SoundEffect>("Sounds\\Explosion");
 			}
 
 		public override Boolean ShowMouse => true;
@@ -69,17 +74,26 @@ namespace Laser
 
 		internal void OnStartPressed()
 			{
+			OnSomethingPressed();
+
 			var FirstLevel = Game.Options.CheatStartAtLevel ?? (Game.Options.ShowTrainingLevel ? 0 : 1);
 			ScheduleChild(new LevelCodeBlock(Game, FirstLevel));
 			}
 
 		internal void OnOptionsPressed()
 			{
+			OnSomethingPressed();
+			ScheduleChild(new OptionsMenuCodeBlock(Game));
 			}
 
 		internal void OnQuitPressed()
 			{
 			Finish();
+			}
+
+		private void OnSomethingPressed()
+			{
+			AddEntity(new SoundEntity(this, _SelectSound));
 			}
 		}
 	}

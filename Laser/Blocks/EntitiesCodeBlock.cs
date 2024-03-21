@@ -37,6 +37,8 @@ namespace Laser
 
 		void IEntityManager.AddEntity(Entity entity) => AddEntity(entity);
 
+		void IEntityManager.AddEntity(params Entity[] entities) => _Entities.Add(entities);
+
 		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
 
 		void IEntityManager.ClearEntities() => ClearEntities();
@@ -44,6 +46,8 @@ namespace Laser
 		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
 
 		protected virtual void AddEntity(Entity entity) => _Entities.Add(entity);
+		
+		protected virtual void AddEntity(params Entity[] entities) => _Entities.Add(entities);
 
 		protected virtual void DestroyEntity(Entity entity) => _Entities.Remove(entity);
 

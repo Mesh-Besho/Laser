@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Laser.Entities;
 
@@ -15,6 +14,8 @@ namespace Laser
 			}
 
 		internal void Add(Entity entity) => _Entities.Add(entity);
+
+		internal void Add(params Entity[] entities) => _Entities.AddRange(entities);
 
 		internal void Remove(Entity entity) => _Entities.Remove(entity);
 
