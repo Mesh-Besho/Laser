@@ -19,8 +19,6 @@ namespace Laser
 		private SpriteBatch _SpriteBatch;
 		private RenderTarget2D _Target;
 
-		public Boolean IsClassic => true;
-
 		public SpriteFont SystemFont { get; private set; }
 		public SpriteFont GameFont { get; private set; }
 		public SpriteFont EgaFont { get; private set; }
@@ -66,6 +64,7 @@ namespace Laser
 			IsMouseVisible = true;
 
 			Options = new GameOptions();
+			Options.Load();
 			}
 
 		protected override void Initialize()

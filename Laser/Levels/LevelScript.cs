@@ -7,12 +7,13 @@ namespace Laser.Levels
 	internal class LevelScript
 		{
 		public String Path { get; }
-
+		public Boolean IsStrictClassicMode { get; set; }
 		public LevelInstruction[] Instructions { get; }
 
-		public LevelScript(String scriptPath)
+		public LevelScript(String scriptPath, bool isStrictClassicMode)
 			{
 			Path = scriptPath;
+			IsStrictClassicMode = isStrictClassicMode;
 
 			var Lines = File.ReadAllLines(scriptPath);
 
@@ -26,6 +27,19 @@ namespace Laser.Levels
 			{
 			if (line.StartsWith('!'))
 				return null;
+
+			// Original level files contained many errors, and the original game simply ignored these lines completely.
+			// In the updated level files, all incorrect lines are fixed but prefixed with '?'. If we are in strict classic
+			// mode, ignore those lines as they would have originally been, otherwise include them as was actually intended.
+
+			if (line.StartsWith("?"))
+				{
+				if (IsStrictClassicMode)
+					return null;
+
+				// Strip the prefix and parse as normal
+				line = line.Substring(1);
+				}
 
 			var Bits = line
 				.ToUpper()

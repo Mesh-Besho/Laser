@@ -4,8 +4,10 @@
 		{
 		public static void Main()
 			{
-			using var game = new LaserGame();
-			game.Run();
+			Platform.Initialize();
+
+			using (var game = new LaserGame())
+				game.Run();
 			}
 		}
 	}

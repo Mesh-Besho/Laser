@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Text.Json;
 
 namespace Laser
 	{
@@ -10,49 +12,98 @@ namespace Laser
 			Difficulty = DifficultyLevel.Easy;
 			}
 
+		/// <summary>
+		/// Enable strict classic mode, with all original bugs. False enables bug fixes.
+		/// </summary>
+		public Boolean IsStrictClassicMode { get; set; }
+
+		public DifficultyLevel Difficulty { get; set; }
+
 		public MouseStyles MouseStyle { get; set; }
 		public Boolean IsMouseCrosshairEnabled => MouseStyle.HasFlag(MouseStyles.Crosshair);
 		public Boolean IsMouseCursorEnabled => MouseStyle.HasFlag(MouseStyles.Cursor);
 
-		public DifficultyLevel Difficulty { get; set; }
-
-		public Boolean ShowTrainingLevel => false;
+		public Boolean ShowTrainingLevel => Difficulty == DifficultyLevel.Easy;
 
 		public Int32 InitialRocketAmmo => 3;
 
-		public Int32 MaxHealth
+		public Int32 MaxHealth => Difficulty switch
 			{
-			get
-				{
-				if (Difficulty == DifficultyLevel.Hard)
-					return 500;
+				DifficultyLevel.Hard => 500,
+				DifficultyLevel.Medium => 750,
+				_ => 1000
+				};
 
-				if (Difficulty == DifficultyLevel.Medium)
-					return 750;
-
-				return 1000;
-				}
-			}
-
-		public Int32 MaxMachineGunAmmo
+		public Int32 MaxMachineGunAmmo => Difficulty switch
 			{
-			get
-				{
-				if (Difficulty == DifficultyLevel.Hard)
-					return 50;
-
-				if (Difficulty == DifficultyLevel.Medium)
-					return 75;
-
-				return 100;
-				}
-			}
+				DifficultyLevel.Hard => 50,
+				DifficultyLevel.Medium => 75,
+				_ => 100
+				};
 
 		public Int32 MaxRocketAmmo => 20;
 
 		public Boolean CheatStartWithMachineGun { get; set; } = true;
-		public Int32? CheatStartAtLevel { get; set; } = 0;
+		public Int32? CheatStartAtLevel { get; set; } = null;
 
 		public Single SoundVolumeEffects => 0.2f;
+
+		#region Load(), Save(), {FileData}
+
+		internal void Load()
+			{
+			FileData Data;
+
+			try
+				{
+				var FilePath = Path.Combine(Platform.GetUserDataPath(), "settings.json");
+
+				if (!File.Exists(FilePath))
+					return;
+
+				using (var file = File.OpenRead(FilePath))
+					Data = JsonSerializer.Deserialize<FileData>(file);
+				}
+
+			catch { return; }
+
+			Load(Data);
+			}
+
+		private void Load(FileData data)
+			{
+			IsStrictClassicMode = data.ClassicMode;
+			Difficulty = data.Difficulty;
+			MouseStyle = data.MouseStyle;
+			}
+
+		internal void Save()
+			{
+			var Data = new FileData
+				{
+				ClassicMode = IsStrictClassicMode,
+				Difficulty = Difficulty,
+				MouseStyle = MouseStyle
+				};
+
+			Save(Data);
+			}
+
+		private void Save(FileData data)
+			{ 
+			var FilePath = Path.Combine(Platform.GetUserDataPath(), "settings.json");
+
+			using (var file = File.OpenWrite(FilePath))
+				JsonSerializer.Serialize(file, data);
+			}
+
+		private class FileData
+			{
+			public Boolean ClassicMode { get; set; }
+			public DifficultyLevel Difficulty { get; set; }
+			public MouseStyles MouseStyle { get; set; }
+			}
+
+		#endregion
 		}
 	}

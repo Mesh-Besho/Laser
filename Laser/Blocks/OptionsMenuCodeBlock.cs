@@ -45,11 +45,11 @@ namespace Laser
 
 			var ModeItem = new OptionsMenuItemEntity<Boolean>(
 				this,
-				"Cheats",
+				"True Classic Mode (Bugs)",
 				new Vector2(24, 140),
 				new Vector2(240, 140),
-				o => o.CheatStartWithMachineGun,
-				(o, v) => o.CheatStartWithMachineGun = v,
+				o => o.IsStrictClassicMode,
+				(o, v) => o.IsStrictClassicMode = v,
 				new[] { false, true },
 				textProvider: v => v ? "On" : "Off"
 				);
@@ -80,7 +80,18 @@ namespace Laser
 			base.Update(gameTime);
 
 			if (HitTestBack())
-				Finish();
+				SaveAndFinish();
+			}
+
+		private void SaveAndFinish()
+			{
+			Save();
+			Finish();
+			}
+
+		private void Save()
+			{
+			Game.Options.Save();
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)

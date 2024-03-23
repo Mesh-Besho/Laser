@@ -80,7 +80,7 @@ namespace Laser.Entities
 			var HitTargets = GetHitTargets(HitLocation);
 
 			foreach(var hit in HitTargets)
-				OnHitTarget(hit, (Manager.Game.IsClassic || HitTargets.Length > 1) ? hit.Position : HitLocation);
+				OnHitTarget(hit, (Manager.Game.Options.IsStrictClassicMode || HitTargets.Length > 1) ? hit.Position : HitLocation);
 
 			if (!RequiresAmmo)
 				return;

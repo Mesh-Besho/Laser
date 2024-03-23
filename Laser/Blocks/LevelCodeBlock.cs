@@ -61,7 +61,7 @@ namespace Laser
 			AddEntity(_Mouse = new MouseCrosshairEntity(this));
 			
 			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"l{levelNumber}.lvl");
-			_Script = new LevelScript(_ScriptPath);
+			_Script = new LevelScript(_ScriptPath, game.Options.IsStrictClassicMode);
 			_Reader = new LevelScriptReader(_Script);
 			}
 
