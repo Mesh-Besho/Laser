@@ -74,7 +74,7 @@ namespace Laser
 			ScheduleChild(new TitleCardCodeBlock(Game, LevelNumber));
 			}
 
-		public override Boolean ShowMouse => false;
+		public override CodeBlockMouseMode MouseMode => _Paused ? CodeBlockMouseMode.SystemCursor : CodeBlockMouseMode.Captured;
 
 		// Currently all levels are classic
 		internal Boolean IsClassic => true;

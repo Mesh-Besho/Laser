@@ -20,7 +20,7 @@ namespace Laser
 
 		public override String ToString() => GetType().Name.Replace("CodeBlock", String.Empty);
 
-		public virtual Boolean ShowMouse => true;
+		public virtual CodeBlockMouseMode MouseMode => CodeBlockMouseMode.SystemCursor;
 
 		internal void Start(ICodeBlockScheduler scheduler)
 			{

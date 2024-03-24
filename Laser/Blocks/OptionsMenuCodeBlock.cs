@@ -62,8 +62,6 @@ namespace Laser
 			AddEntity(_BackItem);
 			}
 
-		public override Boolean ShowMouse => true;
-
 		private Boolean HitTestBack()
 			{
 			if (Game.Input.GetButton(Input.MouseButtons.Primary).State == Input.ButtonState.Pressing && _BackItem.Bounds.Contains(Game.MousePosition))

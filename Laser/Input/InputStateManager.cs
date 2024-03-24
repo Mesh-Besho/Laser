@@ -39,6 +39,8 @@ namespace Laser.Input
 		private Dictionary<MouseButtons, ButtonInputInfo> _MouseButtonStates;
 
 		public Point MousePosition { get; private set; }
+		public Boolean MouseCaptured => _MouseCaptureWindow != null;
+		private GameWindow _MouseCaptureWindow;
 
 		private static readonly ButtonInputInfo _DefaultInfo = new ButtonInputInfo(ButtonState.Released);
 
@@ -48,6 +50,31 @@ namespace Laser.Input
 			_MouseButtonStates = new Dictionary<MouseButtons, ButtonInputInfo>();
 			}
 
+		public void CaptureMouse(GameWindow window)
+			{
+			if (ReferenceEquals(window, _MouseCaptureWindow))
+				return;
+
+			if (window == null)
+				throw new ArgumentNullException(nameof(window));
+
+			// Set the mouse to the center of the window now so that the update code later doesn't potentially start with a large jump
+			Mouse.SetPosition(window.ClientBounds.Width / 2, window.ClientBounds.Height / 2);
+
+			_MouseCaptureWindow = window;
+			}
+
+		public void ReleaseMouse()
+			{
+			if (_MouseCaptureWindow == null)
+				return;
+
+			// Set the mouse to actually be where we were 'pretending' it was, so cursor doesn't jump
+			Mouse.SetPosition(MousePosition.X, MousePosition.Y);
+
+			_MouseCaptureWindow = null;
+			}
+
 		public void Update(TimeSpan deltaTime)
 			{
 			var KeyState = Keyboard.GetState();
@@ -55,7 +82,18 @@ namespace Laser.Input
 
 			var MouseState = Mouse.GetState();
 			UpdateButtons(_MouseButtonStates, MouseState, v => v.GetPressedButtons(), (s, v) => s.IsButtonDown(v), deltaTime);
-			MousePosition = MouseState.Position;
+
+			if (MouseCaptured)
+				{
+				var Middle = new Point(_MouseCaptureWindow.ClientBounds.Width / 2, _MouseCaptureWindow.ClientBounds.Height / 2);
+				var Diff = MouseState.Position - Middle;
+				
+				MousePosition = new Point(Math.Clamp(MousePosition.X + Diff.X, 0, _MouseCaptureWindow.ClientBounds.Width - 1), Math.Clamp(MousePosition.Y + Diff.Y, 0, _MouseCaptureWindow.ClientBounds.Height - 1));
+				Mouse.SetPosition(Middle.X, Middle.Y);
+				}
+
+			else
+				MousePosition = MouseState.Position;
 			}
 
 		private void UpdateButtons<TEnum, TState>(Dictionary<TEnum, ButtonInputInfo> existingState, TState newState, Func<TState, TEnum[]> getAllPressed, Func<TState, TEnum, Boolean> isPressed, TimeSpan deltaTime)

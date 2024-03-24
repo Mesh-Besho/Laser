@@ -10,6 +10,7 @@ namespace Laser.Entities
 		private readonly Sprite _Sprite;
 		private Int32 _ColorIndex = 16;
 		private Int32 _ColorIndexDirection = 1;
+		private Vector2 _Position;
 
 		public MouseCrosshairEntity(LevelCodeBlock level)
 			: base(level)
@@ -23,6 +24,8 @@ namespace Laser.Entities
 
 		internal override void Update(GameTime gameTime)
 			{
+			_Position = _Level.Game.MousePosition;
+
 			_ColorIndex += _ColorIndexDirection;
 
 			if (_ColorIndex == 30)
@@ -35,15 +38,14 @@ namespace Laser.Entities
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			var Color = Helpers.ColorHelper.GetVgaColor(_ColorIndex);
-			var Position = _Level.Game.MousePosition;
 
 			if (_Level.Game.Options.IsMouseCursorEnabled)
-				spriteBatch.Draw(_Sprite, 0, Position, Color);
+				spriteBatch.Draw(_Sprite, 0, _Position, Color);
 
 			if (_Level.Game.Options.IsMouseCrosshairEnabled)
 				{
-				spriteBatch.DrawLine(new Vector2(Position.X, 0), new Vector2(Position.X, 200), Color);
-				spriteBatch.DrawLine(new Vector2(0, Position.Y), new Vector2(320, Position.Y), Color);
+				spriteBatch.DrawLine(new Vector2(_Position.X, 0), new Vector2(_Position.X, 199), Color);
+				spriteBatch.DrawLine(new Vector2(0, _Position.Y), new Vector2(319, _Position.Y), Color);
 				}
 			}
 		}

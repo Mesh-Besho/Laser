@@ -44,8 +44,6 @@ namespace Laser
 			_SelectSound = Game.Content.Load<SoundEffect>("Sounds\\Explosion");
 			}
 
-		public override Boolean ShowMouse => true;
-
 		internal override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);

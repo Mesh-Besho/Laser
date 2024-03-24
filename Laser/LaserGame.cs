@@ -33,6 +33,7 @@ namespace Laser
 		internal GameOptions Options { get; }
 		internal Vector2 MousePosition { get; private set; }
 		internal InputStateManager Input { get; private set; }
+		private CodeBlockMouseMode _LastMouseMode;
 
 		private Stack<Queue<QueuedCodeBlock>> _BlockQueueStack;
 		private CodeBlock _CurrentBlock;
@@ -73,7 +74,7 @@ namespace Laser
 			_SpriteBatch = new SpriteBatch(GraphicsDevice);
 
 			Window.Title = "LASER";
-
+			
 			var InitialBlocks = new CodeBlock[]
 				{
 				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
@@ -109,6 +110,29 @@ namespace Laser
 			DrawHelper.Initialize(Pixel);
 			}
 
+		protected override void OnActivated(Object sender, EventArgs args)
+			{
+			base.OnActivated(sender, args);
+			UpdateMouseCapture(_CurrentBlock);
+			}
+
+		protected override void OnDeactivated(Object sender, EventArgs args)
+			{
+			base.OnDeactivated(sender, args);
+			UpdateMouseCapture(_CurrentBlock);
+			}
+
+		private void UpdateMouseCapture(CodeBlock code)
+			{
+			IsMouseVisible = code == null || code.MouseMode == CodeBlockMouseMode.SystemCursor;
+
+			if (IsActive && code != null && code.MouseMode == CodeBlockMouseMode.Captured)
+				Input?.CaptureMouse(Window);
+
+			else
+				Input?.ReleaseMouse();
+			}
+
 		protected override void Update(GameTime gameTime)
 			{
 			_CurrentBlock = GetBlock(out var transitionFactory);
@@ -122,10 +146,21 @@ namespace Laser
 			if (!ReferenceEquals(_LastBlock, _CurrentBlock) && transitionFactory != null)
 				_TransitionCodeBlock = transitionFactory(_LastBlock, _CurrentBlock);
 
+			else
+				{
+				if (_CurrentBlock.MouseMode != _LastMouseMode)
+					{
+					UpdateMouseCapture(_CurrentBlock);
+					_LastMouseMode = _CurrentBlock.MouseMode;
+					}
+				}
+
 			_LastBlock = _CurrentBlock;
 
 			Input.Update(gameTime.ElapsedGameTime);
-			MousePosition = ScreenToGame(Input.MousePosition).ToVector2();
+
+			if (IsActive)
+				MousePosition = ScreenToGame(Input.MousePosition).ToVector2();
 
 			if (_TransitionCodeBlock != null)
 				{
@@ -143,11 +178,6 @@ namespace Laser
 				ShowDebug = !ShowDebug;
 
 			base.Update(gameTime);
-			}
-
-		private void ApplySettings(CodeBlock code)
-			{
-			IsMouseVisible = code.ShowMouse;
 			}
 
 		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, params CodeBlock[] codeBlock)
@@ -206,7 +236,6 @@ namespace Laser
 				//CurrentBlock.OnStop();
 				}
 
-			ApplySettings(CurrentBlock);
 			return CurrentBlock;
 			}
 
@@ -278,8 +307,7 @@ namespace Laser
 			Lines.Add("");
 
 			// Mouse
-			var Ms = Mouse.GetState().Position;
-			Lines.Add(ScreenToGame(Ms).ToString());
+			Lines.Add(MousePosition.ToString());
 			Lines.Add("");
 
 			// Blocks
@@ -307,6 +335,13 @@ namespace Laser
 			var X = (Int32)(((Single)position.X / Window.ClientBounds.Width) * 320f);
 			var Y = (Int32)(((Single)position.Y / Window.ClientBounds.Height) * 200f);
 			return new Point(X, Y);
+			}
+
+		internal Vector2 ScreenToGame(Vector2 position)
+			{
+			var X = position.X / Window.ClientBounds.Width * 320f;
+			var Y = position.Y / Window.ClientBounds.Height * 200f;
+			return new Vector2(X, Y);
 			}
 		}
 	}
