@@ -7,8 +7,9 @@ namespace Laser.Entities
 	internal abstract class Entity
 		{
 		public IEntityManager Manager { get; }
-		public Int32 DrawZ { get; protected set; }
 		public Int32 FrameCount { get; private set; }
+
+		public Int32 DrawZ { get; set; }
 
 		protected Entity(IEntityManager manager)
 			{

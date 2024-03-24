@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -40,6 +41,8 @@ namespace Laser
 		void IEntityManager.AddEntity(params Entity[] entities) => _Entities.Add(entities);
 
 		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
+		
+		void IEntityManager.DestroyEntities<T>(Predicate<T> predicate = null) => DestroyEntities(predicate);
 
 		void IEntityManager.ClearEntities() => ClearEntities();
 
@@ -50,6 +53,8 @@ namespace Laser
 		protected virtual void AddEntity(params Entity[] entities) => _Entities.Add(entities);
 
 		protected virtual void DestroyEntity(Entity entity) => _Entities.Remove(entity);
+
+		protected virtual void DestroyEntities<T>(Predicate<T> predicate = null) where T : Entity => _Entities.Remove(e => e is T tE && (predicate == null || predicate(tE)));
 
 		protected virtual void ClearEntities() => _Entities.Clear();
 

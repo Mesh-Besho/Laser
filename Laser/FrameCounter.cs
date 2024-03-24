@@ -15,7 +15,7 @@ namespace Laser
 
 		private Queue<Single> _SampleBuffer = new Queue<Single>();
 
-		public  bool Update(Single deltaTime)
+		public Boolean Update(Single deltaTime)
 			{
 			CurrentFramesPerSecond = 1.0f / deltaTime;
 

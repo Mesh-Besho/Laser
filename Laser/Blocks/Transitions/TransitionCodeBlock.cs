@@ -28,14 +28,14 @@ namespace Laser
 			OldBlock = oldBlock;
 			NewBlock = newBlock;
 
-			_TransitionSeconds = (float)transitionTime.TotalSeconds;
+			_TransitionSeconds = (Single)transitionTime.TotalSeconds;
 			_RenderOldBlock = renderOldBlock;
 			_RenderNewBlock = renderNewBlock;
 			}
 
 		internal override void Update(GameTime gameTime)
 			{
-			_ElapsedSeconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
+			_ElapsedSeconds += (Single)gameTime.ElapsedGameTime.TotalSeconds;
 
 			if (_ElapsedSeconds >= _TransitionSeconds * 2 )
 				{

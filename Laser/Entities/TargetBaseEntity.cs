@@ -57,5 +57,12 @@ namespace Laser.Entities
 			Manager.AddEntity(new ScoreFloaterEntity(Level, Score, hitLocation));
 			Manager.DestroyEntity(this);
 			}
+
+		protected override void OnLeavingScreen()
+			{
+			base.OnLeavingScreen();
+
+			Level.GetPlayer().AdjustScore(0 - (Score / 2));
+			}
 		}
 	}

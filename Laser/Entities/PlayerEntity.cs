@@ -100,6 +100,9 @@ namespace Laser.Entities
 		public void AdjustScore(Int32 score)
 			{
 			Score += score;
+
+			if (Score < 0)
+				Score = 0;
 			}
 
 		public void ResetScore()

@@ -25,7 +25,7 @@ namespace Laser
 			spriteBatch.DrawString(font, text, position, color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
 			}
 
-		internal static void DrawString3dCenter(this SpriteBatch spriteBatch, SpriteFont font, String text, Color color)
+		internal static void DrawString3DCenter(this SpriteBatch spriteBatch, SpriteFont font, String text, Color color)
 			{
 			var TextSize = font.MeasureString(text);
 			DrawString3D(spriteBatch, font, text, 160 - (Int32)(TextSize.X / 2), 100 - (Int32)(TextSize.Y / 2), color);
@@ -47,14 +47,35 @@ namespace Laser
 
 		internal static void DrawLine(this SpriteBatch spriteBatch, Vector2 from, Vector2 to, Color color)
 			{
-			from += _Shift;
-			to += _Shift;
-			var distance = Vector2.Distance(from, to);
-			var angle = (float)Math.Atan2(to.Y - from.Y, to.X - from.X);
-			var origin = new Vector2(0f, 0f);
-			var thickness = 1f;
-			var scale = new Vector2(distance, thickness);
-			spriteBatch.Draw(_Pixel, from, null, color, angle, origin, scale, SpriteEffects.None, 0);
+			if (from.X == to.X)
+				DrawLineVertical(spriteBatch, from, to, color);
+
+			else if (from.Y == to.Y)
+				DrawLineHorizontal(spriteBatch, from, to, color);
+
+			else
+				{
+				from += _Shift;
+				to += _Shift;
+				var distance = Vector2.Distance(from, to);
+				var angle = (Single)Math.Atan2(to.Y - from.Y, to.X - from.X);
+				var origin = new Vector2(0f, 0f);
+				var thickness = 1f;
+				var scale = new Vector2(distance + 1, thickness);
+				spriteBatch.Draw(_Pixel, from, null, color, angle, origin, scale, SpriteEffects.None, 0);
+				}
+			}
+
+		private static void DrawLineVertical(SpriteBatch spriteBatch, Vector2 from, Vector2 to, Color color)
+			{
+			var Rect = new Rectangle((Int32)from.X, (Int32)from.Y, 1, (Int32)to.Y - (Int32)from.Y + 1);
+			spriteBatch.Draw(_Pixel, Rect, color);
+			}
+
+		private static void DrawLineHorizontal(SpriteBatch spriteBatch, Vector2 from, Vector2 to, Color color)
+			{
+			var Rect = new Rectangle((Int32)from.X, (Int32)from.Y, (Int32)to.X - (Int32)from.X + 1, 1);
+			spriteBatch.Draw(_Pixel, Rect, color);
 			}
 		}
 	}

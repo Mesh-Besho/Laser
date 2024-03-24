@@ -5,10 +5,10 @@ namespace Laser.Entities
 {
     internal class DelayedActionEntity : Entity
     {
-        private readonly double _DelaySeconds;
+        private readonly Double _DelaySeconds;
         private readonly Action<IEntityManager> _Callback;
 
-        private double _ElapsedSeconds;
+        private Double _ElapsedSeconds;
 
         public DelayedActionEntity(IEntityManager manager, TimeSpan delay, Action<IEntityManager> callback)
             : base(manager)

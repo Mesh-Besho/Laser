@@ -10,7 +10,7 @@ namespace Laser.Levels
 		public Boolean IsStrictClassicMode { get; set; }
 		public LevelInstruction[] Instructions { get; }
 
-		public LevelScript(String scriptPath, bool isStrictClassicMode)
+		public LevelScript(String scriptPath, Boolean isStrictClassicMode)
 			{
 			Path = scriptPath;
 			IsStrictClassicMode = isStrictClassicMode;

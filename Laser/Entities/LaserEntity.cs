@@ -59,7 +59,7 @@ namespace Laser.Entities
 			Position = level.GetStartPosition(instruction.Offset, Sprite);
 			}
 
-		private static string GetTextureName(LaserType type)
+		private static String GetTextureName(LaserType type)
 			{
 			if (type == LaserType.Red)
 				return "LaserFrameRed";

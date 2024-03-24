@@ -40,9 +40,16 @@ namespace Laser.Entities
 			var ValidBounds = new Rectangle(0 - (Int32)MarginLeft, 0 - (Int32)MarginTop, 320 - 1 + (Int32)MarginLeft + (Int32)MarginRight, 200 - 1 + (Int32)MarginTop + (Int32)MarginBottom);
 
 			if (!ValidBounds.Contains(Position))
-				Manager.DestroyEntity(this);
+				{
+				OnLeavingScreen();
+				Finish();
+				}
 
 			base.Update(gameTime);
+			}
+
+		protected virtual void OnLeavingScreen()
+			{
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)

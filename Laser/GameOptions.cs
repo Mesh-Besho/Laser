@@ -25,21 +25,26 @@ namespace Laser
 
 		public Boolean ShowTrainingLevel => Difficulty == DifficultyLevel.Easy;
 
-		public Int32 InitialRocketAmmo => 3;
-
-		public Int32 MaxHealth => Difficulty switch
+		public Int32 InitialRocketAmmo => Difficulty switch
 			{
-				DifficultyLevel.Hard => 500,
-				DifficultyLevel.Medium => 750,
-				_ => 1000
-				};
+			DifficultyLevel.Hard => 1,
+			DifficultyLevel.Medium => 3,
+			_ => 5
+			};
+
+	public Int32 MaxHealth => Difficulty switch
+			{
+			DifficultyLevel.Hard => 500,
+			DifficultyLevel.Medium => 750,
+			_ => 1000
+			};
 
 		public Int32 MaxMachineGunAmmo => Difficulty switch
 			{
-				DifficultyLevel.Hard => 50,
-				DifficultyLevel.Medium => 75,
-				_ => 100
-				};
+			DifficultyLevel.Hard => 50,
+			DifficultyLevel.Medium => 75,
+			_ => 100
+			};
 
 		public Int32 MaxRocketAmmo => 20;
 

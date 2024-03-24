@@ -10,7 +10,7 @@ namespace Laser
 			Directory.CreateDirectory(GetUserDataPath());
 			}
 
-		public static string GetUserDataPath()
+		public static String GetUserDataPath()
 			{
 			return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Interplanitary Productions", "Laser");
 			}

@@ -18,6 +18,6 @@ namespace Laser
 			return $"Levels\\L{level}title";
 			}
 
-		public override string ToString() => $"TitleCard({LevelNumber})";
+		public override String ToString() => $"TitleCard({LevelNumber})";
 		}
 	}

@@ -17,9 +17,9 @@ namespace Laser
 		public const Int32 LayerTargets =			010;
 		public const Int32 LayerExplosion =			011;
 		public const Int32 LayerWeapon =			020;
-		public const Int32 LayerPauseOverlay =		065;
 		public const Int32 LayerText =				070;
 		public const Int32 LayerMouse =				100;
+		public const Int32 LayerPauseOverlay =		110;
 
 		public Int32 LevelNumber { get; }
 		public MovementDirection Movement => _SuspendFile ? MovementDirection.Stopped : _Movement;
@@ -30,6 +30,9 @@ namespace Laser
 		private HudEntity _Hud;
 		private PlayerEntity _Player;
 
+		private Boolean _Paused;
+		private PauseOverlayEntity _PauseOverlay;
+
 		private Texture2D _Background;
 		private Texture2D _Foreground;
 		private LevelScript _Script;
@@ -39,7 +42,7 @@ namespace Laser
 		private Int32 _BackgroundScrollX;
 		private Int32 _BackgroundScrollY;
 
-		private WriteLevelInstruction _Text;
+		private TextEntity _Text;
 		private Int32 _TextTtl;
 
 		private LevelCodeBlock(LaserGame game)
@@ -65,7 +68,7 @@ namespace Laser
 			_Reader = new LevelScriptReader(_Script);
 			}
 
-		public override string ToString() => $"Level({LevelNumber})";
+		public override String ToString() => $"Level({LevelNumber})";
 
 		protected internal override void OnStart()
 			{
@@ -79,14 +82,48 @@ namespace Laser
 		// Currently all levels are classic
 		internal Boolean IsClassic => true;
 
-		internal override void Update(GameTime gameTime)
+		internal void Quit()
 			{
-			if (Game.Input.GetButton(Keys.P).State == Input.ButtonState.Pressing)
-				_Paused = !_Paused;
+			Finish();
+			}
 
+		internal void Pause()
+			{
 			if (_Paused)
 				return;
 
+			AddEntity(_PauseOverlay = new PauseOverlayEntity(this));
+			_Paused = true;
+			}
+
+		internal void Unpause()
+			{
+			if (!_Paused)
+				return;
+
+			_PauseOverlay.Finish();
+			_PauseOverlay = null;
+			_Paused = false;
+			}
+
+		internal override void Update(GameTime gameTime)
+			{
+			if (Game.Input.GetButton(Keys.Escape).State == Input.ButtonState.Pressing)
+				{
+				if (!_Paused)
+					Pause();
+
+				else
+					Unpause();
+				}
+
+			if (_Paused)
+				{
+				_PauseOverlay.Update(gameTime);
+				return;
+				}
+
+#if DEBUG
 			if (Game.Input.GetButton(Keys.M).IsDown)
 				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, _Player));
 
@@ -95,28 +132,45 @@ namespace Laser
 
 			if (Game.Input.GetButton(Keys.Scroll).State == Input.ButtonState.Pressing)
 				_SuspendFile = !_SuspendFile;
+#endif
 
-			if (_SuspendFile)
-				goto SkipFile;
+			if (!_SuspendFile)
+				{
+				UpdateProcessFile();
 
+				if (IsFinished)
+					return;
+				}
+
+			// Destroy any expired message text
+			if (_TextTtl > 0 && --_TextTtl == 0)
+				_Text?.Finish();
+
+			base.Update(gameTime);
+			}
+
+		private void UpdateProcessFile()
+			{
 			if (!_Reader.Advance(out var command))
 				{
 				Finish(new LevelCodeBlock(Game, LevelNumber + 1));
 				return;
 				}
 
-			if(command is MoveLevelInstruction moveInstruction)
+			if (command is MoveLevelInstruction moveInstruction)
 				_Movement = moveInstruction.Direction;
 
 			else if (command is WriteLevelInstruction writeInstruction)
 				{
-				_Text = writeInstruction;
+				_Text?.Finish();
+
+				AddEntity(_Text = new TextEntity(this, writeInstruction.Text, new Vector2(-1, -1), Game.GameFont, writeInstruction.Color, effect3D: true) { DrawZ = LayerText });
 				_TextTtl = writeInstruction.Duration;
 				}
 
 			else if (command is NewTargetLevelInstruction newTargetInstruction)
 				{
-				switch(newTargetInstruction.Type)
+				switch (newTargetInstruction.Type)
 					{
 					case TargetType.Normal:
 						AddEntity(new TargetEntity(this, newTargetInstruction));
@@ -168,18 +222,6 @@ namespace Laser
 
 			else if (_BackgroundScrollY >= 200)
 				_BackgroundScrollY -= 200;
-
-			if(_TextTtl > 0)
-				{
-				_TextTtl--;
-
-				if (_TextTtl == 0)
-					_Text = null;
-				}
-
-			SkipFile:
-
-			base.Update(gameTime);
 			}
 
 		internal Vector2 GetStartPosition(Int32 offset, Sprite sprite = null) => GetStartPosition(Movement, offset, sprite);
@@ -201,11 +243,9 @@ namespace Laser
 			throw new ArgumentOutOfRangeException(nameof(direction));
 			}
 
-		private Boolean _Paused;
-
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
-			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
+			//spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 			var ViewSize = graphicsDevice.Viewport.Bounds.Size;
 
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);
@@ -214,15 +254,6 @@ namespace Laser
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX - ViewSize.X, _BackgroundScrollY - ViewSize.Y, ViewSize.X, ViewSize.Y), Color.White);
 
 			base.Draw(graphicsDevice, spriteBatch, gameTime);
-
-			if (_Text != null)
-				spriteBatch.DrawString3dCenter(Game.GameFont, _Text.Text, ColorHelper.GetCgaColor(_Text.Color));
-
-			if (_Paused)
-				{
-				spriteBatch.Draw(Game.Pixel, new Rectangle(0, 0, ViewSize.X, ViewSize.Y), Color.Black * 0.5f);
-				spriteBatch.DrawString3dCenter(Game.GameFont, "P A U S E D", ColorHelper.GetCgaColor(15));
-				}
 			}
 
 		internal PlayerEntity GetPlayer() => _Player;

@@ -4,17 +4,17 @@ namespace Laser.Entities
 	{
     internal struct WeaponInfo
     	{
-        public string Name { get; }
-        public int AmmoCurrent { get; } = 0;
-        public int AmmoMax { get; } = 0;
-        public bool HasAmmo { get; } = false;
+        public String Name { get; }
+        public Int32 AmmoCurrent { get; } = 0;
+        public Int32 AmmoMax { get; } = 0;
+        public Boolean HasAmmo { get; } = false;
 
-        public WeaponInfo(string name)
+        public WeaponInfo(String name)
         	{
             Name = name;
         	}
 
-        public WeaponInfo(string name, int ammoCurrent, int ammoMax)
+        public WeaponInfo(String name, Int32 ammoCurrent, Int32 ammoMax)
             : this(name)
         	{
             HasAmmo = true;
