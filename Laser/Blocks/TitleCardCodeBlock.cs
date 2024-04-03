@@ -15,7 +15,7 @@ namespace Laser
 
 		private static String GetTextureName(Int32 level)
 			{
-			return $"Levels\\L{level}title";
+			return $"Levels\\L{level}Title";
 			}
 
 		public override String ToString() => $"TitleCard({LevelNumber})";

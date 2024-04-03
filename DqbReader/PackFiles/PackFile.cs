@@ -5,22 +5,35 @@ namespace DqbReader.PackFiles
 	public class PackFile : IDisposable
 		{
 		private Boolean _Disposed;
-		private FileStream _Stream;
+		private Stream _Stream;
+		private Boolean _OwnStream;
 
-		public String Path { get; }
 		public PackItem[] Contents { get; }
 
 		public static PackFile Open(String filename)
 			{
 			var Stream = File.OpenRead(filename);
-			return new PackFile(filename, Stream);
+			return new PackFile(Stream, true);
 			}
 
-		private PackFile(String filename, FileStream stream)
+		public static PackFile Open(Byte[] data)
 			{
-			Path = filename;
-			_Stream = stream;
+			var Buffer = new MemoryStream(data, false);
+			return new PackFile(Buffer, true);
+			}
 
+		public static PackFile Open(Stream stream, Boolean ownStream = false)
+			{
+			return new PackFile(stream, ownStream);
+			}
+
+		public PackFile(Stream stream, Boolean ownStream = false)
+			{
+			if (!stream.CanSeek)
+				throw new ArgumentException("Stream must be seekable");
+
+			_Stream = stream;
+			_OwnStream = ownStream;
 			Contents = ReadContents();
 			}
 
@@ -29,7 +42,8 @@ namespace DqbReader.PackFiles
 			if (_Disposed)
 				return;
 
-			_Stream?.Dispose();
+			if (_OwnStream)
+				_Stream?.Dispose();
 
 			_Disposed = true;
 			GC.SuppressFinalize(this);
@@ -61,7 +75,7 @@ namespace DqbReader.PackFiles
 				.ToArray();
 			}
 
-		private PackItem ReadItem(FileStream stream, Int32 offset)
+		private PackItem ReadItem(Stream stream, Int32 offset)
 			{
 			stream.Seek(offset, SeekOrigin.Begin);
 
@@ -95,12 +109,12 @@ namespace DqbReader.PackFiles
 				throw new Exception("Unknown packet item type " + Magic);
 			}
 
-		private PackItem ReadSoundItem(FileStream f, Int32 offset)
+		private PackItem ReadSoundItem(Stream f, Int32 offset)
 			{
 			return new PackSoundItem(this, offset);
 			}
 
-		private PackItem ReadImageItem(FileStream f, Int32 offset)
+		private PackItem ReadImageItem(Stream f, Int32 offset)
 			{
 			var Header = new Byte[4];
 			f.Read(Header, 0, 4);
@@ -109,27 +123,27 @@ namespace DqbReader.PackFiles
 			return new PackImageItem(this, offset, Width, Height);
 			}
 
-		private PackItem ReadUserItem(FileStream f, Int32 offset)
+		private PackItem ReadUserItem(Stream f, Int32 offset)
 			{
 			return new PackUserItem(this, offset);
 			}
 
-		private PackItem ReadCursorItem(FileStream f, Int32 offset)
+		private PackItem ReadCursorItem(Stream f, Int32 offset)
 			{
 			return new PackCursorItem(this, offset);
 			}
 
-		private PackItem ReadBlendMapItem(FileStream f, Int32 offset)
+		private PackItem ReadBlendMapItem(Stream f, Int32 offset)
 			{
 			return new PackBlendMapItem(this, offset);
 			}
 
-		private PackItem ReadPaletteItem(FileStream f, Int32 offset)
+		private PackItem ReadPaletteItem(Stream f, Int32 offset)
 			{
 			return new PackPaletteItem(this, offset);
 			}
 
-		private PackFontItem ReadFontItem(FileStream f, Int32 offset)
+		private PackFontItem ReadFontItem(Stream f, Int32 offset)
 			{
 			return new PackFontItem(this, offset);
 			}

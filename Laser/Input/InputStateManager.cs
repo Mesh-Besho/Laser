@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Input.Touch;
 
 namespace Laser.Input
 	{
@@ -33,21 +35,69 @@ namespace Laser.Input
 			}
 		}
 
+	internal struct SimplifiedTouchState
+		{
+		private Boolean _Left;
+		private Boolean _Right;
+
+		public SimplifiedTouchState(Boolean left, Boolean right) 
+			{
+			_Left = left;
+			_Right = right;
+			}
+
+		internal Boolean IsPressed(MouseButtons k)
+			{
+			if (k == MouseButtons.Primary)
+				return _Left;
+
+			if (k == MouseButtons.Secondary)
+				return _Right;
+
+			return false;
+			}
+
+		internal MouseButtons[] GetPressedKeys()
+			{
+			if (_Left && _Right)
+				return new MouseButtons[] { MouseButtons.Primary, MouseButtons.Secondary };
+
+			if (_Left)
+				return new MouseButtons[] { MouseButtons.Primary };
+
+			if (_Right)
+				return new MouseButtons[] { MouseButtons.Primary };
+
+			return Array.Empty<MouseButtons>();
+			}
+		}
+
 	internal class InputStateManager
 		{
+		private readonly LaserGame _Game;
+
 		private Dictionary<Keys, ButtonInputInfo> _KeyboardButtonStates;
 		private Dictionary<MouseButtons, ButtonInputInfo> _MouseButtonStates;
+		private Dictionary<HardwareButton, ButtonInputInfo> _HardwareButtonStates;
 
 		public Point MousePosition { get; private set; }
 		public Boolean MouseCaptured => _MouseCaptureWindow != null;
 		private GameWindow _MouseCaptureWindow;
 
+		private Int32 _TouchPrimaryId = -1;
+		private Int32 _TouchDownCount = 0;
+
 		private static readonly ButtonInputInfo _DefaultInfo = new ButtonInputInfo(ButtonState.Released);
 
-		public InputStateManager()
+		public InputStateManager(LaserGame game)
 			{
+			_Game = game;
+
 			_KeyboardButtonStates = new Dictionary<Keys, ButtonInputInfo>();
 			_MouseButtonStates = new Dictionary<MouseButtons, ButtonInputInfo>();
+			_HardwareButtonStates = new Dictionary<HardwareButton, ButtonInputInfo>();
+
+			//TouchPanel.EnableMouseTouchPoint = true;
 			}
 
 		public void CaptureMouse(GameWindow window)
@@ -80,20 +130,76 @@ namespace Laser.Input
 			var KeyState = Keyboard.GetState();
 			UpdateButtons(_KeyboardButtonStates, KeyState, v => v.GetPressedKeys(), (s, v) => s.IsKeyDown(v), deltaTime);
 
-			var MouseState = Mouse.GetState();
-			UpdateButtons(_MouseButtonStates, MouseState, v => v.GetPressedButtons(), (s, v) => s.IsButtonDown(v), deltaTime);
-
-			if (MouseCaptured)
+			if (Platform.IsMobile)
 				{
-				var Middle = new Point(_MouseCaptureWindow.ClientBounds.Width / 2, _MouseCaptureWindow.ClientBounds.Height / 2);
-				var Diff = MouseState.Position - Middle;
-				
-				MousePosition = new Point(Math.Clamp(MousePosition.X + Diff.X, 0, _MouseCaptureWindow.ClientBounds.Width - 1), Math.Clamp(MousePosition.Y + Diff.Y, 0, _MouseCaptureWindow.ClientBounds.Height - 1));
-				Mouse.SetPosition(Middle.X, Middle.Y);
+				var TouchState = TouchPanel.GetState();
+
+				foreach(var tap in TouchState)
+					{
+					if (tap.State == TouchLocationState.Pressed)
+						{
+						Debug.WriteLine($"Touch {tap.Id} is {tap.State} at {tap.Position}");
+						_TouchDownCount++;
+
+						if (_TouchDownCount == 1)
+							{
+							Debug.WriteLine($"Touch {tap.Id} became primary");
+							// First touch down
+							_TouchPrimaryId = tap.Id;
+							}
+						}
+
+					else if (tap.State == TouchLocationState.Released)
+						{
+						Debug.WriteLine($"Touch {tap.Id} is {tap.State} at {tap.Position}");
+						_TouchDownCount--;
+
+						if (tap.Id == _TouchPrimaryId)
+							{
+							Debug.WriteLine($"Touch {tap.Id} lost primary status");
+							_TouchPrimaryId = -1;
+							}
+						}
+
+					if (tap.Id == _TouchPrimaryId && (tap.State == TouchLocationState.Pressed || tap.State == TouchLocationState.Moved))
+						{
+						var NewMousePosition = _Game.ScreenToViewport(tap.Position.ToPoint());
+
+						if (NewMousePosition != MousePosition)
+							{
+							Debug.WriteLine($"Touch {tap.Id} moves mouse to {tap.Position}");
+							MousePosition = NewMousePosition;
+							}
+						}
+					}
+
+				var SimpleTouchState = new SimplifiedTouchState(_TouchPrimaryId != -1, _TouchDownCount >= 3);
+				UpdateButtons(_MouseButtonStates, SimpleTouchState, v => v.GetPressedKeys(), (v, k) => v.IsPressed(k), deltaTime);
 				}
 
 			else
-				MousePosition = MouseState.Position;
+				{
+				var MouseState = Mouse.GetState();
+				UpdateButtons(_MouseButtonStates, MouseState, v => v.GetPressedButtons(), (s, v) => s.IsButtonDown(v), deltaTime);
+
+				if (MouseCaptured)
+					{
+					var Middle = new Point(_MouseCaptureWindow.ClientBounds.Width / 2, _MouseCaptureWindow.ClientBounds.Height / 2);
+					var Diff = MouseState.Position - Middle;
+
+					MousePosition = new Point(Math.Clamp(MousePosition.X + Diff.X, 0, _MouseCaptureWindow.ClientBounds.Width - 1), Math.Clamp(MousePosition.Y + Diff.Y, 0, _MouseCaptureWindow.ClientBounds.Height - 1));
+					Mouse.SetPosition(Middle.X, Middle.Y);
+					}
+
+				else
+					MousePosition = _Game.ScreenToViewport(MouseState.Position);
+				}
+
+#if ANDROID
+			// MonoGame captures the back button and translates it to 'back' on the gamepad for some reason. Translate this back,
+			var PadState = GamePad.GetState(0);
+			UpdateButtons(_HardwareButtonStates, PadState.IsButtonDown(Buttons.Back), v => v ? new[] { HardwareButton.Back } : Array.Empty<HardwareButton>(), (v, k) => k == HardwareButton.Back ? v : false, deltaTime);
+#endif
 			}
 
 		private void UpdateButtons<TEnum, TState>(Dictionary<TEnum, ButtonInputInfo> existingState, TState newState, Func<TState, TEnum[]> getAllPressed, Func<TState, TEnum, Boolean> isPressed, TimeSpan deltaTime)
@@ -128,6 +234,14 @@ namespace Laser.Input
 				// Add down time only if not already present
 				existingState.TryAdd(pressedKey, new ButtonInputInfo(ButtonState.Pressing));
 				}
+			}
+
+		public ButtonInputInfo GetButton(HardwareButton button)
+			{
+			if (_HardwareButtonStates.TryGetValue(button, out var state))
+				return state;
+
+			return _DefaultInfo;
 			}
 
 		public ButtonInputInfo GetButton(Keys button)

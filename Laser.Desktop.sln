@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32630.192
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DqbReader", "DqbReader\DqbReader.csproj", "{650224E3-5467-4437-B939-AFCA3C1C2675}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Laser", "Laser\Laser.csproj", "{9271EA2C-C4FA-4398-985D-232D3CE67D6E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Laser.Desktop", "Laser.Desktop\Laser.Desktop.csproj", "{EEFAE732-3517-417C-B489-F9FF9759E91A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{650224E3-5467-4437-B939-AFCA3C1C2675}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{650224E3-5467-4437-B939-AFCA3C1C2675}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{650224E3-5467-4437-B939-AFCA3C1C2675}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{650224E3-5467-4437-B939-AFCA3C1C2675}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9271EA2C-C4FA-4398-985D-232D3CE67D6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9271EA2C-C4FA-4398-985D-232D3CE67D6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9271EA2C-C4FA-4398-985D-232D3CE67D6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9271EA2C-C4FA-4398-985D-232D3CE67D6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AB0704DA-D70C-4113-8CA2-F0052F93B312}
+	EndGlobalSection
+EndGlobal

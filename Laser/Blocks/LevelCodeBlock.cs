@@ -57,15 +57,18 @@ namespace Laser
 
 			LevelNumber = levelNumber;
 			_Background = game.Content.Load<Texture2D>("Extracted07");
-			_Foreground = game.Content.Load<Texture2D>($"Levels\\l{levelNumber}back");
+			_Foreground = game.Content.Load<Texture2D>($"Levels\\L{levelNumber}Back");
 
 			AddEntity(_Player = new PlayerEntity(this));
 			AddEntity(_Hud = new HudEntity(this));
 			AddEntity(_Mouse = new MouseCrosshairEntity(this));
-			
-			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"l{levelNumber}.lvl");
-			_Script = new LevelScript(_ScriptPath, game.Options.IsStrictClassicMode);
-			_Reader = new LevelScriptReader(_Script);
+
+			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"L{levelNumber}.lvl");
+			using (var scriptStream = Platform.GetAssetStream(_ScriptPath))
+				{
+				_Script = new LevelScript(scriptStream, game.Options.IsStrictClassicMode);
+				_Reader = new LevelScriptReader(_Script);
+				}
 			}
 
 		public override String ToString() => $"Level({LevelNumber})";
@@ -108,7 +111,7 @@ namespace Laser
 
 		internal override void Update(GameTime gameTime)
 			{
-			if (Game.Input.GetButton(Keys.Escape).State == Input.ButtonState.Pressing)
+			if (Game.Input.GetButton(Keys.Escape).State == Input.ButtonState.Pressing || Game.Input.GetButton(Input.HardwareButton.Back).State == Input.ButtonState.Pressing)
 				{
 				if (!_Paused)
 					Pause();
@@ -245,8 +248,9 @@ namespace Laser
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
-			//spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 			var ViewSize = graphicsDevice.Viewport.Bounds.Size;
+			
+			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX - ViewSize.X, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);

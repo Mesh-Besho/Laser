@@ -8,11 +8,16 @@ namespace Laser
 	{
 	internal static class FontHelper
 		{
-		public static SpriteFont LoadDqbFont(GraphicsDevice device, String filePath)
+		public static SpriteFont LoadDqbFont(GraphicsDevice device, String filePath, Boolean bold = false, Boolean italic = false)
 			{
 			var File = new DqbFont(filePath);
-
-			return LoadDqbFont(device, File);
+			return LoadDqbFont(device, File, bold: bold, italic: italic);
+			}
+		
+		public static SpriteFont LoadDqbFont(GraphicsDevice device, Byte[] data, Boolean bold = false, Boolean italic = false)
+			{
+			var File = new DqbFont(data);
+			return LoadDqbFont(device, File, bold: bold, italic: italic);
 			}
 
 		private static SpriteFont LoadDqbFont(GraphicsDevice device, DqbFont file, Boolean bold = false, Boolean italic = false)
@@ -46,7 +51,9 @@ namespace Laser
 						var O = (Py * 128) + Px;
 						Pixels[O] = Yes ? Color.White : Color.Transparent;
 
+#if DEBUG && FALSE
 						Console.WriteLine($"Char {i}:   Grid: {SlotX},{SlotY}   Pixel: {Px},{Py} ({O}) = {Yes}");
+#endif
 						}
 
 				Characters.Add((Char)i);
@@ -69,6 +76,12 @@ namespace Laser
 		public static SpriteFont LoadFonFont(GraphicsDevice device, String filePath, Boolean bold = false, Boolean italic = false)
 			{
 			var File = new FonFont(filePath);
+			return LoadDqbFont(device, File.ToDqbFont(), bold, italic);
+			}
+
+		public static SpriteFont LoadFonFont(GraphicsDevice device, Byte[] data, Boolean bold = false, Boolean italic = false)
+			{
+			var File = new FonFont(data);
 			return LoadDqbFont(device, File.ToDqbFont(), bold, italic);
 			}
 		}

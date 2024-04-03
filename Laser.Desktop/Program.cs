@@ -1,4 +1,4 @@
-﻿namespace Laser
+﻿namespace Laser.App.Desktop
 	{
 	public static class Program
 		{

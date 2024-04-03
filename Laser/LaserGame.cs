@@ -10,14 +10,20 @@ using Laser.Helpers;
 using Laser.Input;
 
 namespace Laser
-{
-    internal class LaserGame : Game, ICodeBlockScheduler
+	{
+	public class LaserGame : Game, ICodeBlockScheduler
 		{
+		const Double DesiredFps = 30d;
+
 		public static readonly Random Chaos = new Random();
 
-		private GraphicsDeviceManager _graphics;
+		private GraphicsDeviceManager _GraphicsManager;
 		private SpriteBatch _SpriteBatch;
 		private RenderTarget2D _Target;
+
+		private Point? _PlatformScreenSize;
+		private Rectangle _Viewport;
+		private Matrix _ScreenToViewport;
 
 		public SpriteFont SystemFont { get; private set; }
 		public SpriteFont GameFont { get; private set; }
@@ -47,34 +53,78 @@ namespace Laser
 			public Func<CodeBlock, CodeBlock, TransitionCodeBlock> TransitionFactory { get; set; }
 			}
 
-		public LaserGame()
+		/// <summary>
+		/// Create a new Laser game controller.
+		/// </summary>
+		/// <param name="recommendedSize">Accurate screen size from native platform.</param>
+		public LaserGame(Point? recommendedSize = null)
 			{
+			_PlatformScreenSize = recommendedSize;
+
+			_GraphicsManager = new GraphicsDeviceManager(this);
+			_GraphicsManager.PreparingDeviceSettings += (s, e) => ProvideDeviceSettings(e.GraphicsDeviceInformation);
+
 			Content.RootDirectory = "Content";
-
-			_graphics = new GraphicsDeviceManager(this);
-			_graphics.PreferredBackBufferWidth = 320 * 6;
-			_graphics.PreferredBackBufferHeight = 200 * 6;
-			//_graphics.HardwareModeSwitch = false;
-			//_graphics.IsFullScreen = true;
-			//_graphics.SynchronizeWithVerticalRetrace = true;
-			_graphics.ApplyChanges();
-
-			const Double DesiredFps = 30d;
-			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / DesiredFps);
-			IsFixedTimeStep = true;
-			IsMouseVisible = true;
 
 			Options = new GameOptions();
 			Options.Load();
 			}
 
+		private void ProvideDeviceSettings(GraphicsDeviceInformation e)
+			{
+			Point DisplaySize;
+
+			// On mobile, must use the whole screen:
+			// TODO: Desktop fullscreen as well?
+
+			if (Platform.IsMobile && _PlatformScreenSize.HasValue)
+				DisplaySize = _PlatformScreenSize.Value;
+
+			else
+				{
+				// Otherwise figure out the best multiple that will fit on the screen:
+
+				DisplaySize = _PlatformScreenSize ?? new Point(e.Adapter.CurrentDisplayMode.Width, e.Adapter.CurrentDisplayMode.Height);
+
+				var MultiplesX = DisplaySize.X / 320;
+				var MultiplesY = DisplaySize.Y / 200;
+				var ChosenMultiple = Math.Min(MultiplesX, MultiplesY);
+
+				DisplaySize = new Point(320 * ChosenMultiple, 200 * ChosenMultiple);
+				}
+
+			e.PresentationParameters.BackBufferWidth = DisplaySize.X;
+			e.PresentationParameters.BackBufferHeight = DisplaySize.Y;
+
+			_Viewport = ScaleWithinBounds(new Point(320, 200), new Rectangle(0, 0, DisplaySize.X, DisplaySize.Y), out _);
+
+			// Create matrix to transform screen coordinates to viewport coordinates
+			_ScreenToViewport =
+				Matrix.CreateTranslation(-_Viewport.X, -_Viewport.Y, 1f) *
+				Matrix.CreateScale((Single)DisplaySize.X / _Viewport.Width, (Single)DisplaySize.Y / _Viewport.Height, 1f);
+			}
+
 		protected override void Initialize()
 			{
+			TargetElapsedTime = TimeSpan.FromMilliseconds(1000d / DesiredFps);
+			IsFixedTimeStep = true;
+			IsMouseVisible = true;
+
 			_Target = new RenderTarget2D(GraphicsDevice, 320, 200);
 			_SpriteBatch = new SpriteBatch(GraphicsDevice);
 
 			Window.Title = "LASER";
-			
+
+			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>();
+			PushInitialBlocks();
+
+			base.Initialize();
+
+			Input = new InputStateManager(this);
+			}
+
+		private void PushInitialBlocks()
+			{
 			var InitialBlocks = new CodeBlock[]
 				{
 				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
@@ -82,23 +132,19 @@ namespace Laser
 				new MainMenuCodeBlock(this)
 				}.Select(c => new QueuedCodeBlock { Code = c });
 
-			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>(new[] { new Queue<QueuedCodeBlock>(InitialBlocks) });
-
-			base.Initialize();
-
-			Input = new InputStateManager();
+			_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(InitialBlocks));
 			}
 
 		protected override void LoadContent()
 			{
 			SystemFont = Content.Load<SpriteFont>("SystemFont");
-			GameFont = FontHelper.LoadDqbFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "HiTech.fnt"));
-			EgaFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"));
-			EgaBoldFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), bold: true);
-			EgaItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), italic: true);
-			EgaBoldItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Path.Combine(Content.RootDirectory, "EGA.fnt"), bold: true, italic: true);
+			GameFont = FontHelper.LoadDqbFont(GraphicsDevice, Platform.GetAssetBytes(Path.Combine("Content", "HITECH.fnt")));
+			EgaFont = FontHelper.LoadFonFont(GraphicsDevice, Platform.GetAssetBytes(Path.Combine("Content", "EGA.fnt")));
+			EgaBoldFont = FontHelper.LoadFonFont(GraphicsDevice, Platform.GetAssetBytes(Path.Combine("Content", "EGA.fnt")), bold: true);
+			EgaItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Platform.GetAssetBytes(Path.Combine("Content", "EGA.fnt")), italic: true);
+			EgaBoldItalicFont = FontHelper.LoadFonFont(GraphicsDevice, Platform.GetAssetBytes(Path.Combine("Content", "EGA.fnt")), bold: true, italic: true);
 
-			using (var pack = PackFile.Open(Path.Combine(Content.RootDirectory, "Laser.ldt")))
+			using (var pack = PackFile.Open(Platform.GetAssetBytes(Path.Combine(Content.RootDirectory, "Laser.ldt"))))
 				{
 				var VgaPalette = pack.Contents.OfType<PackPaletteItem>().First().GetValue();
 				ColorHelper.Initialize(VgaPalette);
@@ -124,7 +170,7 @@ namespace Laser
 
 		private void UpdateMouseCapture(CodeBlock code)
 			{
-			IsMouseVisible = code == null || code.MouseMode == CodeBlockMouseMode.SystemCursor;
+			IsMouseVisible = code == null || code.MouseMode == CodeBlockMouseMode.SystemCursor || !IsActive;
 
 			if (IsActive && code != null && code.MouseMode == CodeBlockMouseMode.Captured)
 				Input?.CaptureMouse(Window);
@@ -139,6 +185,13 @@ namespace Laser
 
 			if (_CurrentBlock == null)
 				{
+#if ANDROID
+				// On Android we cannot actually exit the process, so just reset to initial code blocks. MonoGame will pop our activiy off
+				// the stack, which looks like 'exiting'. If user resumes the app it will seem like a fresh start.
+
+				PushInitialBlocks();
+#endif
+
 				Exit();
 				return;
 				}
@@ -160,7 +213,7 @@ namespace Laser
 			Input.Update(gameTime.ElapsedGameTime);
 
 			if (IsActive)
-				MousePosition = ScreenToGame(Input.MousePosition).ToVector2();
+				MousePosition = ViewportToGame(Input.MousePosition).ToVector2();
 
 			if (_TransitionCodeBlock != null)
 				{
@@ -266,7 +319,10 @@ namespace Laser
 						continue;
 						}
 
-					transitionFactory = currentBlock.TransitionFactory;
+					// Classic does not have transitions
+					if (!Options.IsStrictClassicMode)
+						transitionFactory = currentBlock.TransitionFactory;
+
 					return currentBlock.Code;
 					}
 				}
@@ -283,10 +339,9 @@ namespace Laser
 			_SpriteBatch.End();
 
 			GraphicsDevice.SetRenderTarget(null);
-
 			_SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
-			
-			_SpriteBatch.Draw(_Target, GraphicsDevice.Viewport.Bounds, Color.White);
+
+			_SpriteBatch.Draw(_Target, _Viewport, Color.White);
 
 			if (ShowDebug)
 				DrawDebug();
@@ -330,18 +385,45 @@ namespace Laser
 				_SpriteBatch.DrawString(SystemFont, Lines[i], new Vector2(16, i * 16), Color.Wheat);
 			}
 
-		internal Point ScreenToGame(Point position)
+		public static Rectangle ScaleWithinBounds(Point source, Rectangle bounds, out Double scale)
+			{
+			var Size = ScaleWithinBounds(source, bounds.Size, out scale);
+
+			var XOffset = bounds.Width / 2 - Size.X / 2;
+			var YOffset = bounds.Height / 2 - Size.Y / 2;
+
+			return new Rectangle(bounds.X + XOffset, bounds.Y + YOffset, Size.X, Size.Y);
+			}
+
+		public static Point ScaleWithinBounds(Point source, Point bounds, out Double scale)
+			{
+			var HorizontalScale = (Double)bounds.X / source.X;
+			var VerticalScale = (Double)bounds.Y / source.Y;
+
+			scale = System.Math.Min(HorizontalScale, VerticalScale);
+
+			return new Point((Int32)(source.X * scale), (Int32)(source.Y * scale));
+			}
+
+		internal Point ViewportToGame(Point position)
 			{
 			var X = (Int32)(((Single)position.X / Window.ClientBounds.Width) * 320f);
 			var Y = (Int32)(((Single)position.Y / Window.ClientBounds.Height) * 200f);
 			return new Point(X, Y);
 			}
 
-		internal Vector2 ScreenToGame(Vector2 position)
+		internal Vector2 ViewportToGame(Vector2 position)
 			{
 			var X = position.X / Window.ClientBounds.Width * 320f;
 			var Y = position.Y / Window.ClientBounds.Height * 200f;
 			return new Vector2(X, Y);
+			}
+
+		internal Point ScreenToViewport(Point position)
+			{
+			var MM = Matrix.CreateTranslation(new Vector3(position.X, position.Y, 0f));
+			var TMM = MM * _ScreenToViewport;
+			return new Point((Int32)TMM.Translation.X, (Int32)TMM.Translation.Y);
 			}
 		}
 	}

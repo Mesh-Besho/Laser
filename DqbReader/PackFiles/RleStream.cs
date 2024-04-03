@@ -2,10 +2,10 @@
 	{
 	internal class RleStream : Stream
 		{
-		private readonly FileStream _Stream;
+		private readonly Stream _Stream;
 		private readonly Queue<Byte> _Buffer;
 
-		public RleStream(FileStream stream, String password)
+		public RleStream(Stream stream, String password)
 			{
 			_Stream = stream;
 			_Buffer = new Queue<Byte>();

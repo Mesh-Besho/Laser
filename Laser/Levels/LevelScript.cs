@@ -6,18 +6,34 @@ namespace Laser.Levels
 	{
 	internal class LevelScript
 		{
-		public String Path { get; }
 		public Boolean IsStrictClassicMode { get; set; }
 		public LevelInstruction[] Instructions { get; }
 
-		public LevelScript(String scriptPath, Boolean isStrictClassicMode)
+		public LevelScript(Stream stream, Boolean isStrictClassicMode)
+			: this(isStrictClassicMode)
 			{
-			Path = scriptPath;
-			IsStrictClassicMode = isStrictClassicMode;
+			using (var reader = new StreamReader(stream))
+				{
+				var Lines = reader.ReadToEnd().Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+				Instructions = ParseAll(Lines);
+				}
+			}
 
+		public LevelScript(String scriptPath, Boolean isStrictClassicMode)
+			: this(isStrictClassicMode)
+			{
 			var Lines = File.ReadAllLines(scriptPath);
+			Instructions = ParseAll(Lines);
+			}
 
-			Instructions = Lines
+		private LevelScript(Boolean isStrictClassicMode)
+			{
+			IsStrictClassicMode = isStrictClassicMode;
+			}
+
+		private LevelInstruction[] ParseAll(String[] lines)
+			{
+			return lines
 				.Select(ParseInstruction)
 				.Where(l => l != null)
 				.ToArray();
