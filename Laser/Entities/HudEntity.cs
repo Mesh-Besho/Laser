@@ -8,9 +8,9 @@ namespace Laser.Entities
 	internal class HudEntity : Entity
 		{
 		private readonly LevelCodeBlock _Level;
-		
-		private String _ScoreText;
-		private Int32 _ScoreWidth;
+
+		private String _ScoreText = String.Empty;
+		private Int32 _ScoreWidth = 0;
 
 		public HudEntity(LevelCodeBlock level)
 			: base(level)

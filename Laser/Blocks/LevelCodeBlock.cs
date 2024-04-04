@@ -56,7 +56,7 @@ namespace Laser
 			_Content = game.Content;
 
 			LevelNumber = levelNumber;
-			_Background = game.Content.Load<Texture2D>("Extracted07");
+			_Background = levelNumber > 0 && levelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
 			_Foreground = game.Content.Load<Texture2D>($"Levels\\L{levelNumber}Back");
 
 			AddEntity(_Player = new PlayerEntity(this));
@@ -133,6 +133,12 @@ namespace Laser
 			if (Game.Input.GetButton(Keys.X).IsDown)
 				_Player.Die();
 
+			if(Game.Input.GetButton(Keys.S).IsDown)
+				{
+				OnLevelFinished();
+				return;
+				}
+
 			if (Game.Input.GetButton(Keys.Scroll).State == Input.ButtonState.Pressing)
 				_SuspendFile = !_SuspendFile;
 #endif
@@ -156,7 +162,7 @@ namespace Laser
 			{
 			if (!_Reader.Advance(out var command))
 				{
-				Finish(new LevelCodeBlock(Game, LevelNumber + 1));
+				OnLevelFinished();
 				return;
 				}
 
@@ -249,8 +255,9 @@ namespace Laser
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			var ViewSize = graphicsDevice.Viewport.Bounds.Size;
-			
-			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
+
+			if (_Background != null)
+				spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);
 			spriteBatch.Draw(_Foreground, new Rectangle(_BackgroundScrollX - ViewSize.X, _BackgroundScrollY, ViewSize.X, ViewSize.Y), Color.White);
@@ -265,6 +272,22 @@ namespace Laser
 		internal void OnPlayerDie(PlayerEntity playerEntity)
 			{
 			Finish(new DeathCodeBlock(Game));
+			}
+
+		internal void OnLevelFinished()
+			{
+			if(LevelNumber == 15)
+				{
+				OnGameFinished();
+				return;
+				}
+
+			Finish(new LevelCodeBlock(Game, LevelNumber + 1));
+			}
+
+		private void OnGameFinished()
+			{
+			Finish();
 			}
 		}
 	}

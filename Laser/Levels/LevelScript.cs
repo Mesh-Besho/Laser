@@ -45,10 +45,12 @@ namespace Laser.Levels
 				return null;
 
 			// Original level files contained many errors, and the original game simply ignored these lines completely.
-			// In the updated level files, all incorrect lines are fixed but prefixed with '?'. If we are in strict classic
+			// In the updated level files, all incorrect lines are fixed but prefixed with '>'. If we are in strict classic
 			// mode, ignore those lines as they would have originally been, otherwise include them as was actually intended.
+			// Lines can also begin with '<' which means they should *only* be read in classic mode. Combining the two,
+			// we are able to make other kinds of corrections and improvements such as fixing spelling mistakes.
 
-			if (line.StartsWith("?"))
+			if (line.StartsWith('>'))
 				{
 				if (IsStrictClassicMode)
 					return null;
@@ -56,6 +58,17 @@ namespace Laser.Levels
 				// Strip the prefix and parse as normal
 				line = line.Substring(1);
 				}
+
+			else if (line.StartsWith('<'))
+				{
+				if (!IsStrictClassicMode)
+					return null;
+
+				// Strip the prefix and parse as normal
+				line = line.Substring(1);
+				}
+
+			// Parse the line:
 
 			var Bits = line
 				.ToUpper()
@@ -127,6 +140,8 @@ namespace Laser.Levels
 
 		private NewTargetLevelInstruction ParseNewTargetInstruction(String[] bits)
 			{
+			var MaxHp = IsStrictClassicMode ? 255 : 15;
+
 			if (bits.Length != 4)
 				throw new Exception($"{NewTargetLevelInstruction.CommandString} command expects 3 parameters");
 
@@ -136,8 +151,8 @@ namespace Laser.Levels
 			if (!Int32.TryParse(bits[2], out var param2) || param2 < 0 || param2 > 3)
 				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 2 should be integer from 0 to 3, representing target type");
 
-			if (!Int32.TryParse(bits[3], out var param3) || param3 < 0 || param3 > 15)
-				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 3 should be integer from 0 to 255, representing target hit points");
+			if (!Int32.TryParse(bits[3], out var param3) || param3 < 0 || param3 > MaxHp)
+				throw new Exception($"{NewTargetLevelInstruction.CommandString} command parameter 3 should be integer from 0 to {MaxHp}, representing target hit points");
 
 			return new NewTargetLevelInstruction(param1, (TargetType)param2, param3);
 			}

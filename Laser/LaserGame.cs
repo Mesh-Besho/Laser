@@ -128,7 +128,7 @@ namespace Laser
 			var InitialBlocks = new CodeBlock[]
 				{
 				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
-				new LogoCodeBlock(this),
+				Options.IsStrictClassicMode ? new LogoClassicCodeBlock(this) : new LogoModernCodeBlock(this),
 				new MainMenuCodeBlock(this)
 				}.Select(c => new QueuedCodeBlock { Code = c });
 

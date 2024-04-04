@@ -10,7 +10,7 @@ namespace Laser
 			: base(game, GetTextureName(level))
 			{
 			LevelNumber = level;
-			WaitForInput = true;
+			HoldTime = null;
 			}
 
 		private static String GetTextureName(Int32 level)
