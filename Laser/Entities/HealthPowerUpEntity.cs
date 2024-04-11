@@ -18,7 +18,8 @@ namespace Laser.Entities
 			{
 			base.OnDestroy(weapon, hitLocation);
 
-			Level.GetPlayer().AdjustHealthTarget(500);
+			// TODO: Could be wrong player?
+			Level.Session.LocalPlayer.AdjustHealthTarget(500);
 			}
 		}
 	}

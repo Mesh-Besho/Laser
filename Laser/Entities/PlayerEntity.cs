@@ -8,23 +8,20 @@ namespace Laser.Entities
 	internal class PlayerEntity : Entity
 		{
 		public LevelCodeBlock Level { get; }
+		public SessionPlayer Player { get; }
 		public WeaponEntity PrimaryWeapon { get; private set; }
 		public WeaponEntity SecondaryWeapon { get; private set; }
-
-		public Int32 Health { get; private set; }
-		public Int32 HealthTarget { get; private set; }
-
-		public Int32 Score { get; private set; }
 
 		private Boolean _LeftMouseDown;
 		private Boolean _RightMouseDown;
 
-		public PlayerEntity(LevelCodeBlock level)
+		public PlayerEntity(LevelCodeBlock level, SessionPlayer player)
 			: base(level)
 			{
 			Level = level;
+			Player = player;
 
-			Health = HealthTarget = level.Game.Options.MaxHealth;
+
 
 			if (level.Game.Options.CheatStartWithMachineGun)
 				GivePrimaryWeapon<MachineGunWeaponEntity>();
@@ -37,14 +34,11 @@ namespace Laser.Entities
 
 		internal override void Update(GameTime gameTime)
 			{
-			if (Health < HealthTarget)
-				Health += Math.Min(10, HealthTarget - Health);
-
-			else if (Health > HealthTarget)
-				Health -= Math.Min(10, Health - HealthTarget);
-
-			if (Health <= 0)
+			if (Player.ApplyHealthTarget(10) <= 0)
+				{
 				Die();
+				return;
+				}
 
 			if (Level.Game.Input.GetButton(MouseButtons.Primary).IsDown)
 				{
@@ -58,7 +52,7 @@ namespace Laser.Entities
 				{
 				if (_LeftMouseDown)
 					PrimaryWeapon?.TriggerUp();
-				
+
 				_LeftMouseDown = false;
 				}
 
@@ -86,57 +80,22 @@ namespace Laser.Entities
 			Finish();
 			}
 
-		public void AdjustHealthTarget(Int32 value)
-			{
-			HealthTarget += value;
-
-			if (HealthTarget < 0)
-				HealthTarget = 0;
-
-			else if (HealthTarget > Level.Game.Options.MaxHealth)
-				HealthTarget = Level.Game.Options.MaxHealth;
-			}
-
-		public void AdjustScore(Int32 score)
-			{
-			Score += score;
-
-			if (Score < 0)
-				Score = 0;
-			}
-
-		public void ResetScore()
-			{
-			Score = 0;
-			}
-
 		internal void OnWeaponExpired(WeaponEntity weapon)
 			{
 			if (ReferenceEquals(PrimaryWeapon, weapon))
-				Manager.AddEntity(PrimaryWeapon = new LaserWeaponEntity(Level, this));
+				GivePrimaryWeapon<LaserWeaponEntity>();
 			}
 
-		internal void GivePrimaryWeapon<T>(Int32? ammo = null)
-			{
-			var Weapon = CreateWeapon<T>();
-			Weapon.Ammo = ammo ?? Weapon.Ammo;
+		internal void GivePrimaryWeapon<T>(Int32? ammo = null) => GivePrimaryWeapon(CreateWeapon<T>(ammo));
 
-			GivePrimaryWeapon(Weapon);
-			}
-
-		internal void GiveSecondaryWeapon<T>(Int32? ammo = null)
-			{
-			var Weapon = CreateWeapon<T>();
-			Weapon.Ammo = ammo ?? Weapon.Ammo;
-
-			GiveSecondaryWeapon(Weapon);
-			}
+		internal void GiveSecondaryWeapon<T>(Int32? ammo = null) => GiveSecondaryWeapon(CreateWeapon<T>(ammo));
 
 		internal void GivePrimaryWeapon(WeaponEntity weapon)
 			{
 			var Existing = PrimaryWeapon;
 			GiveWeapon(ref Existing, weapon);
 			PrimaryWeapon = Existing;
+			Player.PrimaryWeapon = Existing.Weapon;
 			}
 
 		internal void GiveSecondaryWeapon(WeaponEntity weapon)
@@ -144,6 +103,7 @@ namespace Laser.Entities
 			var Existing = SecondaryWeapon;
 			GiveWeapon(ref Existing, weapon);
 			SecondaryWeapon = Existing;
+			Player.SecondaryWeapon = Existing.Weapon;
 			}
 
 		private void GiveWeapon(ref WeaponEntity currentWeapon, WeaponEntity newWeapon)
@@ -161,16 +121,26 @@ namespace Laser.Entities
 				}
 			}
 
+		private WeaponEntity CreateWeapon<T>(Int32? ammo)
+			{
+			var Weapon = CreateWeapon<T>();
+
+			if (ammo != null)
+				Weapon.Weapon.SetAmmo(ammo.Value);
+
+			return Weapon;
+			}
+
 		private WeaponEntity CreateWeapon<T>()
 			{
 			if (typeof(T) == typeof(LaserWeaponEntity))
-				return new LaserWeaponEntity(Level, this);
+				return new LaserWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Laser));
 
 			if (typeof(T) == typeof(MachineGunWeaponEntity))
-				return new MachineGunWeaponEntity(Level, this);
+				return new MachineGunWeaponEntity(Level, new SessionWeapon(Player, WeaponType.MachineGun));
 
 			if (typeof(T) == typeof(RocketWeaponEntity))
-				return new RocketWeaponEntity(Level, this);
+				return new RocketWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Rocket));
 
 			throw new ArgumentOutOfRangeException();
 			}

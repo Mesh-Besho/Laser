@@ -5,8 +5,8 @@ namespace Laser.Entities
 	{
 	internal class LaserWeaponEntity : WeaponEntity
 		{
-		public LaserWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
-			: base(level, owner, requiresAmmo: false)
+		public LaserWeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
+			: base(level, weapon)
 			{
 			Name = "Laser";
 			FireSound = Manager.Content.Load<SoundEffect>("Sounds\\FireLaser");
@@ -25,7 +25,5 @@ namespace Laser.Entities
 
 			Manager.AddEntity(new WeaponFireEntity(Level, ColorHelper.GetCgaColor(12)));
 			}
-
-		internal override WeaponInfo GetInfo() => new WeaponInfo(Name);
 		}
 	}

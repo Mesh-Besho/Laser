@@ -74,8 +74,8 @@ namespace Laser
 			{
 			OnSomethingPressed();
 
-			var FirstLevel = Game.Options.CheatStartAtLevel ?? (Game.Options.ShowTrainingLevel ? 0 : 1);
-			ScheduleChild(new LevelCodeBlock(Game, FirstLevel));
+			var Session = Game.SessionManager.StartNew();
+			ScheduleChild(new LevelCodeBlock(Game, Session));
 			}
 
 		internal void OnOptionsPressed()

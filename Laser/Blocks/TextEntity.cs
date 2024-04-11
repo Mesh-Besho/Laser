@@ -8,6 +8,10 @@ namespace Laser
 	{
 	internal class TextEntity : Entity
 		{
+		public const Int32 Center = -1;
+
+		public String Text => _Text;
+
 		private readonly String _Text;
 		private readonly Vector2 _Position;
 		private readonly SpriteFont _Font;
@@ -15,8 +19,6 @@ namespace Laser
 		private readonly Boolean _Effect3D;
 
 		public Rectangle Bounds { get; }
-
-		public Boolean IsFinished { get; private set; }
 
 		public TextEntity(IEntityManager manager, String text, Int32 x, Int32 y, SpriteFont font, Int32 vgaColor, Boolean effect3D = false)
 			: this(manager, text, new Vector2(x, y), font, ColorHelper.GetVgaColor(vgaColor), effect3D) { }
@@ -40,11 +42,11 @@ namespace Laser
 
 			var Size = font.MeasureString(text);
 
-			if (_Position.X == -1)
-				_Position.X = (320f / 2f) - (Size.X / 2f);
+			if (_Position.X == Center)
+				_Position.X = (Int32)((320f / 2f) - (Size.X / 2f));
 
-			if (_Position.Y == -1)
-				_Position.Y = (200f / 2f) - (Size.Y / 2f);
+			if (_Position.Y == Center)
+				_Position.Y = (Int32)((200f / 2f) - (Size.Y / 2f));
 
 			Bounds = new Rectangle((Int32)position.X, (Int32)position.Y, (Int32)Size.X, (Int32)Size.Y);
 			}

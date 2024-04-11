@@ -21,6 +21,7 @@ namespace Laser
 		public const Int32 LayerMouse =				100;
 		public const Int32 LayerPauseOverlay =		110;
 
+		public Session Session { get; }
 		public Int32 LevelNumber { get; }
 		public MovementDirection Movement => _SuspendFile ? MovementDirection.Stopped : _Movement;
 		private MovementDirection _Movement;
@@ -45,25 +46,21 @@ namespace Laser
 		private TextEntity _Text;
 		private Int32 _TextTtl;
 
-		private LevelCodeBlock(LaserGame game)
+		public LevelCodeBlock(LaserGame game, Session session)
 			: base(game)
-			{
-			}
-
-		public LevelCodeBlock(LaserGame game, Int32 levelNumber)
-			: this(game)
 			{
 			_Content = game.Content;
 
-			LevelNumber = levelNumber;
-			_Background = levelNumber > 0 && levelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
-			_Foreground = game.Content.Load<Texture2D>($"Levels\\L{levelNumber}Back");
+			Session = session;
+			LevelNumber = session.LevelNumber;
+			_Background = LevelNumber > 0 && LevelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
+			_Foreground = game.Content.Load<Texture2D>($"Levels\\L{LevelNumber}Back");
 
-			AddEntity(_Player = new PlayerEntity(this));
+			AddEntity(_Player = new PlayerEntity(this, session.LocalPlayer));
 			AddEntity(_Hud = new HudEntity(this));
 			AddEntity(_Mouse = new MouseCrosshairEntity(this));
 
-			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"L{levelNumber}.lvl");
+			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"L{LevelNumber}.lvl");
 			using (var scriptStream = Platform.GetAssetStream(_ScriptPath))
 				{
 				_Script = new LevelScript(scriptStream, game.Options.IsStrictClassicMode);
@@ -126,9 +123,18 @@ namespace Laser
 				return;
 				}
 
+			if (Game.Input.GetButton(Keys.F5).State == Input.ButtonState.Pressing)
+				QuickSave();
+
+			else if (Game.Input.GetButton(Keys.F9).State == Input.ButtonState.Pressing)
+				{
+				QuickLoad();
+				return;
+				}
+
 #if DEBUG
 			if (Game.Input.GetButton(Keys.M).IsDown)
-				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, _Player));
+				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
 
 			if (Game.Input.GetButton(Keys.X).IsDown)
 				_Player.Die();
@@ -282,12 +288,41 @@ namespace Laser
 				return;
 				}
 
-			Finish(new LevelCodeBlock(Game, LevelNumber + 1));
+			Session.LevelNumber++;
+			Finish(new LevelCodeBlock(Game, Session));
 			}
 
 		private void OnGameFinished()
 			{
 			Finish();
+			}
+
+		private void QuickSave()
+			{
+			using (var file = Game.OpenQuickSaveSlot(FileAccess.Write))
+				{
+				Session.Save(file);
+				Save(file);
+				}
+			}
+
+		private void Save(Object file)
+			{
+			}
+
+		private void QuickLoad()
+			{
+			using(var file = Game.OpenQuickSaveSlot(FileAccess.Read))
+				{
+				Session.Load(file);
+				Load(file);
+				}
+
+			Finish(new LevelCodeBlock(Game, Session));
+			}
+
+		private void Load(Object file)
+			{
 			}
 		}
 	}

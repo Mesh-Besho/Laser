@@ -92,7 +92,9 @@ namespace Laser.Entities
 			if(Charge >= ChargeMax)
 				{
 				Charge = 0;
-				Level.GetPlayer().AdjustHealthTarget(-Damage);
+
+				foreach (var player in Level.Session.Players)
+					player.AdjustHealthTarget(-Damage);
 				}
 
 			base.Update(gameTime);

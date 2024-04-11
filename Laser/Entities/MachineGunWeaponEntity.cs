@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Laser.Helpers;
 
@@ -7,10 +6,9 @@ namespace Laser.Entities
 	{
 	internal class MachineGunWeaponEntity : WeaponEntity
 		{
-		public MachineGunWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
-			: base(level, owner, requiresAmmo: true)
+		public MachineGunWeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
+			: base(level, weapon)
 			{
-			Ammo = MaxAmmo = level.Game.Options.MaxMachineGunAmmo;
 			FireSound = Manager.Content.Load<SoundEffect>("Sounds\\FireMachineGun");
 			FireSoundLoops = true;
 			}
@@ -32,7 +30,7 @@ namespace Laser.Entities
 
 		protected override void OnAmmoDepleted()
 			{
-			Owner.OnWeaponExpired(this);
+			Level.GetPlayer().OnWeaponExpired(this);
 			Finish();
 			}
 
@@ -42,11 +40,6 @@ namespace Laser.Entities
 
 			if (IsTriggerDown && HoldCount > 0)
 				Fire();
-			}
-
-		internal override WeaponInfo GetInfo()
-			{
-			return new WeaponInfo("Machine Gun", Ammo, MaxAmmo);
 			}
 		}
 	}

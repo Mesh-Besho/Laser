@@ -32,7 +32,7 @@ namespace Laser
 			_ => 5
 			};
 
-	public Int32 MaxHealth => Difficulty switch
+		public Int32 MaxHealth => Difficulty switch
 			{
 			DifficultyLevel.Hard => 500,
 			DifficultyLevel.Medium => 750,
@@ -52,6 +52,11 @@ namespace Laser
 		public Int32? CheatStartAtLevel { get; set; } = null;
 
 		public Single SoundVolumeEffects => 0.2f;
+
+		internal Int32 GetStartLevel()
+			{
+			return CheatStartAtLevel ?? (ShowTrainingLevel ? 0 : 1);
+			}
 
 		#region Load(), Save(), {FileData}
 

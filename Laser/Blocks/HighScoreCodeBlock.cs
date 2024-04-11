@@ -1,0 +1,110 @@
+﻿using System;
+using System.Threading.Tasks;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using Laser.Entities;
+
+namespace Laser
+	{
+	internal class HighScoreCodeBlock : EntitiesCodeBlock
+		{
+		private TextEntity _EntryText;
+
+		public HighScoreCodeBlock(LaserGame game)
+			: base(game)
+			{
+			AddEntity(new BouncingFuzzEntity(this));
+
+			AddEntity(new TextEntity(this, "N E W   H I G H   S C O R E !", TextEntity.Center, 10, game.GameFont, 15));
+			AddEntity(new TextEntity(this, "Please Enter Your Name:", TextEntity.Center, 40, game.GameFont, 15));
+
+			UpdateEntryText(String.Empty);
+			}
+
+		private Boolean ShowKb = true;
+
+		internal override void Update(GameTime gameTime)
+			{
+			base.Update(gameTime);
+
+#if ANDROID
+			if (ShowKb)
+				{
+				ShowKb = false;
+				var InputTask = KeyboardInput.Show(String.Empty, String.Empty);
+				InputTask.ContinueWith(t => OnNameEntered(t.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
+				InputTask.ContinueWith(t => OnNameNotProvided(), TaskContinuationOptions.NotOnRanToCompletion);
+				}
+
+			return;
+#endif
+
+			foreach (var key in Game.Input.GetKeyboard())
+				{
+				if (key.Value.State != Input.ButtonState.Pressing)
+					continue;
+
+				if (key.Key == Keys.Delete)
+					{
+					if (_EntryText.Text.Length == 0)
+						continue;
+
+					UpdateEntryText(_EntryText.Text[..^1]);
+					}
+
+				else if (key.Key == Keys.Enter)
+					{
+					OnNameEntered(_EntryText.Text);
+					return;
+					}
+
+				if (_EntryText.Text.Length >= 20)
+					continue;
+
+				if (key.Key >= Keys.A && key.Key <= Keys.Z)
+					UpdateEntryText(_EntryText.Text + key.Key.ToString());
+
+				else if (key.Key >= Keys.D0 && key.Key <= Keys.D9)
+					UpdateEntryText(_EntryText.Text + key.Key.ToString()[1]);
+
+				else if (key.Key == Keys.Space)
+					UpdateEntryText(_EntryText.Text + " ");
+				}
+			}
+
+		private void UpdateEntryText(String text)
+			{
+			_EntryText?.Finish();
+			_EntryText = new TextEntity(this, text, -1, 96, Game.GameFont, 15);
+			AddEntity(_EntryText);
+			}
+
+		private void OnNameEntered(String text)
+			{
+			var SafeText = text.Trim().Replace("\n", "");
+			SafeText = SafeText.Substring(0, Math.Min(SafeText.Length, 20));
+
+			if (SafeText != text)
+				{
+				ShowKb = true;
+				return;
+				}
+
+			Game.Scoreboard.SubmitScore(Game.SessionManager.Current.LocalPlayer, SafeText);
+			OnComplete();
+			}
+
+		private void OnNameNotProvided()
+			{
+			// User declined to enter their name
+			OnComplete();
+			}
+
+		private void OnComplete()
+			{
+			// Proceed to show the (now updated) score table
+			Finish(new ScoreboardCodeBlock(Game));
+			}
+		}
+	}

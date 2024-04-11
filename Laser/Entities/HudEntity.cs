@@ -21,7 +21,7 @@ namespace Laser.Entities
 
 		internal override void Update(GameTime gameTime)
 			{
-			var Player = _Level.GetPlayer();
+			var Player = _Level.Session.LocalPlayer;
 			var Font = _Level.Game.GameFont;
 
 			_ScoreText = Player.Score.ToString();
@@ -30,7 +30,7 @@ namespace Laser.Entities
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
-			var Player = _Level.GetPlayer();
+			var Player = _Level.Session.LocalPlayer;
 			var Font = _Level.Game.GameFont;
 
 			// Score
@@ -46,7 +46,7 @@ namespace Laser.Entities
 			// Secondary Weapon
 			Weapon = Player.SecondaryWeapon?.GetInfo();
 			if (Weapon != null && Weapon.Value.HasAmmo)
-				DrawAmmo(spriteBatch, 4, 22, Player.SecondaryWeapon, Weapon.Value);
+				DrawAmmo(spriteBatch, 4, 22, _Level.GetPlayer().SecondaryWeapon, Weapon.Value);
 
 			// Shield
 			var CurrentHealth = Player.Health;

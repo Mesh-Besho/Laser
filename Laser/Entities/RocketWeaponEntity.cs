@@ -6,12 +6,10 @@ namespace Laser.Entities
 	{
 	internal class RocketWeaponEntity : WeaponEntity
 		{
-		public RocketWeaponEntity(LevelCodeBlock level, PlayerEntity owner)
-			: base(level, owner, requiresAmmo: true)
+		public RocketWeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
+			: base(level, weapon)
 			{
 			Name = "Missile";
-			Ammo = 1;
-			MaxAmmo = 15; // Any limit?
 			Damage = 256;
 
 			AmmoSprite = new Sprite(Level.Game.Content.Load<Texture2D>("Rocket"));

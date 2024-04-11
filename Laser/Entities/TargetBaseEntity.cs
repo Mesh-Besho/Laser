@@ -51,7 +51,8 @@ namespace Laser.Entities
 
 		internal virtual void OnDestroy(WeaponEntity weapon, Vector2 hitLocation)
 			{
-			Level.GetPlayer().AdjustScore(Score);
+			// TODO: Might wrong player?
+			Level.Session.LocalPlayer.AdjustScore(Score);
 
 			Manager.AddEntity(new ExplosionEntity(Level, hitLocation));
 			Manager.AddEntity(new ScoreFloaterEntity(Level, Score, hitLocation));
@@ -62,7 +63,9 @@ namespace Laser.Entities
 			{
 			base.OnLeavingScreen();
 
-			Level.GetPlayer().AdjustScore(0 - (Score / 2));
+			// Punish all players
+			foreach (var player in Level.Session.Players)
+				player.AdjustScore(0 - (Score / 2));
 			}
 		}
 	}

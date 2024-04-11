@@ -47,6 +47,9 @@ namespace Laser
 		private TransitionCodeBlock _TransitionCodeBlock;
 		private Boolean _ScheduleModified;
 
+		internal SessionManager SessionManager { get; private set; }
+		internal Scoreboard Scoreboard { get; private set; }
+
 		private class QueuedCodeBlock
 			{
 			public CodeBlock Code { get; set; }
@@ -68,6 +71,12 @@ namespace Laser
 
 			Options = new GameOptions();
 			Options.Load();
+
+			Scoreboard = new Scoreboard();
+			Scoreboard.Load();
+
+			SessionManager = new SessionManager(this);
+			SessionManager.Recover();
 			}
 
 		private void ProvideDeviceSettings(GraphicsDeviceInformation e)
@@ -133,6 +142,10 @@ namespace Laser
 				}.Select(c => new QueuedCodeBlock { Code = c });
 
 			_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(InitialBlocks));
+
+			// If we have a recovered session, jump right back into it
+			if (SessionManager.Current != null)
+				_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(new[] { new QueuedCodeBlock { Code = new LevelCodeBlock(this, SessionManager.Current) } }));
 			}
 
 		protected override void LoadContent()
@@ -430,6 +443,12 @@ namespace Laser
 			var MM = Matrix.CreateTranslation(new Vector3(position.X, position.Y, 0f));
 			var TMM = MM * _ScreenToViewport;
 			return new Point((Int32)TMM.Translation.X, (Int32)TMM.Translation.Y);
+			}
+
+		internal SaveFile OpenQuickSaveSlot(FileAccess access)
+			{
+			var Filename = Path.Combine(Platform.GetUserDataPath(), "QuickSave.dat");
+			return new SaveFile(Filename, access);
 			}
 		}
 	}

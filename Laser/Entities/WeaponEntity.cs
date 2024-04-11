@@ -8,7 +8,7 @@ namespace Laser.Entities
 	internal abstract class WeaponEntity : Entity
 		{
 		public LevelCodeBlock Level { get; }
-		public PlayerEntity Owner { get; }
+		public SessionWeapon Weapon { get; }
 
 		public String Name { get; protected set; }
 		public Sprite AmmoSprite { get; protected set; }
@@ -16,9 +16,6 @@ namespace Laser.Entities
 		public Boolean FireSoundLoops { get; protected set; }
 		public SoundEntity.ChannelExclusivity? FireSoundExclusivity { get; protected set; }
 
-		public Boolean RequiresAmmo { get; protected set; }
-		public Int32 Ammo { get; set; }
-		public Int32 MaxAmmo { get; protected set; }
 		public Int32 Damage { get; protected set; }
 
 		protected Boolean IsTriggerDown { get; private set; }
@@ -26,13 +23,12 @@ namespace Laser.Entities
 
 		private CancellationTokenSource _SoundCancellationSource;
 
-		public WeaponEntity(LevelCodeBlock level, PlayerEntity owner, Boolean requiresAmmo)
+		public WeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
 			: base(level)
 			{
-			Owner = owner;
 			Level = level;
+			Weapon = weapon;
 			Damage = 1;
-			RequiresAmmo = requiresAmmo;
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -59,7 +55,7 @@ namespace Laser.Entities
 
 		public Boolean Fire()
 			{
-			if (RequiresAmmo && Ammo <= 0)
+			if (Weapon.RequiresAmmo && Weapon.Ammo <= 0)
 				return false;
 
 			OnFire();
@@ -82,12 +78,10 @@ namespace Laser.Entities
 			foreach(var hit in HitTargets)
 				OnHitTarget(hit, (Manager.Game.Options.IsStrictClassicMode || HitTargets.Length > 1) ? hit.Position : HitLocation);
 
-			if (!RequiresAmmo)
+			if (!Weapon.RequiresAmmo)
 				return;
 
-			Ammo--;
-
-			if (Ammo == 0)
+			if (Weapon.AdjustAmmo(-1) == 0)
 				OnAmmoDepleted();
 			}
 
@@ -113,31 +107,14 @@ namespace Laser.Entities
 			return Array.Empty<TargetBaseEntity>();
 			}
 
-		internal virtual WeaponInfo GetInfo()
-			{
-			if (RequiresAmmo)
-				return new WeaponInfo(Name, Ammo, MaxAmmo);
+		internal virtual void ScavengeAmmo(WeaponEntity newWeapon) => ScavengeAmmo(newWeapon.Weapon);
 
-			return new WeaponInfo(Name);
-			}
-
-		internal virtual void ScavengeAmmo(WeaponEntity newWeapon)
+		internal virtual void ScavengeAmmo(SessionWeapon newWeapon)
 			{
-			if(newWeapon == null || newWeapon.GetType() != GetType())
+			if (newWeapon == null || newWeapon.Type != Weapon.Type)
 				return;
 
-			AdjustAmmo(newWeapon.Ammo);
-			}
-
-		internal void AdjustAmmo(Int32 value)
-			{
-			Ammo += value;
-
-			if (Ammo < 0)
-				Ammo = 0;
-
-			else if (Ammo > MaxAmmo)
-				Ammo = MaxAmmo;
+			Weapon.AdjustAmmo(newWeapon.Ammo);
 			}
 
 		protected override void OnFinish()
