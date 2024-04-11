@@ -260,6 +260,8 @@ namespace Laser.Input
 			return _DefaultInfo;
 			}
 
+		internal IDictionary<Keys, ButtonInputInfo> GetKeyboard() => _KeyboardButtonStates;
+
 		/// <summary>
 		/// User is pressing (previously unpressed) the proverbial 'Any' key, as in most keyboard keys, mouse buttons, gamepad buttons,
 		/// anything that could indicate a wish to skip or proceed past something.

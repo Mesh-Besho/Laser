@@ -2,7 +2,7 @@
 	{
 	public class PackBlendMapItem : PackItem
 		{
-		public PackBlendMapItem(PackFile pack, int offset)
+		public PackBlendMapItem(PackFile pack, Int32 offset)
 			: base(pack, offset, PackItemType.BlendMap)
 			{
 			}

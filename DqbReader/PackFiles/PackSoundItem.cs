@@ -2,7 +2,7 @@
 	{
 	public class PackSoundItem : PackItem
 		{
-		public PackSoundItem(PackFile pack, int offset)
+		public PackSoundItem(PackFile pack, Int32 offset)
 			: base(pack, offset, PackItemType.Sound)
 			{
 			}

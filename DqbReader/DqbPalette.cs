@@ -7,6 +7,11 @@ namespace DqbReader
 		{
 		public Rgb24[] Colors { get; }
 
+		public DqbPalette()
+			{
+			Colors = Enumerable.Repeat(new Rgb24(), 256).ToArray();
+			}
+
 		public DqbPalette(Rgb24[] colors)
 			{
 			if (colors == null || colors.Length != 256)

@@ -212,6 +212,12 @@ namespace Laser
 
 			Input.Update(gameTime.ElapsedGameTime);
 
+			if (Input.GetButton(Keys.F12).State == Laser.Input.ButtonState.Pressing)
+				{
+				using (var output = File.OpenWrite(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), $"LaserScreenshot{DateTime.UtcNow.Ticks}.png")))
+					_Target.SaveAsPng(output, _Target.Width, _Target.Height);
+				}
+
 			if (IsActive)
 				MousePosition = ViewportToGame(Input.MousePosition).ToVector2();
 

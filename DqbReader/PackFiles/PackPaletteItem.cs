@@ -6,7 +6,7 @@
 
 		public override String PreferredExtension => "pal";
 
-		public PackPaletteItem(PackFile pack, int offset)
+		public PackPaletteItem(PackFile pack, Int32 offset)
 			: base(pack, offset, PackItemType.Palette)
 			{
 			}

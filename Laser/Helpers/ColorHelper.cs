@@ -16,6 +16,8 @@ namespace Laser.Helpers
 
 		internal static Color GetVgaColor(Int32 color) => _VgaColors[color];
 
+		internal static Color GetPaletteColor(DqbPalette palette, Int32 color) => new Color(palette.Colors[color].R, palette.Colors[color].G, palette.Colors[color].B);
+
 		internal static Color[] LaserChargeColorsRed { get; private set; }
 		internal static Color[] LaserChargeColorsBlue { get; private set; }
 		internal static Color[] LaserChargeColorsGreen { get; private set; }
