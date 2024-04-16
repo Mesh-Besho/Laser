@@ -298,16 +298,67 @@ namespace Laser
 			Finish();
 			}
 
+		protected internal override void OnStop()
+			{
+			Game.DeleteSaveSlot(SaveFileSlot.Auto);
+			base.OnStop();
+			}
+
 		#region QuickSave / QuickLoad
 
 		private void QuickSave()
 			{
-			using (var file = Game.OpenQuickSaveSlot(FileAccess.Write))
+			using (var file = Game.OpenSaveSlot(SaveFileSlot.Quick, FileAccess.Write))
+				Save(file);
+			}
+
+		private void QuickLoad()
+			{
+			using (var file = Game.OpenSaveSlot(SaveFileSlot.Quick, FileAccess.Read))
 				{
-				file.SetSection("Session", Session.SaveState());
-				file.SetSection("Level", SaveState());
-				file.Commit();
+				var LoadedBlock = Load(Game, file);
+				Finish(LoadedBlock);
 				}
+			}
+
+		internal void AutoSave()
+			{
+			using (var file = Game.OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Write))
+				Save(file);
+			}
+
+		/// <summary>
+		/// Save the current state of the game to a save file.
+		/// </summary>
+		/// <param name="file"></param>
+		public void Save(SaveFile file)
+			{
+			file.SetSection("Session", Session.SaveState());
+			file.SetSection("Level", SaveState());
+			file.Commit();
+			}
+
+		/// <summary>
+		/// Load a level block with previously saved game state.
+		/// </summary>
+		/// <param name="game"></param>
+		/// <param name="file"></param>
+		/// <returns></returns>
+		/// <exception cref="Exception"></exception>
+		public static LevelCodeBlock Load(LaserGame game, SaveFile file)
+			{
+			if (!file.TryGetSection("Session", out var sessionSection))
+				throw new Exception("Corruped save file");
+
+			var LoadedSession = Session.LoadState(game, sessionSection);
+
+			if (!file.TryGetSection("Level", out var levelSection))
+				throw new Exception("Corruped save file");
+
+			var LoadedBlock = new LevelCodeBlock(game, LoadedSession);
+
+			LoadedBlock.LoadState(levelSection);
+			return LoadedBlock;
 			}
 
 		private SaveFileSection SaveState()
@@ -345,24 +396,6 @@ namespace Laser
 			return true;
 			}
 
-		private void QuickLoad()
-			{
-			using (var file = Game.OpenQuickSaveSlot(FileAccess.Read))
-				{
-				if (!file.TryGetSection("Session", out var sessionSection))
-					throw new Exception("Corruped save file");
-
-				Session.LoadState(sessionSection);
-
-				if (!file.TryGetSection("Level", out var levelSection))
-					throw new Exception("Corruped save file");
-
-				var NewBlock = new LevelCodeBlock(Game, Session);
-
-				NewBlock.LoadState(levelSection);
-				Finish(NewBlock);
-				}
-			}
 
 		private void LoadState(SaveFileSection data)
 			{

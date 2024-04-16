@@ -74,8 +74,8 @@ namespace Laser
 			{
 			OnSomethingPressed();
 
-			var Session = Game.SessionManager.StartNew();
-			ScheduleChild(new LevelCodeBlock(Game, Session));
+			var NewSession = Session.CreateDefault(Game);
+			ScheduleChild(new LevelCodeBlock(Game, NewSession));
 			}
 
 		internal void OnOptionsPressed()

@@ -9,6 +9,11 @@ namespace Laser
 		{
 		public static readonly Guid TypeId = Guid.Parse("5959F1A7-C70E-4F43-BEC6-75816E8CA741");
 
+		internal static Session CreateDefault(LaserGame game)
+			{
+			return new Session(game);
+			}
+
 		public LaserGame Game { get; }
 
 		public Int32 LevelNumber { get; set; }
@@ -34,7 +39,7 @@ namespace Laser
 		public void LoadState(SaveFileSection data)
 			{
 			LevelNumber = data.GetInt16("L#");
-			
+
 			var PlayerCount = data.GetUInt16("P#");
 			Players = new SessionPlayer[PlayerCount];
 

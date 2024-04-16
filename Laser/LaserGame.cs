@@ -47,7 +47,6 @@ namespace Laser
 		private TransitionCodeBlock _TransitionCodeBlock;
 		private Boolean _ScheduleModified;
 
-		internal SessionManager SessionManager { get; private set; }
 		internal Scoreboard Scoreboard { get; private set; }
 
 		private class QueuedCodeBlock
@@ -74,9 +73,6 @@ namespace Laser
 
 			Scoreboard = new Scoreboard();
 			Scoreboard.Load();
-
-			SessionManager = new SessionManager(this);
-			SessionManager.Recover();
 			}
 
 		private void ProvideDeviceSettings(GraphicsDeviceInformation e)
@@ -124,28 +120,54 @@ namespace Laser
 
 			Window.Title = "LASER";
 
-			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>();
-			PushInitialBlocks();
-
 			base.Initialize();
 
 			Input = new InputStateManager(this);
+
+			this.Exiting += LaserGame_Exiting;
+
+			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>();
+			PushInitialBlocks();
+			}
+
+		private void LaserGame_Exiting(Object sender, EventArgs e)
+			{
+			// If we're exiting whilst a level block is still active, it's probably unexpected. Try to autosave.
+
+			if (_CurrentBlock is LevelCodeBlock levelBlock)
+				levelBlock.AutoSave();
 			}
 
 		private void PushInitialBlocks()
 			{
-			var InitialBlocks = new CodeBlock[]
+			var InitialBlocks = new List<CodeBlock>();
+
+			// If we have a recovered session, jump right back into it. Skip all logos and things
+
+			var RecoverySave = OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Read);
+
+			if (RecoverySave != null)
 				{
-				new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)),
-				Options.IsStrictClassicMode ? new LogoClassicCodeBlock(this) : new LogoModernCodeBlock(this),
-				new MainMenuCodeBlock(this)
-				}.Select(c => new QueuedCodeBlock { Code = c });
+				using (RecoverySave)
+					{
+					var RecoveredBlock = LevelCodeBlock.Load(this, RecoverySave);
+					InitialBlocks.Add(RecoveredBlock);
+					}
+				}
 
-			_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(InitialBlocks));
+			else
+				{
+				// Otherwise start with logos
 
-			// If we have a recovered session, jump right back into it
-			if (SessionManager.Current != null)
-				_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(new[] { new QueuedCodeBlock { Code = new LevelCodeBlock(this, SessionManager.Current) } }));
+				InitialBlocks.Add(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
+				InitialBlocks.Add(Options.IsStrictClassicMode ? new LogoClassicCodeBlock(this) : new LogoModernCodeBlock(this));
+				}
+
+			// Always proceed to menu
+			InitialBlocks.Add(new MainMenuCodeBlock(this));
+
+			var WrappedBlocks = InitialBlocks.Select(c => new QueuedCodeBlock { Code = c });
+			_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(WrappedBlocks));
 			}
 
 		protected override void LoadContent()
@@ -445,10 +467,27 @@ namespace Laser
 			return new Point((Int32)TMM.Translation.X, (Int32)TMM.Translation.Y);
 			}
 
-		internal SaveFile OpenQuickSaveSlot(FileAccess access)
+		internal SaveFile OpenSaveSlot(SaveFileSlot slot, FileAccess access)
 			{
-			var Filename = Path.Combine(Platform.GetUserDataPath(), "QuickSave.dat");
-			return new SaveFile(Filename, access);
+			var FilePath = GetSaveFilePath(slot);
+
+			if (access == FileAccess.Read && !File.Exists(FilePath))
+				return null;
+
+			return new SaveFile(FilePath, access);
+			}
+
+		internal void DeleteSaveSlot(SaveFileSlot slot)
+			{
+			var FilePath = GetSaveFilePath(slot);
+			try { File.Delete(FilePath); }
+			catch { /* Ignore */ }
+			}
+
+		private String GetSaveFilePath(SaveFileSlot slot)
+			{
+			var FileName = slot == SaveFileSlot.Quick ? "QuickSave.dat" : "AutoSave.dat";
+			return Path.Combine(Platform.GetUserDataPath(), FileName);
 			}
 		}
 	}

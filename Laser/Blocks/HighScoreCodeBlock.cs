@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Laser.Entities;
 
@@ -10,12 +9,14 @@ namespace Laser
 	internal class HighScoreCodeBlock : EntitiesCodeBlock
 		{
 		private TextEntity _EntryText;
+		private Session _Session;
 
-		public HighScoreCodeBlock(LaserGame game)
+		public HighScoreCodeBlock(LaserGame game, Session session)
 			: base(game)
 			{
-			AddEntity(new BouncingFuzzEntity(this));
+			_Session = session;
 
+			AddEntity(new BouncingFuzzEntity(this));
 			AddEntity(new TextEntity(this, "N E W   H I G H   S C O R E !", TextEntity.Center, 10, game.GameFont, 15));
 			AddEntity(new TextEntity(this, "Please Enter Your Name:", TextEntity.Center, 40, game.GameFont, 15));
 
@@ -91,7 +92,7 @@ namespace Laser
 				return;
 				}
 
-			Game.Scoreboard.SubmitScore(Game.SessionManager.Current.LocalPlayer, SafeText);
+			Game.Scoreboard.SubmitScore(_Session.LocalPlayer, SafeText);
 			OnComplete();
 			}
 
