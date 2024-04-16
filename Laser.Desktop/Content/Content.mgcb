@@ -397,7 +397,7 @@
 #begin ../../Laser/Content/Levels/L0.lvl
 /copy:../../Laser/Content/Levels/L0.lvl;Levels/L0.lvl
 
-#begin ../../Laser/Content/Levels/L0back.bmp
+#begin ../../Laser/Content/Levels/L0Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -407,7 +407,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L0back.bmp;Levels/L0back.bmp
+/build:../../Laser/Content/Levels/L0Back.bmp;Levels/L0Back.bmp
 
 #begin ../../Laser/Content/Levels/L0Title.bmp
 /importer:TextureImporter
@@ -421,13 +421,13 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L0Title.bmp;Levels/L0Title.bmp
 
-#begin ../../Laser/Content/Levels/L1.LVL
-/copy:../../Laser/Content/Levels/L1.LVL;Levels/L1.LVL
+#begin ../../Laser/Content/Levels/L1.lvl
+/copy:../../Laser/Content/Levels/L1.lvl;Levels/L1.lvl
 
 #begin ../../Laser/Content/Levels/L10.lvl
 /copy:../../Laser/Content/Levels/L10.lvl;Levels/L10.lvl
 
-#begin ../../Laser/Content/Levels/L10back.bmp
+#begin ../../Laser/Content/Levels/L10Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -437,7 +437,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L10back.bmp;Levels/L10back.bmp
+/build:../../Laser/Content/Levels/L10Back.bmp;Levels/L10Back.bmp
 
 #begin ../../Laser/Content/Levels/L10Title.bmp
 /importer:TextureImporter
@@ -451,10 +451,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L10Title.bmp;Levels/L10Title.bmp
 
-#begin ../../Laser/Content/Levels/L11.LVL
-/copy:../../Laser/Content/Levels/L11.LVL;Levels/L11.LVL
+#begin ../../Laser/Content/Levels/L11.lvl
+/copy:../../Laser/Content/Levels/L11.lvl;Levels/L11.lvl
 
-#begin ../../Laser/Content/Levels/L11back.bmp
+#begin ../../Laser/Content/Levels/L11Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -464,7 +464,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L11back.bmp;Levels/L11back.bmp
+/build:../../Laser/Content/Levels/L11Back.bmp;Levels/L11Back.bmp
 
 #begin ../../Laser/Content/Levels/L11Title.bmp
 /importer:TextureImporter
@@ -478,10 +478,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L11Title.bmp;Levels/L11Title.bmp
 
-#begin ../../Laser/Content/Levels/L12.LVL
-/copy:../../Laser/Content/Levels/L12.LVL;Levels/L12.LVL
+#begin ../../Laser/Content/Levels/L12.lvl
+/copy:../../Laser/Content/Levels/L12.lvl;Levels/L12.lvl
 
-#begin ../../Laser/Content/Levels/L12back.bmp
+#begin ../../Laser/Content/Levels/L12Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -491,7 +491,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L12back.bmp;Levels/L12back.bmp
+/build:../../Laser/Content/Levels/L12Back.bmp;Levels/L12Back.bmp
 
 #begin ../../Laser/Content/Levels/L12Title.bmp
 /importer:TextureImporter
@@ -505,10 +505,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L12Title.bmp;Levels/L12Title.bmp
 
-#begin ../../Laser/Content/Levels/L13.LVL
-/copy:../../Laser/Content/Levels/L13.LVL;Levels/L13.LVL
+#begin ../../Laser/Content/Levels/L13.lvl
+/copy:../../Laser/Content/Levels/L13.lvl;Levels/L13.lvl
 
-#begin ../../Laser/Content/Levels/L13back.bmp
+#begin ../../Laser/Content/Levels/L13Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -518,7 +518,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L13back.bmp;Levels/L13back.bmp
+/build:../../Laser/Content/Levels/L13Back.bmp;Levels/L13Back.bmp
 
 #begin ../../Laser/Content/Levels/L13Title.bmp
 /importer:TextureImporter
@@ -532,10 +532,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L13Title.bmp;Levels/L13Title.bmp
 
-#begin ../../Laser/Content/Levels/L14.LVL
-/copy:../../Laser/Content/Levels/L14.LVL;Levels/L14.LVL
+#begin ../../Laser/Content/Levels/L14.lvl
+/copy:../../Laser/Content/Levels/L14.lvl;Levels/L14.lvl
 
-#begin ../../Laser/Content/Levels/L14back.bmp
+#begin ../../Laser/Content/Levels/L14Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -545,7 +545,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L14back.bmp;Levels/L14back.bmp
+/build:../../Laser/Content/Levels/L14Back.bmp;Levels/L14Back.bmp
 
 #begin ../../Laser/Content/Levels/L14Title.bmp
 /importer:TextureImporter
@@ -562,7 +562,7 @@
 #begin ../../Laser/Content/Levels/L15.lvl
 /copy:../../Laser/Content/Levels/L15.lvl;Levels/L15.lvl
 
-#begin ../../Laser/Content/Levels/L15back.bmp
+#begin ../../Laser/Content/Levels/L15Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -572,7 +572,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L15back.bmp;Levels/L15back.bmp
+/build:../../Laser/Content/Levels/L15Back.bmp;Levels/L15Back.bmp
 
 #begin ../../Laser/Content/Levels/L15Title.bmp
 /importer:TextureImporter
@@ -586,7 +586,7 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L15Title.bmp;Levels/L15Title.bmp
 
-#begin ../../Laser/Content/Levels/L1back.bmp
+#begin ../../Laser/Content/Levels/L1Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -596,7 +596,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L1back.bmp;Levels/L1back.bmp
+/build:../../Laser/Content/Levels/L1Back.bmp;Levels/L1Back.bmp
 
 #begin ../../Laser/Content/Levels/L1Title.bmp
 /importer:TextureImporter
@@ -610,10 +610,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L1Title.bmp;Levels/L1Title.bmp
 
-#begin ../../Laser/Content/Levels/L2.Lvl
-/copy:../../Laser/Content/Levels/L2.Lvl;Levels/L2.Lvl
+#begin ../../Laser/Content/Levels/L2.lvl
+/copy:../../Laser/Content/Levels/L2.lvl;Levels/L2.lvl
 
-#begin ../../Laser/Content/Levels/L2back.bmp
+#begin ../../Laser/Content/Levels/L2Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -623,7 +623,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L2back.bmp;Levels/L2back.bmp
+/build:../../Laser/Content/Levels/L2Back.bmp;Levels/L2Back.bmp
 
 #begin ../../Laser/Content/Levels/L2Title.bmp
 /importer:TextureImporter
@@ -637,10 +637,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L2Title.bmp;Levels/L2Title.bmp
 
-#begin ../../Laser/Content/Levels/L3.Lvl
-/copy:../../Laser/Content/Levels/L3.Lvl;Levels/L3.Lvl
+#begin ../../Laser/Content/Levels/L3.lvl
+/copy:../../Laser/Content/Levels/L3.lvl;Levels/L3.lvl
 
-#begin ../../Laser/Content/Levels/L3back.bmp
+#begin ../../Laser/Content/Levels/L3Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -650,7 +650,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L3back.bmp;Levels/L3back.bmp
+/build:../../Laser/Content/Levels/L3Back.bmp;Levels/L3Back.bmp
 
 #begin ../../Laser/Content/Levels/L3Title.bmp
 /importer:TextureImporter
@@ -664,10 +664,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L3Title.bmp;Levels/L3Title.bmp
 
-#begin ../../Laser/Content/Levels/L4.Lvl
-/copy:../../Laser/Content/Levels/L4.Lvl;Levels/L4.Lvl
+#begin ../../Laser/Content/Levels/L4.lvl
+/copy:../../Laser/Content/Levels/L4.lvl;Levels/L4.lvl
 
-#begin ../../Laser/Content/Levels/L4back.bmp
+#begin ../../Laser/Content/Levels/L4Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -677,7 +677,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L4back.bmp;Levels/L4back.bmp
+/build:../../Laser/Content/Levels/L4Back.bmp;Levels/L4Back.bmp
 
 #begin ../../Laser/Content/Levels/L4Title.bmp
 /importer:TextureImporter
@@ -691,10 +691,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L4Title.bmp;Levels/L4Title.bmp
 
-#begin ../../Laser/Content/Levels/L5.Lvl
-/copy:../../Laser/Content/Levels/L5.Lvl;Levels/L5.Lvl
+#begin ../../Laser/Content/Levels/L5.lvl
+/copy:../../Laser/Content/Levels/L5.lvl;Levels/L5.lvl
 
-#begin ../../Laser/Content/Levels/L5back.bmp
+#begin ../../Laser/Content/Levels/L5Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -704,7 +704,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L5back.bmp;Levels/L5back.bmp
+/build:../../Laser/Content/Levels/L5Back.bmp;Levels/L5Back.bmp
 
 #begin ../../Laser/Content/Levels/L5Title.bmp
 /importer:TextureImporter
@@ -718,10 +718,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L5Title.bmp;Levels/L5Title.bmp
 
-#begin ../../Laser/Content/Levels/l6.lvl
-/copy:../../Laser/Content/Levels/l6.lvl;Levels/l6.lvl
+#begin ../../Laser/Content/Levels/L6.lvl
+/copy:../../Laser/Content/Levels/L6.lvl;Levels/L6.lvl
 
-#begin ../../Laser/Content/Levels/L6back.bmp
+#begin ../../Laser/Content/Levels/L6Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -731,7 +731,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L6back.bmp;Levels/L6back.bmp
+/build:../../Laser/Content/Levels/L6Back.bmp;Levels/L6Back.bmp
 
 #begin ../../Laser/Content/Levels/L6Title.bmp
 /importer:TextureImporter
@@ -745,10 +745,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L6Title.bmp;Levels/L6Title.bmp
 
-#begin ../../Laser/Content/Levels/l7.lvl
-/copy:../../Laser/Content/Levels/l7.lvl;Levels/l7.lvl
+#begin ../../Laser/Content/Levels/L7.lvl
+/copy:../../Laser/Content/Levels/L7.lvl;Levels/L7.lvl
 
-#begin ../../Laser/Content/Levels/L7back.bmp
+#begin ../../Laser/Content/Levels/L7Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -758,7 +758,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L7back.bmp;Levels/L7back.bmp
+/build:../../Laser/Content/Levels/L7Back.bmp;Levels/L7Back.bmp
 
 #begin ../../Laser/Content/Levels/L7Title.bmp
 /importer:TextureImporter
@@ -772,10 +772,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L7Title.bmp;Levels/L7Title.bmp
 
-#begin ../../Laser/Content/Levels/l8.lvl
-/copy:../../Laser/Content/Levels/l8.lvl;Levels/l8.lvl
+#begin ../../Laser/Content/Levels/L8.lvl
+/copy:../../Laser/Content/Levels/L8.lvl;Levels/L8.lvl
 
-#begin ../../Laser/Content/Levels/L8back.bmp
+#begin ../../Laser/Content/Levels/L8Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -785,7 +785,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L8back.bmp;Levels/L8back.bmp
+/build:../../Laser/Content/Levels/L8Back.bmp;Levels/L8Back.bmp
 
 #begin ../../Laser/Content/Levels/L8Title.bmp
 /importer:TextureImporter
@@ -799,10 +799,10 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L8Title.bmp;Levels/L8Title.bmp
 
-#begin ../../Laser/Content/Levels/l9.lvl
-/copy:../../Laser/Content/Levels/l9.lvl;Levels/l9.lvl
+#begin ../../Laser/Content/Levels/L9.lvl
+/copy:../../Laser/Content/Levels/L9.lvl;Levels/L9.lvl
 
-#begin ../../Laser/Content/Levels/L9back.bmp
+#begin ../../Laser/Content/Levels/L9Back.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -812,7 +812,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L9back.bmp;Levels/L9back.bmp
+/build:../../Laser/Content/Levels/L9Back.bmp;Levels/L9Back.bmp
 
 #begin ../../Laser/Content/Levels/L9Title.bmp
 /importer:TextureImporter
