@@ -64,10 +64,10 @@ namespace Laser
 
 		private Boolean HitTestBack()
 			{
-			if (Game.Input.GetButton(Input.MouseButtons.Primary).State == Input.ButtonState.Pressing && _BackItem.Bounds.Contains(Game.MousePosition))
+			if (Game.Input.GetButton(Input.MouseButtons.Primary).IsPressing && _BackItem.Bounds.Contains(Game.MousePosition))
 				return true;
 
-			if (Game.Input.GetButton(Input.MouseButtons.Secondary).State == Input.ButtonState.Pressing)
+			if (Game.Input.GetButton(Input.MouseButtons.Secondary).IsPressing)
 				return true;
 
 			return false;

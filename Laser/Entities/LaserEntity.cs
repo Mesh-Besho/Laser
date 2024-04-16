@@ -8,20 +8,49 @@ namespace Laser.Entities
 	{
 	internal class LaserEntity : TargetBaseEntity
 		{
-		public LaserType Type { get; set; }
-		public Int32 ChargeMax { get; set; }
-		public Int32 Charge { get; set; }
-		public Int32 Damage { get; set; }
+		public static readonly Guid TypeId = Guid.Parse("91F3AE4A-A387-40A8-9406-224CD6C5A226");
 
-		private readonly Sprite _CoreSprite;
-		private readonly Sprite[] _BeamSprites;
-		private readonly Color _BeamColor;
+		public LaserType Type { get; private set; }
+		public Int32 ChargeMax { get; private set; }
+		public Int32 Charge { get; private set; }
+		public Int32 Damage { get; private set; }
+
+		private Sprite _CoreSprite;
+		private Sprite[] _BeamSprites;
+		private Color _BeamColor;
 
 		public LaserEntity(LevelCodeBlock level, NewLaserLevelInstruction instruction)
 			: base(level, GetTextureName(instruction.Type))
 			{
-			DrawZ = LevelCodeBlock.LayerTargets;
 			Type = instruction.Type;
+			SetDefaults(Type);
+
+			Position = level.GetStartPosition(instruction.Offset, Sprite);
+			}
+
+		public LaserEntity(SaveFileSection data, StateDependencyResolver dependencyResolver)
+			: base(data, dependencyResolver)
+			{
+			Type = (LaserType)data.GetInt32("T");
+			Charge = data.GetInt32("Ch");
+
+			SetSprite(GetTextureName(Type));
+			SetDefaults(Type);
+			}
+
+		internal override SaveFileSection SaveState()
+			{
+			var Data = new SaveFileSection(TypeId);
+			SaveState(Data);
+
+			Data.SetInt32("T", (Int32)Type);
+			Data.SetInt32("Ch", Charge);
+			
+			return Data;
+			}
+
+		private void SetDefaults(LaserType type)
+			{
 			Score = 5000;
 
 			if (Type == LaserType.Red)
@@ -54,9 +83,6 @@ namespace Laser.Entities
 			Sprite.SetOriginCenter();
 			_CoreSprite = new Sprite(Manager.Content.Load<Texture2D>("LaserCore"));
 			_CoreSprite.SetOriginCenter();
-			
-
-			Position = level.GetStartPosition(instruction.Offset, Sprite);
 			}
 
 		private static String GetTextureName(LaserType type)
@@ -99,6 +125,8 @@ namespace Laser.Entities
 
 			base.Update(gameTime);
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerTargets;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

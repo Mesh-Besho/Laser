@@ -4,11 +4,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Laser.Entities;
+using System.Collections.Generic;
 
 namespace Laser
 	{
 	internal abstract class EntitiesCodeBlock : CodeBlock, IEntityManager
-		{ 
+		{
 		private readonly EntityCollection _Entities;
 
 		public EntitiesCodeBlock(LaserGame game)
@@ -17,7 +18,7 @@ namespace Laser
 			_Entities = new EntityCollection();
 			}
 
-        internal override void Update(GameTime gameTime)
+		internal override void Update(GameTime gameTime)
 			{
 			foreach (var entity in GetEntities())
 				entity.Update(gameTime);
@@ -41,7 +42,7 @@ namespace Laser
 		void IEntityManager.AddEntity(params Entity[] entities) => _Entities.Add(entities);
 
 		void IEntityManager.DestroyEntity(Entity entity) => DestroyEntity(entity);
-		
+
 		void IEntityManager.DestroyEntities<T>(Predicate<T> predicate = null) => DestroyEntities(predicate);
 
 		void IEntityManager.ClearEntities() => ClearEntities();
@@ -49,7 +50,7 @@ namespace Laser
 		T[] IEntityManager.GetEntities<T>() => GetEntities<T>();
 
 		protected virtual void AddEntity(Entity entity) => _Entities.Add(entity);
-		
+
 		protected virtual void AddEntity(params Entity[] entities) => _Entities.Add(entities);
 
 		protected virtual void DestroyEntity(Entity entity) => _Entities.Remove(entity);
@@ -61,6 +62,50 @@ namespace Laser
 		public T[] GetEntities<T>() where T : Entity => _Entities.Get<T>();
 
 		public Entity[] GetEntities() => _Entities.Get();
+
+		public void LoadEntities(SaveFileSection[] data, Func<Type, Guid, Object> dependencyResolver)
+			{
+			List<Tuple<Type, Guid, Action<Object>>> DependencyRequests = new List<Tuple<Type, Guid, Action<object>>>();
+
+			Entity.StateDependencyResolver RegisterDependency = (type, id, callback) =>
+				{
+				var T = dependencyResolver(type, id);
+
+				if (T != null)
+					{
+					callback?.Invoke(T);
+					return T;
+					}
+
+				foreach (var e in _Entities.Get())
+					if (e.GetType() == type && e.Id == id)
+						{
+						callback?.Invoke(e);
+						return T;
+						}
+
+				if (callback != null)
+					DependencyRequests.Add(new Tuple<Type, Guid, Action<object>>(type, id, callback));
+
+				return null;
+				};
+
+			foreach (var entityData in data)
+				AddEntity(Entity.LoadState(entityData, RegisterDependency));
+			}
+
+		public SaveFileSection[] SaveEntities(Func<Entity, Boolean> predicate = null)
+			{
+			IEnumerable<Entity> ToSave = _Entities.Get();
+
+			if (predicate != null)
+				ToSave = ToSave.Where(predicate);
+
+			return ToSave
+				.Select(e => e.SaveState())
+				.Where(e => e != null)
+				.ToArray();
+			}
 
 		#endregion
 		}

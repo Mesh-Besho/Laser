@@ -215,7 +215,7 @@ namespace Laser.Input
 
 				else if (isPressed(newState, keyState.Key))
 					{
-					if (keyState.Value.State == ButtonState.Pressing)
+					if (keyState.Value.IsPressing)
 						existingState[keyState.Key] = keyState.Value.Update(ButtonState.Pressed, deltaTime.Ticks);
 
 					else if (keyState.Value.State == ButtonState.Pressed)
@@ -270,10 +270,10 @@ namespace Laser.Input
 			{
 			get
 				{
-				if (_KeyboardButtonStates.Values.Any(b => b.State == ButtonState.Pressing))
+				if (_KeyboardButtonStates.Values.Any(b => b.IsPressing))
 					return true;
 
-				if (_MouseButtonStates.Values.Any(b => b.State == ButtonState.Pressing))
+				if (_MouseButtonStates.Values.Any(b => b.IsPressing))
 					return true;
 
 				return false;

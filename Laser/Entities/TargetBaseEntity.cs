@@ -9,22 +9,41 @@ namespace Laser.Entities
 		public Int32 Score { get; set; }
 		public Int32 HitPoints { get; set; }
 
-		public TargetBaseEntity(LevelCodeBlock level, String textureName, NewTargetLevelInstruction instruction = null)
+		public TargetBaseEntity(LevelCodeBlock level, String textureName = null, NewTargetLevelInstruction instruction = null)
 			: base(level)
 			{
-			DrawZ = LevelCodeBlock.LayerTargets;
-
 			if (textureName != null)
-				{
-				Sprite = new Sprite(Manager.Content.Load<Texture2D>(textureName));
-				Sprite.SetOriginCenter();
-				}
+				SetSprite(textureName);
 
 			if (instruction != null)
 				{
 				HitPoints = instruction.Hitpoints;
 				Position = level.GetStartPosition(instruction.Offset, Sprite);
 				}
+			}
+
+		protected TargetBaseEntity(SaveFileSection data, StateDependencyResolver dependencyResolver, String textureName = null)
+			: base(data, dependencyResolver)
+			{
+			if (textureName != null)
+				SetSprite(textureName);
+
+			Score = data.GetInt32("S");
+			HitPoints = data.GetInt32("H");
+			}
+
+		protected void SetSprite(String textureName)
+			{
+			Sprite = new Sprite(Manager.Content.Load<Texture2D>(textureName));
+			Sprite.SetOriginCenter();
+			}
+
+		new protected void SaveState(SaveFileSection data)
+			{
+			base.SaveState(data);
+
+			data.SetInt32("S", Score);
+			data.SetInt32("H", HitPoints);
 			}
 
 		internal Boolean HitTest(Vector2 mousePosition)
@@ -67,5 +86,7 @@ namespace Laser.Entities
 			foreach (var player in Level.Session.Players)
 				player.AdjustScore(0 - (Score / 2));
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerTargets;
 		}
 	}

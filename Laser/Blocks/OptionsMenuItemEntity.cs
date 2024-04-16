@@ -67,7 +67,7 @@ namespace Laser
 			{
 			base.Update(gameTime);
 
-			if (Manager.Game.Input.GetButton(Input.MouseButtons.Primary).State == Input.ButtonState.Pressing && _LabelBounds.Contains(Manager.Game.MousePosition))
+			if (Manager.Game.Input.GetButton(Input.MouseButtons.Primary).IsPressing && _LabelBounds.Contains(Manager.Game.MousePosition))
 				OnClick();
 			}
 

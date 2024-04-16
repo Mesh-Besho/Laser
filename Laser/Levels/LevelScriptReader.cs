@@ -5,6 +5,8 @@ namespace Laser
 	{
 	internal class LevelScriptReader
 		{
+		public static readonly Guid TypeId = Guid.Parse("C7AE1005-461E-43B5-9A5A-7716071F861A");
+
 		public LevelScript Script { get; }
 		public Int32 Position { get; private set; }
 
@@ -34,6 +36,22 @@ namespace Laser
 				instruction = Next;
 
 			return true;
+			}
+
+		internal void LoadState(SaveFileSection data)
+			{
+			Position = data.GetInt32("P");
+			_HoldFrames = data.GetInt32("H");
+			}
+
+		internal SaveFileSection SaveState()
+			{
+			var Data = new SaveFileSection(TypeId);
+
+			Data.SetInt32("P", Position);
+			Data.SetInt32("H", _HoldFrames);
+
+			return Data;
 			}
 		}
 	}

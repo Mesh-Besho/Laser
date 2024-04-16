@@ -5,21 +5,22 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Laser.Entities;
-using Laser.Helpers;
 using Laser.Levels;
 
 namespace Laser
 	{
 	internal class LevelCodeBlock : EntitiesCodeBlock
 		{
-		public const Int32 LayerBackgroundBack =	000;
-		public const Int32 LayerBackgroundFront =	001;
-		public const Int32 LayerTargets =			010;
-		public const Int32 LayerExplosion =			011;
-		public const Int32 LayerWeapon =			020;
-		public const Int32 LayerText =				070;
-		public const Int32 LayerMouse =				100;
-		public const Int32 LayerPauseOverlay =		110;
+		public static readonly Guid TypeId = Guid.Parse("D606C865-2040-4AFC-A481-D4F5E18CF977");
+
+		public const Int32 LayerBackgroundBack = 000;
+		public const Int32 LayerBackgroundFront = 001;
+		public const Int32 LayerTargets = 010;
+		public const Int32 LayerExplosion = 011;
+		public const Int32 LayerWeapon = 020;
+		public const Int32 LayerText = 070;
+		public const Int32 LayerMouse = 100;
+		public const Int32 LayerPauseOverlay = 110;
 
 		public Session Session { get; }
 		public Int32 LevelNumber { get; }
@@ -108,7 +109,7 @@ namespace Laser
 
 		internal override void Update(GameTime gameTime)
 			{
-			if (Game.Input.GetButton(Keys.Escape).State == Input.ButtonState.Pressing || Game.Input.GetButton(Input.HardwareButton.Back).State == Input.ButtonState.Pressing)
+			if (Game.Input.GetButton(Keys.Escape).IsPressing || Game.Input.GetButton(Input.HardwareButton.Back).IsPressing)
 				{
 				if (!_Paused)
 					Pause();
@@ -123,29 +124,29 @@ namespace Laser
 				return;
 				}
 
-			if (Game.Input.GetButton(Keys.F5).State == Input.ButtonState.Pressing)
+			if (Game.Input.GetButton(Keys.F5).IsPressing)
 				QuickSave();
 
-			else if (Game.Input.GetButton(Keys.F9).State == Input.ButtonState.Pressing)
+			else if (Game.Input.GetButton(Keys.F9).IsPressing)
 				{
 				QuickLoad();
 				return;
 				}
 
 #if DEBUG
-			if (Game.Input.GetButton(Keys.M).IsDown)
+			if (Game.Input.GetButton(Keys.M).IsPressing)
 				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
 
-			if (Game.Input.GetButton(Keys.X).IsDown)
+			if (Game.Input.GetButton(Keys.X).IsPressing)
 				_Player.Die();
 
-			if(Game.Input.GetButton(Keys.S).IsDown)
+			if (Game.Input.GetButton(Keys.S).IsPressing)
 				{
 				OnLevelFinished();
 				return;
 				}
 
-			if (Game.Input.GetButton(Keys.Scroll).State == Input.ButtonState.Pressing)
+			if (Game.Input.GetButton(Keys.Scroll).IsPressing)
 				_SuspendFile = !_SuspendFile;
 #endif
 
@@ -179,7 +180,7 @@ namespace Laser
 				{
 				_Text?.Finish();
 
-				AddEntity(_Text = new TextEntity(this, writeInstruction.Text, new Vector2(-1, -1), Game.GameFont, writeInstruction.Color, effect3D: true) { DrawZ = LayerText });
+				AddEntity(_Text = new TextEntity(this, writeInstruction.Text, new Vector2(-1, -1), Game.GameFont, writeInstruction.Color, effect3D: true));
 				_TextTtl = writeInstruction.Duration;
 				}
 
@@ -282,7 +283,7 @@ namespace Laser
 
 		internal void OnLevelFinished()
 			{
-			if(LevelNumber == 15)
+			if (LevelNumber == 15)
 				{
 				OnGameFinished();
 				return;
@@ -297,32 +298,103 @@ namespace Laser
 			Finish();
 			}
 
+		#region QuickSave / QuickLoad
+
 		private void QuickSave()
 			{
 			using (var file = Game.OpenQuickSaveSlot(FileAccess.Write))
 				{
-				Session.Save(file);
-				Save(file);
+				file.SetSection("Session", Session.SaveState());
+				file.SetSection("Level", SaveState());
+				file.Commit();
 				}
 			}
 
-		private void Save(Object file)
+		private SaveFileSection SaveState()
 			{
+			var Data = new SaveFileSection(TypeId);
+
+			Data.SetInt32("BX", _BackgroundScrollX);
+			Data.SetInt32("BY", _BackgroundScrollY);
+			Data.SetInt32("M", (Int32)_Movement);
+
+			Data.SetSection("LR", _Reader.SaveState());
+
+			Data.SetSectionArray("E", SaveEntities(SaveStateFilterEntity));
+
+			if (_Text != null)
+				{
+				Data.SetSection("Te", _Text.SaveState());
+				Data.SetInt32("TeTTL", _TextTtl);
+				}
+
+			return Data;
+			}
+
+		private Boolean SaveStateFilterEntity(Entity entity)
+			{
+			if (ReferenceEquals(entity, _Hud))
+				return false;
+
+			if (ReferenceEquals(entity, _Player))
+				return false;
+
+			if (ReferenceEquals(entity, _Text))
+				return false;
+
+			return true;
 			}
 
 		private void QuickLoad()
 			{
-			using(var file = Game.OpenQuickSaveSlot(FileAccess.Read))
+			using (var file = Game.OpenQuickSaveSlot(FileAccess.Read))
 				{
-				Session.Load(file);
-				Load(file);
+				if (!file.TryGetSection("Session", out var sessionSection))
+					throw new Exception("Corruped save file");
+
+				Session.LoadState(sessionSection);
+
+				if (!file.TryGetSection("Level", out var levelSection))
+					throw new Exception("Corruped save file");
+
+				var NewBlock = new LevelCodeBlock(Game, Session);
+
+				NewBlock.LoadState(levelSection);
+				Finish(NewBlock);
 				}
-
-			Finish(new LevelCodeBlock(Game, Session));
 			}
 
-		private void Load(Object file)
+		private void LoadState(SaveFileSection data)
 			{
+			// Level number and assets are already loaded 
+
+			_BackgroundScrollX = data.GetInt32("BX");
+			_BackgroundScrollY = data.GetInt32("BY");
+			_Movement = (MovementDirection)data.GetInt32("M");
+
+			_Reader.LoadState(data.GetSection("LR"));
+
+			LoadEntities(data.GetSectionArray("E"), LoadStateResolveDependency);
+
+			if (data.TryGetSection("Te", out var textSection))
+				{
+				_Text = new TextEntity(textSection, (type, id, _) => LoadStateResolveDependency(type, id));
+				_TextTtl = data.GetInt32("TeTTL");
+				AddEntity(_Text);
+				}
 			}
+
+		private Object LoadStateResolveDependency(Type type, Guid guid)
+			{
+			if (type == typeof(LevelCodeBlock) || type == typeof(IEntityManager))
+				return this;
+
+			if (type == typeof(LaserGame))
+				return Game;
+
+			return null;
+			}
+
+		#endregion
 		}
 	}

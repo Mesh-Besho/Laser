@@ -41,7 +41,7 @@ namespace Laser
 			if (_IsHovered && !WasHovered)
 				Manager.AddEntity(new SoundEntity(Manager, _SelectSound));
 
-			if (_IsHovered && _Menu.Game.Input.GetButton(MouseButtons.Primary).State == ButtonState.Pressing)
+			if (_IsHovered && _Menu.Game.Input.GetButton(MouseButtons.Primary).IsPressing)
 				_Callback();
 			}
 

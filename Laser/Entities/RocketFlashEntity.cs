@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Laser.Helpers;
 
@@ -9,7 +10,6 @@ namespace Laser.Entities
 		public RocketFlashEntity(LevelCodeBlock level)
 			: base(level)
 			{
-			DrawZ = LevelCodeBlock.LayerPauseOverlay;
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -19,6 +19,8 @@ namespace Laser.Entities
 
 			base.Update(gameTime);
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerPauseOverlay;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

@@ -23,6 +23,23 @@ namespace Laser.Entities
 
 		private CancellationTokenSource _SoundCancellationSource;
 
+		internal static WeaponEntity FromSession(LevelCodeBlock level, SessionWeapon weapon)
+			{
+			if (weapon == null)
+				return null;
+
+			if (weapon.Type == WeaponType.Laser)
+				return new LaserWeaponEntity(level, weapon);
+
+			if (weapon.Type == WeaponType.MachineGun)
+				return new MachineGunWeaponEntity(level, weapon);
+
+			if (weapon.Type == WeaponType.Rocket)
+				return new RocketWeaponEntity(level, weapon);
+
+			throw new ArgumentOutOfRangeException($"Unknown weapon type '{weapon.Type}'");
+			}
+
 		public WeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
 			: base(level)
 			{
@@ -43,7 +60,7 @@ namespace Laser.Entities
 
 			_SoundCancellationSource = new CancellationTokenSource();
 			}
-		
+
 		internal virtual void TriggerUp()
 			{
 			IsTriggerDown = false;
@@ -75,7 +92,7 @@ namespace Laser.Entities
 			var HitLocation = Level.Game.MousePosition;
 			var HitTargets = GetHitTargets(HitLocation);
 
-			foreach(var hit in HitTargets)
+			foreach (var hit in HitTargets)
 				OnHitTarget(hit, (Manager.Game.Options.IsStrictClassicMode || HitTargets.Length > 1) ? hit.Position : HitLocation);
 
 			if (!Weapon.RequiresAmmo)

@@ -7,6 +7,8 @@ namespace Laser
 	/// </summary>
 	internal class Session
 		{
+		public static readonly Guid TypeId = Guid.Parse("5959F1A7-C70E-4F43-BEC6-75816E8CA741");
+
 		public LaserGame Game { get; }
 
 		public Int32 LevelNumber { get; set; }
@@ -22,33 +24,38 @@ namespace Laser
 			Players = new[] { new SessionPlayer(this) };
 			}
 
-		public static Session LoadFrom(LaserGame game, SaveFile file)
+		public static Session LoadState(LaserGame game, SaveFileSection data)
 			{
 			var Result = new Session(game);
-			Result.Load(file);
+			Result.LoadState(data);
 			return Result;
 			}
 
-		public void Load(SaveFile file)
+		public void LoadState(SaveFileSection data)
 			{
-			LevelNumber = file.ReadUInt16();
-
-			var PlayerCount = file.ReadUInt16();
-
+			LevelNumber = data.GetInt16("L#");
+			
+			var PlayerCount = data.GetUInt16("P#");
 			Players = new SessionPlayer[PlayerCount];
 
 			for (var playerIndex = 0; playerIndex < PlayerCount; playerIndex++)
-				Players[playerIndex] = SessionPlayer.LoadFrom(this, file);
+				{
+				var PlayerData = data.GetSection("P" + playerIndex);
+				Players[playerIndex] = SessionPlayer.LoadState(this, PlayerData);
+				}
 			}
 
-		public void Save(SaveFile file)
+		public SaveFileSection SaveState()
 			{
-			file.WriteUInt16((UInt16)LevelNumber);
+			var Data = new SaveFileSection(TypeId);
 
-			file.WriteUInt16((UInt16)Players.Length);
+			Data.SetUInt16("L#", (UInt16)LevelNumber);
+			Data.SetUInt16("P#", (UInt16)Players.Length);
 
-			foreach (var player in Players)
-				player.Save(file);
+			for (var playerIndex = 0; playerIndex < Players.Length; playerIndex++)
+				Data.SetSection("P" + playerIndex, Players[playerIndex].SaveState());
+
+			return Data;
 			}
 		}
 	}

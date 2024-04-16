@@ -19,7 +19,6 @@ namespace Laser.Entities
 			var Size = _Font.MeasureString(_Text);
 
 			Position = new Vector2(position.X - Size.X / 2f, position.Y);
-			DrawZ = LevelCodeBlock.LayerExplosion;
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -29,10 +28,7 @@ namespace Laser.Entities
 			base.Update(gameTime);
 			}
 
-		protected override void OnFinish()
-			{
-			base.OnFinish();
-			}
+		public override Int32 DrawZ => LevelCodeBlock.LayerExplosion;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

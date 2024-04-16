@@ -4,6 +4,8 @@ namespace Laser
 	{
 	internal class SessionWeapon
 		{
+		public static readonly Guid TypeId = Guid.Parse("9CFD5B97-B326-44EB-9B42-1C2ECCEDE1C4");
+
 		public SessionPlayer Player { get; }
 		public Session Session => Player.Session;
 		public LaserGame Game => Player.Session.Game;
@@ -49,25 +51,29 @@ namespace Laser
 
 		internal WeaponInfo GetInfo() => WeaponInfo.Create(this);
 
-		internal void Save(SaveFile file)
+		internal SaveFileSection SaveState()
 			{
-			file.WriteByte((Byte)Type);
-			file.WriteInt32(Ammo);
-			file.WriteInt32(MaxAmmo);
+			var Data = new SaveFileSection(TypeId);
+
+			Data.SetByte("T", (Byte)Type);
+			Data.SetInt32("A", Ammo);
+			Data.SetInt32("AM", MaxAmmo);
+
+			return Data;
 			}
 
-		internal static SessionWeapon LoadFrom(SessionPlayer sessionPlayer, SaveFile file)
+		internal static SessionWeapon LoadState(SessionPlayer sessionPlayer, SaveFileSection data)
 			{
 			var Result = new SessionWeapon(sessionPlayer);
-			Result.Load(file);
+			Result.LoadState(data);
 			return Result;
 			}
 
-		private void Load(SaveFile file)
+		private void LoadState(SaveFileSection data)
 			{
-			Type = (WeaponType)file.ReadByte();
-			Ammo = file.ReadInt32();
-			MaxAmmo = file.ReadInt32();
+			Type = (WeaponType)data.GetByte("T");
+			Ammo = data.GetInt32("A");
+			MaxAmmo = data.GetInt32("AM");
 			}
 		}
 	}

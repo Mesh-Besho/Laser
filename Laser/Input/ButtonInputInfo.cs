@@ -25,17 +25,22 @@ namespace Laser.Input
 			}
 
 		/// <summary>
-		/// Butt is down, either in pressing transition or held pressed.
+		/// Button is currently transitioning from released to pressed.
+		/// </summary>
+		public Boolean IsPressing => State == ButtonState.Pressing;
+
+		/// <summary>
+		/// Button is down, either in pressing transition or held pressed.
 		/// </summary>
 		public Boolean IsDown => State == ButtonState.Pressing || State == ButtonState.Pressed;
 
 		/// <summary>
-		/// Key is up, either in releasing transition or left released.
+		/// Button is up, either in releasing transition or left released.
 		/// </summary>
 		public Boolean IsUp => !IsDown;
 
 		/// <summary>
-		/// Key is in the same state as on last update, not in transition.
+		/// Button is in the same state as on last update, not in transition.
 		/// </summary>
 		public Boolean IsStable => State == ButtonState.Pressed || State == ButtonState.Released;
 		}

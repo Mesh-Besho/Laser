@@ -16,7 +16,6 @@ namespace Laser.Entities
 			: base(level)
 			{
 			_Level = level;
-			DrawZ = LevelCodeBlock.LayerText;
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -27,6 +26,8 @@ namespace Laser.Entities
 			_ScoreText = Player.Score.ToString();
 			_ScoreWidth = (Int32)Font.MeasureString(_ScoreText).X;
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerText;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

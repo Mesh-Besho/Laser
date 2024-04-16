@@ -16,7 +16,6 @@ namespace Laser.Entities
 			_Level = level;
 			_Color = color;
 			_FrameCount = -1;
-			DrawZ = LevelCodeBlock.LayerWeapon;
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -29,6 +28,8 @@ namespace Laser.Entities
 				Manager.DestroyEntity(this);
 				}
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerWeapon;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

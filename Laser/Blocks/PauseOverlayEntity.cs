@@ -1,7 +1,7 @@
-﻿using Laser.Helpers;
+﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using Laser.Helpers;
 
 namespace Laser
 	{
@@ -16,8 +16,6 @@ namespace Laser
 			{
 			_Level = level;
 
-			DrawZ = LevelCodeBlock.LayerPauseOverlay;
-
 			var YesSize = Manager.Game.GameFont.MeasureString("Yes");
 			_YesBounds = new Rectangle(120 - 4, 100 - 2, (Int32)YesSize.X + 8, (Int32)YesSize.Y + 4);
 
@@ -29,7 +27,7 @@ namespace Laser
 			{
 			base.Update(gameTime);
 
-			if (Manager.Game.Input.GetButton(Input.MouseButtons.Primary).State == Input.ButtonState.Pressing)
+			if (Manager.Game.Input.GetButton(Input.MouseButtons.Primary).IsPressing)
 				{
 				var MousePosition = Manager.Game.MousePosition;
 
@@ -48,6 +46,8 @@ namespace Laser
 					}
 				}
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerPauseOverlay;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{

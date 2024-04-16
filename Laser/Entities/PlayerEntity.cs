@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using Laser.Input;
 
 namespace Laser.Entities
@@ -21,15 +20,8 @@ namespace Laser.Entities
 			Level = level;
 			Player = player;
 
-
-
-			if (level.Game.Options.CheatStartWithMachineGun)
-				GivePrimaryWeapon<MachineGunWeaponEntity>();
-
-			else
-				GivePrimaryWeapon<LaserWeaponEntity>();
-
-			GiveSecondaryWeapon<RocketWeaponEntity>(Level.Game.Options.InitialRocketAmmo);
+			GivePrimaryWeapon(WeaponEntity.FromSession(level, player.PrimaryWeapon));
+			GiveSecondaryWeapon(WeaponEntity.FromSession(level, player.SecondaryWeapon));
 			}
 
 		internal override void Update(GameTime gameTime)

@@ -1,16 +1,20 @@
-﻿using System;
+﻿using Laser.Entities;
+using System;
+using System.Reflection.Emit;
 
 namespace Laser
 	{
 	internal class SessionPlayer
 		{
+		public static readonly Guid TypeId = Guid.Parse("1E30FF71-3ED9-484D-8AAB-A0519DC7D05B");
+
 		public Session Session { get; }
 		public LaserGame Game => Session.Game;
 
 		public Int32 Health { get; set; }
 		public Int32 HealthTarget { get; set; }
 
-		public Int32 Score { get; set; }
+		public Int64 Score { get; set; }
 
 		public SessionWeapon PrimaryWeapon { get; set; }
 		public SessionWeapon SecondaryWeapon { get; set; }
@@ -18,8 +22,15 @@ namespace Laser
 		public SessionPlayer(Session session)
 			{
 			Session = session;
-
 			Health = HealthTarget = Game.Options.MaxHealth;
+
+			if (Game.Options.CheatStartWithMachineGun)
+				PrimaryWeapon = new SessionWeapon(this, WeaponType.MachineGun);
+
+			else
+				PrimaryWeapon = new SessionWeapon(this, WeaponType.Laser);
+
+			SecondaryWeapon = new SessionWeapon(this, WeaponType.Rocket);
 			}
 
 		/// <summary>
@@ -62,34 +73,41 @@ namespace Laser
 			Score = 0;
 			}
 
-		internal static SessionPlayer LoadFrom(Session session, SaveFile file)
+		internal static SessionPlayer LoadState(Session session, SaveFileSection data)
 			{
 			var Result = new SessionPlayer(session);
-			Result.Load(file);
+			Result.LoadState(data);
 			return Result;
 			}
 
-		private void Load(SaveFile file)
+		private void LoadState(SaveFileSection data)
 			{
-			Health = file.ReadInt32();
-			HealthTarget = file.ReadInt32();
-			Score = file.ReadInt32();
+			Health = data.GetInt32("H");
+			HealthTarget = data.GetInt32("HT");
+			Score = data.GetInt64("S");
 
-			PrimaryWeapon = file.ReadBoolean() ? SessionWeapon.LoadFrom(this, file) : null;
-			SecondaryWeapon = file.ReadBoolean() ? SessionWeapon.LoadFrom(this, file) : null;
+			if (data.TryGetSection("W1", out var primaryWeaponSection))
+				PrimaryWeapon = SessionWeapon.LoadState(this, primaryWeaponSection);
+
+			if (data.TryGetSection("W2", out var secondaryWeaponSection))
+				SecondaryWeapon = SessionWeapon.LoadState(this, secondaryWeaponSection);
 			}
 
-		internal void Save(SaveFile file)
+		internal SaveFileSection SaveState()
 			{
-			file.WriteInt32(Health);
-			file.WriteInt32(HealthTarget);
-			file.WriteInt32(Score);
+			var Data = new SaveFileSection(TypeId);
 
-			file.WriteBoolean(PrimaryWeapon != null);
-			PrimaryWeapon?.Save(file);
+			Data.SetInt32("H", Health);
+			Data.SetInt32("HT", HealthTarget);
+			Data.SetInt64("S", Score);
 
-			file.WriteBoolean(SecondaryWeapon != null);
-			SecondaryWeapon?.Save(file);
+			if (PrimaryWeapon != null)
+				Data.SetSection("W1", PrimaryWeapon.SaveState());
+
+			if (SecondaryWeapon != null)
+				Data.SetSection("W2", SecondaryWeapon.SaveState());
+
+			return Data;
 			}
 		}
 	}

@@ -9,13 +9,23 @@ namespace Laser.Entities
 		{
 		protected Sprite Sprite { get; set; }
 
-		public LevelCodeBlock Level { get; }
+		public LevelCodeBlock Level => Manager as LevelCodeBlock;
 		public Vector2 Position { get; set; }
 
 		protected LevelEntity(LevelCodeBlock level)
 			: base(level)
 			{
-			Level = level;
+			}
+
+		protected LevelEntity(SaveFileSection data, StateDependencyResolver dependencyResolver)
+			: base(dependencyResolver.Get<LevelCodeBlock>())
+			{
+			Position = data.GetVector2("P");
+			}
+
+		internal void SaveState(SaveFileSection data)
+			{
+			data.SetVector2("P", Position);
 			}
 
 		internal override void Update(GameTime gameTime)

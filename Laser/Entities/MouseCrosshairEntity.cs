@@ -15,8 +15,6 @@ namespace Laser.Entities
 		public MouseCrosshairEntity(LevelCodeBlock level)
 			: base(level)
 			{
-			DrawZ = LevelCodeBlock.LayerMouse;
-
 			_Level = level;
 			_Sprite = new Sprite(Manager.Content.Load<Texture2D>("CursorCrosshair"));
 			_Sprite.SetOriginCenter();
@@ -34,6 +32,8 @@ namespace Laser.Entities
 			else if (_ColorIndex == 16)
 				_ColorIndexDirection = 1;
 			}
+
+		public override Int32 DrawZ => LevelCodeBlock.LayerMouse;
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
