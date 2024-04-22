@@ -6,7 +6,9 @@ namespace Laser
 	{
 	internal class BitmapCodeBlock : CodeBlock
 		{
-		private Double _ElapsedSeconds = 0;
+		protected Double ElapsedSeconds { get; private set; }
+		protected Single FadeValue { get; private set; }
+
 		private Boolean _Blocked;
 		private Boolean _AllowBlock;
 
@@ -35,6 +37,10 @@ namespace Laser
 		/// </summary>
 		public TimeSpan TotalTime => FadeInTime + (HoldTime ?? TimeSpan.Zero) + FadeOutTime;
 
+		public Boolean IsFadingIn => ElapsedSeconds < FadeInTime.TotalSeconds;
+
+		public Boolean IsFadingOut => ElapsedSeconds >= (FadeInTime + HoldTime ?? TimeSpan.Zero).TotalSeconds;
+
 		/// <summary>
 		/// The image to display.
 		/// </summary>
@@ -55,9 +61,30 @@ namespace Laser
 			Foreground = game.Content.Load<Texture2D>(bitmapName);
 			}
 
+		private Single CalculateFadeValue()
+			{
+			var HoldStartTime = FadeInTime.TotalSeconds;
+			var HoldEndTime = HoldStartTime + (HoldTime?.TotalSeconds ?? 0);
+			var EndTime = HoldEndTime + FadeOutTime.TotalSeconds;
+
+			if (ElapsedSeconds < HoldStartTime)
+				return (Single)(ElapsedSeconds / FadeInTime.TotalSeconds);
+
+			else if (ElapsedSeconds < HoldEndTime || _Blocked)
+				return 1;
+
+			else if (ElapsedSeconds < EndTime)
+				return 1f - (Single)((ElapsedSeconds - HoldEndTime) / FadeInTime.TotalSeconds);
+
+			else
+				return 0;
+			}
+
 		internal override void Update(GameTime gameTime)
 			{
-			if (_ElapsedSeconds >= FadeInTime.TotalSeconds && !HoldTime.HasValue && _AllowBlock)
+			FadeValue = CalculateFadeValue();
+
+			if (ElapsedSeconds >= FadeInTime.TotalSeconds && !HoldTime.HasValue && _AllowBlock)
 				{
 				_Blocked = true;
 				_AllowBlock = false;
@@ -65,40 +92,24 @@ namespace Laser
 
 			if (Game.Input.IsPressingProverbialAnyKey && AllowSkip && (_AllowBlock || _Blocked))
 				{
-				var HowMuchFadedIn = Math.Min(_ElapsedSeconds / FadeInTime.TotalSeconds, 1f);
-				_ElapsedSeconds = TotalTime.TotalSeconds - (FadeOutTime.TotalSeconds * HowMuchFadedIn);
+				ElapsedSeconds = TotalTime.TotalSeconds - (FadeOutTime.TotalSeconds * FadeValue);
 				_AllowBlock = false;
 				_Blocked = false;
 				}
 
 			else if (!_Blocked)
-				_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
+				ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
 
-			if (_ElapsedSeconds > TotalTime.TotalSeconds)
+			if (ElapsedSeconds > TotalTime.TotalSeconds)
+				{
+				FadeValue = 0;
 				Finish();
+				}
 			}
 
 		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
-			var HoldStartTime = FadeInTime.TotalSeconds;
-			var HoldEndTime = HoldStartTime + (HoldTime?.TotalSeconds ?? 0);
-			var EndTime = HoldEndTime + FadeOutTime.TotalSeconds;
-
-			Single Brightness;
-
-			if (_ElapsedSeconds < HoldStartTime)
-				Brightness = (Single)(_ElapsedSeconds / FadeInTime.TotalSeconds);
-
-			else if (_ElapsedSeconds < HoldEndTime || _Blocked)
-				Brightness = 1;
-
-			else if (_ElapsedSeconds < EndTime)
-				Brightness = 1f - (Single)((_ElapsedSeconds - HoldEndTime) / FadeInTime.TotalSeconds);
-
-			else
-				Brightness = 0;
-
-			var BrightMix = new Color(Brightness, Brightness, Brightness);
+			var BrightMix = new Color(FadeValue, FadeValue, FadeValue);
 
 			graphicsDevice.Clear(Color.Black);
 			Draw(graphicsDevice, spriteBatch, gameTime, BrightMix);

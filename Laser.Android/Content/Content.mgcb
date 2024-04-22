@@ -910,6 +910,12 @@
 /processorParam:Quality=Best
 /build:../../Laser/Content/Sounds/FireRocket.wav;Sounds/FireRocket.wav
 
+#begin ../../Laser/Content/Sounds/MeshBesho.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:../../Laser/Content/Sounds/MeshBesho.wav;Sounds/MeshBesho.wav
+
 #begin ../../Laser/Content/Sounds/PowerUpMachineGun.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
