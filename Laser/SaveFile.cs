@@ -16,32 +16,38 @@ namespace Laser
 		public SaveFile(String filename, FileAccess access)
 			: base(Guid.Empty)
 			{
-			_Access = access;
-
-			if (access == FileAccess.Read)
+			try
 				{
-				_Stream = File.OpenRead(filename);
+				_Access = access;
 
-				using (var reader = new BinaryReader(_Stream, Encoding.UTF8, true))
+				if (access == FileAccess.Read)
 					{
-					var Header = reader.ReadBytes(3);
+					_Stream = File.OpenRead(filename);
 
-					if (Header[0] != (Byte)'L' || Header[1] != (Byte)'S')
-						throw CreateCorruptException("HEADER");
+					using (var reader = new BinaryReader(_Stream, Encoding.UTF8, true))
+						{
+						var Header = reader.ReadBytes(3);
 
-					Version = (Int32)Header[2];
-					Read(reader);
+						if (Header[0] != (Byte)'L' || Header[1] != (Byte)'S')
+							throw CreateCorruptException("HEADER");
+
+						Version = (Int32)Header[2];
+						Read(reader);
+						}
 					}
+
+				else if (access == FileAccess.Write)
+					_Stream = File.Create(filename);
+
+				else
+					throw new ArgumentOutOfRangeException(nameof(access));
 				}
 
-			else if (access == FileAccess.Write)
+			catch
 				{
-				_Stream = File.Create(filename);
-
+				_Stream?.Dispose();
+				throw;
 				}
-
-			else
-				throw new ArgumentOutOfRangeException(nameof(access));
 			}
 
 		public void Commit()

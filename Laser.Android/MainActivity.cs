@@ -25,7 +25,7 @@ namespace Laser.App.Android
 		{
 		private Boolean _setImmersive = true;
 
-		private Game _game;
+		private LaserGame _game;
 		private View _view;
 
 		protected override void OnCreate(Bundle bundle)
@@ -55,6 +55,12 @@ namespace Laser.App.Android
 
 			if (_setImmersive) { width = realSize.X; height = realSize.Y; }
 			else { width = rectSize.Width(); height = rectSize.Height(); }
+			}
+
+		protected override void OnSaveInstanceState(Bundle outState)
+			{
+			base.OnSaveInstanceState(outState);
+			_game?.NotifyExiting();
 			}
 
 		public override void OnConfigurationChanged(Configuration newConfig)

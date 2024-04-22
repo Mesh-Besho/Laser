@@ -124,13 +124,13 @@ namespace Laser
 
 			Input = new InputStateManager(this);
 
-			this.Exiting += LaserGame_Exiting;
+			Exiting += (s, e) => NotifyExiting();
 
 			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>();
 			PushInitialBlocks();
 			}
 
-		private void LaserGame_Exiting(Object sender, EventArgs e)
+		public void NotifyExiting()
 			{
 			// If we're exiting whilst a level block is still active, it's probably unexpected. Try to autosave.
 
@@ -144,7 +144,9 @@ namespace Laser
 
 			// If we have a recovered session, jump right back into it. Skip all logos and things
 
-			var RecoverySave = OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Read);
+			SaveFile RecoverySave;
+			try { RecoverySave = OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Read); }
+			catch { RecoverySave = null; }
 
 			if (RecoverySave != null)
 				{
