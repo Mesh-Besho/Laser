@@ -1,13 +1,19 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Laser.Entities;
 
 namespace Laser
 	{
 	internal class ScoreboardCodeBlock : EntitiesCodeBlock
 		{
-		public ScoreboardCodeBlock(LaserGame game)
+		private readonly TimeSpan? _AutoFinish;
+		private Double _ElapsedSeconds;
+
+		public ScoreboardCodeBlock(LaserGame game, TimeSpan? autoFinish = null)
 			: base(game)
 			{
+			_AutoFinish = autoFinish;
+
 			AddEntity(new BouncingFuzzEntity(this));
 
 			var Y = 34;
@@ -17,15 +23,31 @@ namespace Laser
 				AddEntity(new TextEntity(this, entry.Name, 60, Y, game.GameFont, 15));
 				AddEntity(new TextEntity(this, entry.Score.ToString(), 198, Y, game.GameFont, 15));
 
+				if (!Game.Options.IsStrictClassicMode)
+					AddEntity(new TextEntity(this, FormatFlags(entry.Flags), 175, Y, game.GameFont, 15));
+
 				Y += 14;
 				}
+			}
+
+		private String FormatFlags(ScoreboardEntryFlags flags)
+			{
+			if (flags.HasFlag(ScoreboardEntryFlags.CompletedGame))
+				return ":)";
+
+			if (flags.HasFlag(ScoreboardEntryFlags.Died))
+				return "X(";
+
+			return String.Empty;
 			}
 
 		internal override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
-			if (Game.Input.IsPressingProverbialAnyKey)
+			_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
+
+			if (Game.Input.IsPressingProverbialAnyKey || (_AutoFinish.HasValue && _ElapsedSeconds > _AutoFinish.Value.TotalSeconds))
 				Finish();
 			}
 		}

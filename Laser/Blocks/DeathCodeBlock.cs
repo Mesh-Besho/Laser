@@ -12,19 +12,32 @@ namespace Laser
 		private const Double SwitchBackgroundSeconds = 1.1;
 		private const Double FinishSeconds = 4.5;
 
-		private Double _ElapsedSeconds = 0;
-		private Texture2D _Background1;
-		private Texture2D _Background2;
-		private SoundEffect _Sound;
+		private readonly Session _Session;
+		private readonly Texture2D _Background1;
+		private readonly Texture2D _Background2;
+		private readonly SoundEffect _Sound;
 
-		public DeathCodeBlock(LaserGame game)
+		private Double _ElapsedSeconds = 0;
+
+		public DeathCodeBlock(LaserGame game, Session session)
 			: base(game)
 			{
+			_Session = session;
+
 			_Background1 = game.Content.Load<Texture2D>("Extracted05");
 			_Background2 = game.Content.Load<Texture2D>("Extracted06");
 			_Sound = game.Content.Load<SoundEffect>("Sounds/FireRocket");
 
 			AddEntity(new DelayedActionEntity(this, TimeSpan.FromSeconds(ExplodeSeconds), DoExplode));
+			}
+
+		private void OnProceed()
+			{
+			if (Game.Scoreboard.IsWorthyScore(_Session.LocalPlayer.Score))
+				Finish(new HighScoreCodeBlock(Game, _Session));
+
+			else
+				Finish(new ScoreboardCodeBlock(Game));
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -33,7 +46,7 @@ namespace Laser
 
 			if (_ElapsedSeconds >= FinishSeconds)
 				{
-				Finish();
+				OnProceed();
 				return;
 				}
 

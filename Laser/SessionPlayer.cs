@@ -15,6 +15,7 @@ namespace Laser
 		public Int32 HealthTarget { get; set; }
 
 		public Int64 Score { get; set; }
+		public ScoreboardEntryFlags ScoreFlags { get; set; }
 
 		public SessionWeapon PrimaryWeapon { get; set; }
 		public SessionWeapon SecondaryWeapon { get; set; }

@@ -23,7 +23,7 @@ namespace Laser
 		public const Int32 LayerPauseOverlay = 110;
 
 		public Session Session { get; }
-		public Int32 LevelNumber { get; }
+		public Int32 LevelNumber => Session.LevelNumber;
 		public MovementDirection Movement => _SuspendFile ? MovementDirection.Stopped : _Movement;
 		private MovementDirection _Movement;
 
@@ -32,6 +32,7 @@ namespace Laser
 		private HudEntity _Hud;
 		private PlayerEntity _Player;
 
+		private Boolean _SuppressTitleCard;
 		private Boolean _Paused;
 		private PauseOverlayEntity _PauseOverlay;
 
@@ -53,7 +54,6 @@ namespace Laser
 			_Content = game.Content;
 
 			Session = session;
-			LevelNumber = session.LevelNumber;
 			_Background = LevelNumber > 0 && LevelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
 			_Foreground = game.Content.Load<Texture2D>($"Levels/L{LevelNumber}Back");
 
@@ -74,6 +74,9 @@ namespace Laser
 		protected internal override void OnStart()
 			{
 			base.OnStart();
+
+			if (_SuppressTitleCard)
+				return;
 
 			ScheduleChild(new TitleCardCodeBlock(Game, LevelNumber));
 			}
@@ -124,31 +127,8 @@ namespace Laser
 				return;
 				}
 
-			if (Game.Input.GetButton(Keys.F5).IsPressing)
-				QuickSave();
-
-			else if (Game.Input.GetButton(Keys.F9).IsPressing)
-				{
-				QuickLoad();
+			if (!UpdateInput())
 				return;
-				}
-
-#if DEBUG
-			if (Game.Input.GetButton(Keys.M).IsPressing)
-				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
-
-			if (Game.Input.GetButton(Keys.X).IsPressing)
-				_Player.Die();
-
-			if (Game.Input.GetButton(Keys.S).IsPressing)
-				{
-				OnLevelFinished();
-				return;
-				}
-
-			if (Game.Input.GetButton(Keys.Scroll).IsPressing)
-				_SuspendFile = !_SuspendFile;
-#endif
 
 			if (!_SuspendFile)
 				{
@@ -163,6 +143,47 @@ namespace Laser
 				_Text?.Finish();
 
 			base.Update(gameTime);
+			}
+
+		private Boolean UpdateInput()
+			{
+			if (Game.Input.GetButton(Keys.F5).IsPressing)
+				QuickSave();
+
+			else if (Game.Input.GetButton(Keys.F9).IsPressing)
+				{
+				QuickLoad();
+				return false;
+				}
+
+#if DEBUG
+			else if (Game.Input.GetButton(Keys.M).IsPressing)
+				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
+
+			else if (Game.Input.GetButton(Keys.X).IsPressing)
+				_Player.Die();
+
+			else if (Game.Input.GetButton(Keys.S).IsPressing)
+				{
+				OnLevelFinished();
+				return false;
+				}
+
+			else if (Game.Input.GetButton(Keys.W).IsPressing)
+				{
+				Session.LevelNumber = 15;
+				OnLevelFinished();
+				return false;
+				}
+
+			else if (Game.Input.GetButton(Keys.Scroll).IsPressing)
+				_SuspendFile = !_SuspendFile;
+
+			else if (Game.Input.GetButton(Keys.D0).IsPressing)
+				_Player.Player.AdjustScore(5000);
+#endif
+
+			return true;
 			}
 
 		private void UpdateProcessFile()
@@ -278,7 +299,8 @@ namespace Laser
 
 		internal void OnPlayerDie(PlayerEntity playerEntity)
 			{
-			Finish(new DeathCodeBlock(Game));
+			playerEntity.Player.ScoreFlags |= ScoreboardEntryFlags.Died;
+			Finish(new DeathCodeBlock(Game, Session));
 			}
 
 		internal void OnLevelFinished()
@@ -295,7 +317,8 @@ namespace Laser
 
 		private void OnGameFinished()
 			{
-			Finish();
+			_Player.Player.ScoreFlags |= ScoreboardEntryFlags.CompletedGame;
+			Finish(new WinCodeBlock(Game, Session));
 			}
 
 		protected internal override void OnStop()
@@ -355,7 +378,7 @@ namespace Laser
 			if (!file.TryGetSection("Level", out var levelSection))
 				throw new Exception("Corruped save file");
 
-			var LoadedBlock = new LevelCodeBlock(game, LoadedSession);
+			var LoadedBlock = new LevelCodeBlock(game, LoadedSession) { _SuppressTitleCard = true };
 
 			LoadedBlock.LoadState(levelSection);
 			return LoadedBlock;
@@ -395,7 +418,6 @@ namespace Laser
 
 			return true;
 			}
-
 
 		private void LoadState(SaveFileSection data)
 			{

@@ -46,7 +46,7 @@ namespace Laser
 				if (key.Value.State != Input.ButtonState.Pressing)
 					continue;
 
-				if (key.Key == Keys.Delete)
+				if (key.Key == Keys.Delete || key.Key == Keys.Back)
 					{
 					if (_EntryText.Text.Length == 0)
 						continue;
@@ -93,6 +93,8 @@ namespace Laser
 				}
 
 			Game.Scoreboard.SubmitScore(_Session.LocalPlayer, SafeText);
+			Game.Scoreboard.Save();
+
 			OnComplete();
 			}
 
