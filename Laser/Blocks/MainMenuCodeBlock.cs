@@ -15,14 +15,17 @@ namespace Laser
 		private readonly Sprite _OptionsItemSprite;
 		private readonly Sprite _QuitItemSprite;
 		private readonly SoundEffect _SelectSound;
+		private readonly TransitionFactory _IdleTransition;
 
-		private Single _ElapsedSeconds = 0;
+		private Single _ElapsedSeconds;
+		private Boolean _IdleMode;
 
 		internal MainMenuCodeBlock(LaserGame game)
 			: base(game)
 			{
 			_Background = game.Content.Load<Texture2D>("Extracted00");
-			
+			_IdleTransition = (a, b) => new CrossFadeTransitionCodeBlock(a, b, TimeSpan.FromSeconds(0.5));
+
 			var ItemsTexture = game.Content.Load<Texture2D>("MainMenu");
 
 			// Texture: (0, 0), (101, 30)
@@ -57,8 +60,14 @@ namespace Laser
 
 				if (_ElapsedSeconds > CreditsSeconds)
 					{
+					if (!_IdleMode || Game.Options.IsStrictClassicMode)
+						ScheduleChild(new CreditsCodeBlock(Game), _IdleTransition);
+
+					else
+						ScheduleChild(new ScoreboardCodeBlock(Game, TimeSpan.FromSeconds(10)), _IdleTransition);
+
 					_ElapsedSeconds = 0;
-					ScheduleChild(new CreditsCodeBlock(Game));
+					_IdleMode = !_IdleMode;
 					}
 				}
 			}
@@ -76,6 +85,8 @@ namespace Laser
 
 			var NewSession = Session.CreateDefault(Game);
 			ScheduleChild(new LevelCodeBlock(Game, NewSession));
+
+			_IdleMode = false;
 			}
 
 		internal void OnOptionsPressed()

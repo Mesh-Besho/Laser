@@ -4,6 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Laser
 	{
+	internal delegate TransitionCodeBlock TransitionFactory(CodeBlock a, CodeBlock b);
+
 	internal abstract class TransitionCodeBlock : CodeBlock
 		{
 		public CodeBlock OldBlock { get; }

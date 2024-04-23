@@ -52,12 +52,12 @@ namespace Laser
 			{
 			}
 
-		protected void ScheduleChild(params CodeBlock[] children)
+		protected void ScheduleChild(CodeBlock child, TransitionFactory transition = null)
 			{
-			if (children == null || children.Length == 0)
+			if (child == null)
 				return;
 
-			_Scheduler.ScheduleBlock(CodeBlockScheduleMode.Child, children);
+			_Scheduler.ScheduleBlock(CodeBlockScheduleMode.Child, child, transition);
 			}
 
         protected void Finish(CodeBlock successor = null)

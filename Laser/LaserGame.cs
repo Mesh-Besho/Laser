@@ -52,7 +52,7 @@ namespace Laser
 		private class QueuedCodeBlock
 			{
 			public CodeBlock Code { get; set; }
-			public Func<CodeBlock, CodeBlock, TransitionCodeBlock> TransitionFactory { get; set; }
+			public TransitionFactory Transition { get; set; }
 			}
 
 		/// <summary>
@@ -233,7 +233,7 @@ namespace Laser
 				return;
 				}
 
-			if (!ReferenceEquals(_LastBlock, _CurrentBlock) && transitionFactory != null)
+			if (!Options.IsStrictClassicMode && !ReferenceEquals(_LastBlock, _CurrentBlock) && transitionFactory != null)
 				_TransitionCodeBlock = transitionFactory(_LastBlock, _CurrentBlock);
 
 			else
@@ -276,7 +276,7 @@ namespace Laser
 			base.Update(gameTime);
 			}
 
-		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, params CodeBlock[] codeBlock)
+		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, CodeBlock codeBlock, TransitionFactory transition = null)
 			{
 			Queue<QueuedCodeBlock> Queue;
 
@@ -292,26 +292,19 @@ namespace Laser
 			else
 				throw new ArgumentOutOfRangeException(nameof(mode));
 
-			foreach (var block in codeBlock)
-				{
-				var QueuedBlock = new QueuedCodeBlock { Code = block };
-
-				if (block is CreditsCodeBlock)
-					QueuedBlock.TransitionFactory = (a, b) => new CrossFadeTransitionCodeBlock(a, b, TimeSpan.FromSeconds(0.5));
-
-				Queue.Enqueue(QueuedBlock);
-				}
+			var QueuedBlock = new QueuedCodeBlock { Code = codeBlock, Transition = transition };
+			Queue.Enqueue(QueuedBlock);
 
 			_ScheduleModified = true;
 			}
 
-		private CodeBlock GetBlock(out Func<CodeBlock, CodeBlock, TransitionCodeBlock> transitionFactory)
+		private CodeBlock GetBlock(out TransitionFactory transition)
 			{
 			CodeBlock CurrentBlock;
 
 			while (true)
 				{
-				CurrentBlock = GetBlockInner(out transitionFactory);
+				CurrentBlock = GetBlockInner(out transition);
 
 				// Same block as before
 				if (ReferenceEquals(_LastBlock, CurrentBlock))
@@ -335,9 +328,9 @@ namespace Laser
 			return CurrentBlock;
 			}
 
-		private CodeBlock GetBlockInner(out Func<CodeBlock, CodeBlock, TransitionCodeBlock> transitionFactory)
+		private CodeBlock GetBlockInner(out TransitionFactory transition)
 			{
-			transitionFactory = default;
+			transition = default;
 
 			while (true)
 				{
@@ -364,7 +357,7 @@ namespace Laser
 
 					// Classic does not have transitions
 					if (!Options.IsStrictClassicMode)
-						transitionFactory = currentBlock.TransitionFactory;
+						transition = currentBlock.Transition;
 
 					return currentBlock.Code;
 					}
