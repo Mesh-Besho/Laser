@@ -17,7 +17,7 @@ namespace Laser.Entities
 			// Sound uses explosion exclusivity channel with higher priority to avoid playing many explosion sounds at once.
 			// Priority degrades so that exclusivity lasts only 20 frames, much shorter than the actual length of the sound.
 
-			FireSound = Manager.Content.Load<SoundEffect>("Sounds\\FireRocket");
+			FireSound = Manager.Content.Load<SoundEffect>("Sounds/FireRocket");
 			FireSoundExclusivity = new SoundEntity.ChannelExclusivity("Explosion", 20) { StopOtherImmediately = false, PriorityDegrades = true };
 			}
 

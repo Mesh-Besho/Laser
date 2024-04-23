@@ -40,18 +40,6 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Extracted00.png;Extracted00.png
 
-#begin ../../Laser/Content/Extracted01.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted01.png;Extracted01.png
-
 #begin ../../Laser/Content/Extracted02.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -112,30 +100,6 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Extracted07.png;Extracted07.png
 
-#begin ../../Laser/Content/Extracted08.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted08.png;Extracted08.png
-
-#begin ../../Laser/Content/Extracted09.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted09.png;Extracted09.png
-
 #begin ../../Laser/Content/Extracted10.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -147,30 +111,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Extracted10.png;Extracted10.png
-
-#begin ../../Laser/Content/Extracted11.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted11.png;Extracted11.png
-
-#begin ../../Laser/Content/Extracted12.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted12.png;Extracted12.png
 
 #begin ../../Laser/Content/Extracted13.png
 /importer:TextureImporter

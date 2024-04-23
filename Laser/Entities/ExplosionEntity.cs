@@ -15,7 +15,7 @@ namespace Laser.Entities
 			Sprite = new Sprite(Tex, Vector2.Zero, Vector2.Zero, new Vector2(32, 45), 7);
 			Sprite.SetOriginCenter();
 
-			var Sound = Manager.Content.Load<SoundEffect>("Sounds\\Explosion");
+			var Sound = Manager.Content.Load<SoundEffect>("Sounds/Explosion");
 			Manager.AddEntity(new SoundEntity(Manager, Sound, false, exclusivity: new SoundEntity.ChannelExclusivity("Explosion", 0) { StopOtherImmediately = true }));
 			}
 

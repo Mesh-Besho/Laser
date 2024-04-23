@@ -55,7 +55,7 @@ namespace Laser
 			Session = session;
 			LevelNumber = session.LevelNumber;
 			_Background = LevelNumber > 0 && LevelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
-			_Foreground = game.Content.Load<Texture2D>($"Levels\\L{LevelNumber}Back");
+			_Foreground = game.Content.Load<Texture2D>($"Levels/L{LevelNumber}Back");
 
 			AddEntity(_Player = new PlayerEntity(this, session.LocalPlayer));
 			AddEntity(_Hud = new HudEntity(this));

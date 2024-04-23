@@ -38,7 +38,7 @@ namespace Laser
 			_ColorProvider = colorProvider;
 			_TextProvider = textProvider;
 
-			_SelectSound = Manager.Content.Load<SoundEffect>("Sounds\\FireLaser");
+			_SelectSound = Manager.Content.Load<SoundEffect>("Sounds/FireLaser");
 
 			Compute();
 			}

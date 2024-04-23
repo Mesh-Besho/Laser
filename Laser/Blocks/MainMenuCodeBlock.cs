@@ -41,7 +41,7 @@ namespace Laser
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(108, 120), _OptionsItemSprite, OnOptionsPressed));
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(118, 155), _QuitItemSprite, OnQuitPressed));
 
-			_SelectSound = Game.Content.Load<SoundEffect>("Sounds\\Explosion");
+			_SelectSound = Game.Content.Load<SoundEffect>("Sounds/Explosion");
 			}
 
 		internal override void Update(GameTime gameTime)

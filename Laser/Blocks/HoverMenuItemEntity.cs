@@ -28,7 +28,7 @@ namespace Laser
 
 			_Bounds = new Rectangle((Int32)position.X, (Int32)position.Y, (Int32)sprite.Size.X, (Int32)sprite.Size.Y);
 
-			_SelectSound = Manager.Content.Load<SoundEffect>("Sounds\\FireLaser");
+			_SelectSound = Manager.Content.Load<SoundEffect>("Sounds/FireLaser");
 			}
 
 		internal override void Update(GameTime gameTime)

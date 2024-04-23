@@ -13,7 +13,7 @@ namespace Laser.Entities
 			{
 			HitPoints = 1;
 			Score = HitPoints * 100;
-			CollectSound = Manager.Content.Load<SoundEffect>("Sounds\\PowerUpMachineGun");
+			CollectSound = Manager.Content.Load<SoundEffect>("Sounds/PowerUpMachineGun");
 			}
 
 		protected override Color GetDrawTint() => ColorHelper.GetCgaColor(HitPoints + 8);

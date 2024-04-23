@@ -9,7 +9,7 @@ namespace Laser.Entities
 		public MachineGunWeaponEntity(LevelCodeBlock level, SessionWeapon weapon)
 			: base(level, weapon)
 			{
-			FireSound = Manager.Content.Load<SoundEffect>("Sounds\\FireMachineGun");
+			FireSound = Manager.Content.Load<SoundEffect>("Sounds/FireMachineGun");
 			FireSoundLoops = true;
 			}
 

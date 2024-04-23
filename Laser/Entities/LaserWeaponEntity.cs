@@ -9,7 +9,7 @@ namespace Laser.Entities
 			: base(level, weapon)
 			{
 			Name = "Laser";
-			FireSound = Manager.Content.Load<SoundEffect>("Sounds\\FireLaser");
+			FireSound = Manager.Content.Load<SoundEffect>("Sounds/FireLaser");
 			}
 
 		internal override void TriggerDown()

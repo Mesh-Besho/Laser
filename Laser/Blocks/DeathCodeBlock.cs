@@ -22,7 +22,7 @@ namespace Laser
 			{
 			_Background1 = game.Content.Load<Texture2D>("Extracted05");
 			_Background2 = game.Content.Load<Texture2D>("Extracted06");
-			_Sound = game.Content.Load<SoundEffect>("Sounds\\FireRocket");
+			_Sound = game.Content.Load<SoundEffect>("Sounds/FireRocket");
 
 			AddEntity(new DelayedActionEntity(this, TimeSpan.FromSeconds(ExplodeSeconds), DoExplode));
 			}

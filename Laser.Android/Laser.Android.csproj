@@ -10,6 +10,14 @@
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <RootNamespace>Laser.App.Android</RootNamespace>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <RunAOTCompilation>False</RunAOTCompilation>
+    <PublishTrimmed>False</PublishTrimmed>
+    <TrimMode>copyused</TrimMode>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <TrimMode>copyused</TrimMode>
+  </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="Content\bin\**" />

@@ -28,7 +28,11 @@ namespace Laser
 			{
 			if (_UserDataPath == null)
 				{
-				_UserDataPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Interplanitary Productions", "Laser");
+				_UserDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+#if !ANDROID
+				// Android data directory is already specific to the app. For other platforms, need to add more discriminators.
+				_UserDataPath = Path.Combine(_UserDataPath, "Mesh Besho", "Laser");
+#endif
 				Directory.CreateDirectory(_UserDataPath);
 				}
 
