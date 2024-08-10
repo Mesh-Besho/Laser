@@ -41,7 +41,7 @@ namespace Laser
 		internal InputStateManager Input { get; private set; }
 		private CodeBlockMouseMode _LastMouseMode;
 
-		private Stack<Queue<QueuedCodeBlock>> _BlockQueueStack;
+		private Stack<CodeBlockQueue> _BlockQueueStack;
 		private CodeBlock _CurrentBlock;
 		private CodeBlock _LastBlock;
 		private TransitionCodeBlock _TransitionCodeBlock;
@@ -51,8 +51,30 @@ namespace Laser
 
 		private class QueuedCodeBlock
 			{
-			public CodeBlock Code { get; set; }
-			public TransitionFactory Transition { get; set; }
+			public QueuedCodeBlock(CodeBlock code, TransitionFactory transitionCross = null)
+				{
+				Code = code;
+				TransitionIn = transitionCross;
+				}
+
+            public CodeBlock Code { get; set; }
+			public Boolean IsChild { get; set; }
+			public TransitionFactory TransitionIn { get; set; }
+			}
+
+		private class CodeBlockQueue : Queue<QueuedCodeBlock>
+			{
+			public CodeBlockQueue()
+				: base(2)
+				{
+				}
+
+            public CodeBlockQueue(IEnumerable<QueuedCodeBlock> collection)
+				: base(collection)
+				{
+				}
+
+			public TransitionFactory TransitionOut { get; set; }
 			}
 
 		/// <summary>
@@ -126,7 +148,7 @@ namespace Laser
 
 			Exiting += (s, e) => NotifyExiting();
 
-			_BlockQueueStack = new Stack<Queue<QueuedCodeBlock>>();
+			_BlockQueueStack = new Stack<CodeBlockQueue>();
 			PushInitialBlocks();
 			}
 
@@ -168,8 +190,8 @@ namespace Laser
 			// Always proceed to menu
 			InitialBlocks.Add(new MainMenuCodeBlock(this));
 
-			var WrappedBlocks = InitialBlocks.Select(c => new QueuedCodeBlock { Code = c });
-			_BlockQueueStack.Push(new Queue<QueuedCodeBlock>(WrappedBlocks));
+			var WrappedBlocks = InitialBlocks.Select(c => new QueuedCodeBlock(c));
+			_BlockQueueStack.Push(new CodeBlockQueue(WrappedBlocks));
 			}
 
 		protected override void LoadContent()
@@ -233,6 +255,7 @@ namespace Laser
 				return;
 				}
 
+			// Classic does not have transitions
 			if (!Options.IsStrictClassicMode && !ReferenceEquals(_LastBlock, _CurrentBlock) && transitionFactory != null)
 				_TransitionCodeBlock = transitionFactory(_LastBlock, _CurrentBlock);
 
@@ -276,26 +299,39 @@ namespace Laser
 			base.Update(gameTime);
 			}
 
-		void ICodeBlockScheduler.ScheduleBlock(CodeBlockScheduleMode mode, CodeBlock codeBlock, TransitionFactory transition = null)
+		void ICodeBlockScheduler.ScheduleNext(CodeBlock codeBlock, TransitionFactory transition)
 			{
-			Queue<QueuedCodeBlock> Queue;
+			var Queue = _BlockQueueStack.Peek();
 
-			if (mode == CodeBlockScheduleMode.Next)
-				Queue = _BlockQueueStack.Peek();
-
-			else if (mode == CodeBlockScheduleMode.Child)
-				{
-				Queue = new Queue<QueuedCodeBlock>();
-				_BlockQueueStack.Push(Queue);
-				}
-
-			else
-				throw new ArgumentOutOfRangeException(nameof(mode));
-
-			var QueuedBlock = new QueuedCodeBlock { Code = codeBlock, Transition = transition };
+			var QueuedBlock = new QueuedCodeBlock(codeBlock, transition);
 			Queue.Enqueue(QueuedBlock);
 
 			_ScheduleModified = true;
+			}
+
+		void ICodeBlockScheduler.ScheduleChild(CodeBlock codeBlock, TransitionFactory transitionIn, TransitionFactory transitionOut)
+			{
+			var Queue = new CodeBlockQueue { TransitionOut = transitionOut };
+			_BlockQueueStack.Push(Queue);
+
+			var QueuedBlock = new QueuedCodeBlock(codeBlock, transitionIn) { IsChild = true };
+			Queue.Enqueue(QueuedBlock);
+
+			_ScheduleModified = true;
+			}
+
+		void ICodeBlockScheduler.RemoveAll(Boolean suppressTransition)
+			{
+			var Queue = _BlockQueueStack.Peek();
+			var Code = Queue.Peek();
+
+			// Remove all blocks except current one
+			Queue.Clear();
+			Queue.Enqueue(Code);
+
+			// Suppress outgoing transition if requested
+			if (suppressTransition)
+				Queue.TransitionOut = null;
 			}
 
 		private CodeBlock GetBlock(out TransitionFactory transition)
@@ -304,7 +340,7 @@ namespace Laser
 
 			while (true)
 				{
-				CurrentBlock = GetBlockInner(out transition);
+				CurrentBlock = GetBlockInner(out transition, out var isChild);
 
 				// Same block as before
 				if (ReferenceEquals(_LastBlock, CurrentBlock))
@@ -317,7 +353,7 @@ namespace Laser
 					return null;
 
 				_ScheduleModified = false;
-				CurrentBlock?.Start(this);
+				CurrentBlock?.Start(this, isChild);
 
 				if (!_ScheduleModified)
 					break;
@@ -328,9 +364,10 @@ namespace Laser
 			return CurrentBlock;
 			}
 
-		private CodeBlock GetBlockInner(out TransitionFactory transition)
+		private CodeBlock GetBlockInner(out TransitionFactory transition, out Boolean isNewChild)
 			{
 			transition = default;
+			isNewChild = false;
 
 			while (true)
 				{
@@ -343,6 +380,7 @@ namespace Laser
 						{
 						// End of queue. Can pop?
 						_BlockQueueStack.Pop();
+						transition = currentQueue.TransitionOut;
 						break;
 						}
 
@@ -355,10 +393,10 @@ namespace Laser
 						continue;
 						}
 
-					// Classic does not have transitions
-					if (!Options.IsStrictClassicMode)
-						transition = currentBlock.Transition;
+					if (transition == null)
+						transition = currentBlock.TransitionIn;
 
+					isNewChild = currentBlock.IsChild;
 					return currentBlock.Code;
 					}
 				}

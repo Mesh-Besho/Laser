@@ -108,18 +108,21 @@ namespace Laser
 				_ScreenIndex++;
 				_LineIndex = 0;
 
-				ClearEntities();
-
 				if (_ScreenIndex >= _Screens.Length)
 					{
-					Finish();
+					FinishQueue();
 					return;
+					}
+
+				else
+					{
+					// Only clear the entities if it's not the last screen, to improve outgoing transition
+					ClearEntities();
 					}
 				}
 
 			ScheduleLine(_ScreenIndex, _LineIndex);
 			}
-
 
 		private void ScheduleLine(Int32 screenIndex, Int32 lineIndex)
 			{
@@ -138,7 +141,7 @@ namespace Laser
 			{
 			if (Game.Input.IsPressingProverbialAnyKey)
 				{
-				Finish();
+				FinishQueue(true);
 				return;
 				}
 

@@ -47,8 +47,17 @@ namespace Laser
 
 			_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
 
-			if (Game.Input.IsPressingProverbialAnyKey || (_AutoFinish.HasValue && _ElapsedSeconds > _AutoFinish.Value.TotalSeconds))
+			if (_AutoFinish.HasValue && _ElapsedSeconds > _AutoFinish.Value.TotalSeconds)
 				Finish();
+
+			else if (Game.Input.IsPressingProverbialAnyKey)
+				{
+				if (IsChild)
+					FinishQueue(true);
+
+				else
+					Finish();
+				}
 			}
 		}
 	}

@@ -59,16 +59,7 @@ namespace Laser
 				_ElapsedSeconds += (Single)gameTime.ElapsedGameTime.TotalSeconds;
 
 				if (_ElapsedSeconds > CreditsSeconds)
-					{
-					if (!_IdleMode || Game.Options.IsStrictClassicMode)
-						ScheduleChild(new CreditsCodeBlock(Game), _IdleTransition);
-
-					else
-						ScheduleChild(new ScoreboardCodeBlock(Game, TimeSpan.FromSeconds(10)), _IdleTransition);
-
-					_ElapsedSeconds = 0;
-					_IdleMode = !_IdleMode;
-					}
+					OnIdleTrigger();
 				}
 			}
 
@@ -77,6 +68,18 @@ namespace Laser
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 
 			base.Draw(graphicsDevice, spriteBatch, gameTime);
+			}
+
+		private void OnIdleTrigger()
+			{
+			if (!_IdleMode || Game.Options.IsStrictClassicMode)
+				ScheduleChild(new CreditsCodeBlock(Game), _IdleTransition, _IdleTransition);
+
+			else
+				ScheduleChild(new ScoreboardCodeBlock(Game, TimeSpan.FromSeconds(10)), _IdleTransition, _IdleTransition);
+
+			_ElapsedSeconds = 0;
+			_IdleMode = !_IdleMode;
 			}
 
 		internal void OnStartPressed()
