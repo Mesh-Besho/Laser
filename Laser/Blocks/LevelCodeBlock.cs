@@ -34,6 +34,7 @@ namespace Laser
 
 		private Boolean _SuppressTitleCard;
 		private Boolean _Paused;
+		private Boolean _Started;
 		private PauseOverlayEntity _PauseOverlay;
 
 		private Texture2D _Background;
@@ -41,6 +42,9 @@ namespace Laser
 		private LevelScript _Script;
 		private LevelScriptReader _Reader;
 		private Boolean _SuspendFile;
+		
+		private MusicSong _Music;
+		private MusicPlayer _MusicPlayer;
 
 		private Int32 _BackgroundScrollX;
 		private Int32 _BackgroundScrollY;
@@ -56,6 +60,7 @@ namespace Laser
 			Session = session;
 			_Background = LevelNumber > 0 && LevelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
 			_Foreground = game.Content.Load<Texture2D>($"Levels/L{LevelNumber}Back");
+			try { _Music = game.MusicManager.Load($"L{LevelNumber}Music"); } catch { }
 
 			AddEntity(_Player = new PlayerEntity(this, session.LocalPlayer));
 			AddEntity(_Hud = new HudEntity(this));
@@ -98,6 +103,8 @@ namespace Laser
 
 			AddEntity(_PauseOverlay = new PauseOverlayEntity(this));
 			_Paused = true;
+
+			_MusicPlayer?.FadeOut(1000);
 			}
 
 		internal void Unpause()
@@ -108,10 +115,18 @@ namespace Laser
 			_PauseOverlay.Finish();
 			_PauseOverlay = null;
 			_Paused = false;
+
+			_MusicPlayer?.FadeIn(1000);
 			}
 
 		internal override void Update(GameTime gameTime)
 			{
+			if (!_Started)
+				{
+				_Started = true;
+				_MusicPlayer = Game.MusicManager.Play(_Music);
+				}
+
 			if (Game.Input.GetButton(Keys.Escape).IsPressing || Game.Input.GetButton(Input.HardwareButton.Back).IsPressing)
 				{
 				if (!_Paused)

@@ -48,6 +48,7 @@ namespace Laser
 		private Boolean _ScheduleModified;
 
 		internal Scoreboard Scoreboard { get; private set; }
+		internal MusicManager MusicManager { get; private set; }
 
 		private class QueuedCodeBlock
 			{
@@ -95,6 +96,8 @@ namespace Laser
 
 			Scoreboard = new Scoreboard();
 			Scoreboard.Load();
+
+			MusicManager = new MusicManager(this);
 			}
 
 		private void ProvideDeviceSettings(GraphicsDeviceInformation e)
@@ -295,6 +298,8 @@ namespace Laser
 
 			if (Input.GetButton(Keys.D).State == Laser.Input.ButtonState.Pressing)
 				ShowDebug = !ShowDebug;
+
+			MusicManager.Update(gameTime);
 
 			base.Update(gameTime);
 			}

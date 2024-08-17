@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Laser.Entities;
+using Microsoft.Xna.Framework.Media;
 
 namespace Laser
 	{
@@ -16,6 +17,7 @@ namespace Laser
 		private readonly Sprite _QuitItemSprite;
 		private readonly SoundEffect _SelectSound;
 		private readonly TransitionFactory _IdleTransition;
+		private readonly MusicSong _Music;
 
 		private Single _ElapsedSeconds;
 		private Boolean _IdleMode;
@@ -45,6 +47,21 @@ namespace Laser
 			AddEntity(new HoverMenuItemEntity(this, new Vector2(118, 155), _QuitItemSprite, OnQuitPressed));
 
 			_SelectSound = Game.Content.Load<SoundEffect>("Sounds/Explosion");
+			_Music = Game.MusicManager.Load("MenuMusic");
+			}
+
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			Game.MusicManager.Play(_Music);
+			}
+
+		protected internal override void OnStop()
+			{
+			Game.MusicManager.Stop();
+
+			base.OnStop();
 			}
 
 		internal override void Update(GameTime gameTime)

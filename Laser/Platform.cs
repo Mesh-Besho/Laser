@@ -49,12 +49,37 @@ namespace Laser
 				}
 			}
 
-		public static Stream GetAssetStream(String asset)
+		/// <summary>
+		/// Opens a content file as a stream in a platform independent way.
+		/// </summary>
+		/// <param name="asset">Name of the file to open, relative to the application root.</param>
+		/// <param name="randomAccess">Flag indicating whether random access is required. If false, stream can be optimized for forward-only access.</param>
+		/// <returns>Open stream to the content file. Caller should dispose when finished.</returns>
+		public static Stream GetAssetStream(String asset, Boolean randomAccess = false)
 			{
 #if ANDROID
-			var woof = Android.App.Application.Context.Assets.List("Content/Levels");
+			// Android doesn't allow seeking of the asset stream by default, and passing 'Android.Content.Res.Access.Random' to Open() doesn't seem to 
+			// help, so if random access is required we'll need to buffer the whole file unfortunately. Callers should only be setting this flag when it's
+			// absolutely necessary.
+
+			if (randomAccess)
+				{
+				MemoryStream Buffer;
+
+				using (var info = Android.App.Application.Context.Assets.OpenFd(asset))
+					Buffer = new MemoryStream((Int32)info.Length);
+
+				using (var source = GetAssetStream(asset, false))
+					source.CopyTo(Buffer);
+
+				Buffer.Position = 0;
+				return Buffer;
+				}
+
+			// Otherwise return as normal for forward access.
 			return Android.App.Application.Context.Assets.Open(asset);
 #else
+			// No known issues on other platforms, as files are really on the file system.
 			return File.OpenRead(asset);
 #endif
 			}
