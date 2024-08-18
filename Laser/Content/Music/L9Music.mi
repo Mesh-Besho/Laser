@@ -1,0 +1,26 @@
+{
+	"title": "Yes VGMA Challenge 06",
+	"artist": "Tallbeard Studios",
+	"license": "CC 0",
+	"creditUrl": "https://tallbeard.itch.io/music-loop-bundle",
+	"files": [
+		{
+			"name": "main",
+			"file": "{File}_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "all",
+			"file": "main",
+			"start": 0,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "all",
+			"loop": 0
+		}
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"title": "Bedwars",
+	"artist": "Sinewave Sinatra",
+	"license": "# None, author specifies free for any use on itch.io page",
+	"sourceUrl": "https://sinewavesinatra.itch.io/royalty-free-edm",
+	"creditUrl": "https://open.spotify.com/artist/6Xr26iccPtiulqbt5xb1tz",
+	"files": [
+		{
+			"name": "main",
+			"file": "{File}_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "all",
+			"file": "main",
+			"start": 0,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "all",
+			"loop": 0
+		}
+	]
+}

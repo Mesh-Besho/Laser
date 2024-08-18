@@ -41,6 +41,15 @@ namespace Laser
 			return String.Empty;
 			}
 
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			// Start scoreboard music, unless we were launched as 'idle' content from the main menu
+			if (_AutoFinish == null)
+				Game.MusicManager.Play("ScoreboardMusic");
+			}
+
 		internal override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);

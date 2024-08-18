@@ -1,0 +1,26 @@
+{
+	"title": "",
+	"artist": "",
+	"license": "",
+	"creditUrl": "",
+	"files": [
+		{
+			"name": "main",
+			"file": "{File}_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "all",
+			"file": "main",
+			"start": 0,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "all",
+			"loop": 0
+		}
+	]
+}

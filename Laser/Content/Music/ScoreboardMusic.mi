@@ -1,0 +1,36 @@
+{
+	"title": "Rest Easy",
+	"artist": "DOS-88",
+	"license": "CC BY",
+	"creditUrl": "https://dos88.itch.io/dos-88-music-library",
+	"files": [
+		{
+			"name": "main",
+			"file": "{File}_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "intro",
+			"file": "main",
+			"start": 0,
+			"end": 23.888
+		},
+		{
+			"name": "loop",
+			"file": "main",
+			"start": 23.888,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "intro",
+			"loop": 1
+		},
+		{
+			"section": "loop",
+			"loop": 0
+		}
+	]
+}

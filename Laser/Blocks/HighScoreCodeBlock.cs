@@ -25,6 +25,13 @@ namespace Laser
 
 		private Boolean ShowKb = true;
 
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			Game.MusicManager.Play("ScoreboardMusic");
+			}
+
 		internal override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);

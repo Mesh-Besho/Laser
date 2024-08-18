@@ -802,11 +802,107 @@
 #begin ../../Laser/Content/Music/TitleMusic.ogg
 /copy:../../Laser/Content/Music/TitleMusic_Main.ogg;Music/TitleMusic_Main.ogg
 
+#begin ../../Laser/Content/Music/ScoreboardMusic.mi
+/copy:../../Laser/Content/Music/ScoreboardMusic.mi;Music/ScoreboardMusic.mi
+
+#begin ../../Laser/Content/Music/ScoreboardMusic.ogg
+/copy:../../Laser/Content/Music/ScoreboardMusic_Main.ogg;Music/ScoreboardMusic_Main.ogg
+
 #begin ../../Laser/Content/Music/L0Music.mi
 /copy:../../Laser/Content/Music/L0Music.mi;Music/L0Music.mi
 
 #begin ../../Laser/Content/Music/L0Music.ogg
 /copy:../../Laser/Content/Music/L0Music_Main.ogg;Music/L0Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L1Music.mi
+/copy:../../Laser/Content/Music/L1Music.mi;Music/L1Music.mi
+
+#begin ../../Laser/Content/Music/L1Music.ogg
+/copy:../../Laser/Content/Music/L1Music_Main.ogg;Music/L1Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L2Music.mi
+/copy:../../Laser/Content/Music/L2Music.mi;Music/L2Music.mi
+
+#begin ../../Laser/Content/Music/L2Music.ogg
+/copy:../../Laser/Content/Music/L2Music_Main.ogg;Music/L2Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L3Music.mi
+/copy:../../Laser/Content/Music/L3Music.mi;Music/L3Music.mi
+
+#begin ../../Laser/Content/Music/L3Music.ogg
+/copy:../../Laser/Content/Music/L3Music_Main.ogg;Music/L3Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L4Music.mi
+/copy:../../Laser/Content/Music/L4Music.mi;Music/L4Music.mi
+
+#begin ../../Laser/Content/Music/L4Music.ogg
+/copy:../../Laser/Content/Music/L4Music_Main.ogg;Music/L4Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L5Music.mi
+/copy:../../Laser/Content/Music/L5Music.mi;Music/L5Music.mi
+
+#begin ../../Laser/Content/Music/L5Music.ogg
+/copy:../../Laser/Content/Music/L5Music_Main.ogg;Music/L5Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L6Music.mi
+/copy:../../Laser/Content/Music/L6Music.mi;Music/L6Music.mi
+
+#begin ../../Laser/Content/Music/L6Music.ogg
+/copy:../../Laser/Content/Music/L6Music_Main.ogg;Music/L6Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L7Music.mi
+/copy:../../Laser/Content/Music/L7Music.mi;Music/L7Music.mi
+
+#begin ../../Laser/Content/Music/L7Music.ogg
+/copy:../../Laser/Content/Music/L7Music_Main.ogg;Music/L7Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L8Music.mi
+/copy:../../Laser/Content/Music/L8Music.mi;Music/L8Music.mi
+
+#begin ../../Laser/Content/Music/L8Music.ogg
+/copy:../../Laser/Content/Music/L8Music_Main.ogg;Music/L8Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L9Music.mi
+/copy:../../Laser/Content/Music/L9Music.mi;Music/L9Music.mi
+
+#begin ../../Laser/Content/Music/L9Music.ogg
+/copy:../../Laser/Content/Music/L9Music_Main.ogg;Music/L9Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L10Music.mi
+/copy:../../Laser/Content/Music/L10Music.mi;Music/L10Music.mi
+
+#begin ../../Laser/Content/Music/L10Music.ogg
+/copy:../../Laser/Content/Music/L10Music_Main.ogg;Music/L10Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L11Music.mi
+/copy:../../Laser/Content/Music/L11Music.mi;Music/L11Music.mi
+
+#begin ../../Laser/Content/Music/L11Music.ogg
+/copy:../../Laser/Content/Music/L11Music_Main.ogg;Music/L11Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L12Music.mi
+/copy:../../Laser/Content/Music/L12Music.mi;Music/L12Music.mi
+
+#begin ../../Laser/Content/Music/L12Music.ogg
+/copy:../../Laser/Content/Music/L12Music_Main.ogg;Music/L12Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L13Music.mi
+/copy:../../Laser/Content/Music/L13Music.mi;Music/L13Music.mi
+
+#begin ../../Laser/Content/Music/L13Music.ogg
+/copy:../../Laser/Content/Music/L13Music_Main.ogg;Music/L13Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L14Music.mi
+/copy:../../Laser/Content/Music/L14Music.mi;Music/L14Music.mi
+
+#begin ../../Laser/Content/Music/L14Music.ogg
+/copy:../../Laser/Content/Music/L14Music_Main.ogg;Music/L14Music_Main.ogg
+
+#begin ../../Laser/Content/Music/L15Music.mi
+/copy:../../Laser/Content/Music/L15Music.mi;Music/L15Music.mi
+
+#begin ../../Laser/Content/Music/L15Music.ogg
+/copy:../../Laser/Content/Music/L15Music_Main.ogg;Music/L15Music_Main.ogg
 
 #begin ../../Laser/Content/PowerUp1.png
 /importer:TextureImporter

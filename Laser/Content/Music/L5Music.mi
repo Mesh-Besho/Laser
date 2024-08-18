@@ -1,0 +1,12 @@
+{
+	"title": "Windfish",
+	"artist": "Of Far Different Nature",
+	"license": "CC BY",
+	"creditUrl": "https://fardifferent.bandcamp.com",
+	"files": [
+		{
+			"name": "main",
+			"file": "{File}_Main.ogg"
+		}
+	]
+}

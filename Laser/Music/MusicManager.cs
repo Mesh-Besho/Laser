@@ -1,8 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
 using System.Linq;
 using System.Text.Json;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace Laser
 	{
@@ -47,24 +47,24 @@ namespace Laser
 			using (var input = Platform.GetAssetStream("Content/Music/" + name + ".mi"))
 				{
 				var Data = JsonSerializer.Deserialize<JsonElement>(input);
-				return Load(Data);
+				return Load(name, Data);
 				}
 			}
 
-		private MusicSong Load(JsonElement data)
+		private MusicSong Load(String name, JsonElement data)
 			{
 			var SongTitle = data.TryGetProperty("title", out var titleProperty) ? titleProperty.GetString() : null;
 			var SongArtist = data.TryGetProperty("artist", out var artistProperty) ? artistProperty.GetString() : null;
 			var SongCreditUrl = data.TryGetProperty("creditUrl", out var creditUrlProperty) ? creditUrlProperty.GetString() : null;
 
-			var Song = new MusicSong(SongTitle, SongArtist, SongCreditUrl);
+			var Song = new MusicSong(name, title: SongTitle, artist: SongArtist, attribution: SongCreditUrl);
 
 			var FilesProperty = data.GetProperty("files");
 
 			foreach (var fileNode in FilesProperty.EnumerateArray())
 				{
 				var FileName = fileNode.GetProperty("name").GetString();
-				var FileFile = fileNode.GetProperty("file").GetString();
+				var FileFile = fileNode.GetProperty("file").GetString().Replace("{File}", name);
 
 				var File = LoadFile(FileName, FileFile);
 				Song.Files.Add(FileName, File);
@@ -137,6 +137,9 @@ namespace Laser
 
 		public MusicPlayer Play(String name, Int32 crossfadeDuration = 0)
 			{
+			if (CurrentPlayer?.Song.Name == name)
+				return CurrentPlayer;
+
 			var Song = Load(name);
 
 			if (Song == null)
@@ -225,7 +228,7 @@ namespace Laser
 
 		private void SetDisplayText(MusicSong song)
 			{
-			SetDisplayText($"♫ {song.Title} by {song.Artist}\n{song.CreditUrl}".TrimEnd());
+			SetDisplayText($"♫ {song.Title} by {song.Artist}\n{song.Attribution}".TrimEnd());
 			}
 
 		private void SetDisplayText(String text)

@@ -20,6 +20,13 @@ namespace Laser
 			_Background = game.Content.Load<Texture2D>("Extracted10");
 			}
 
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			Game.MusicManager.Play("ScoreboardMusic");
+			}
+
 		private void OnProceed()
 			{
 			if (Game.Scoreboard.IsWorthyScore(_Session.LocalPlayer.Score))
