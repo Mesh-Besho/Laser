@@ -13,9 +13,10 @@ namespace Laser
 		public Double Length => _File.TotalTime.TotalSeconds;
 
 		private readonly PVorbis.VorbisReader _File;
-		private readonly Single[] _Buffer;
+		private readonly Single[] _FloatBuffer;
+		private readonly Byte[] _IntBuffer;
 
-		internal MusicFile(String name, Stream file, Double bufferDuration = 0.05f)
+		internal MusicFile(String name, Stream file, Double bufferDuration = 0.1f)
 			{
 			Name = name;
 
@@ -23,36 +24,48 @@ namespace Laser
 			_File.Initialize();
 
 			var BufferSize = (Int32)(bufferDuration * _File.SampleRate * _File.Channels);
-			BufferSize += BufferSize % 2;
+			BufferSize += BufferSize % 4;
 
-			_Buffer = new Single[BufferSize];
+			_FloatBuffer = new Single[BufferSize];
+			_FloatBuffer = new Single[BufferSize];
 			}
 
-		internal Byte[] Read(ref Double seconds, out Int32 byteCount)
+		internal ReadOnlySpan<Byte> ReadSamples(Span<Byte> buffer, Int32 requestedSamples, out Int32 readSamples)
 			{
-			if (seconds > 5d)
-				seconds = 5d;
-
-			// Calculate number of samples, and ensure its an even number
-			var Samples = (Int32)(seconds * _File.SampleRate);
-			Samples += Samples % 2;
-
-			// Constrain to buffer size
-			if (Samples > _Buffer.Length)
-				Samples = _Buffer.Length;
-
-			Samples = _File.ReadSamples(_Buffer);
-			seconds = (Double)Samples / (Double)_File.SampleRate;
-
-			// At this point, Samples and seconds are both the *actual* values read, regardless of what was requested.
-
-			return ConverToPcm2(_Buffer, Samples, out byteCount);
+			return Read(buffer, requestedSamples, out _, out readSamples, out _);
 			}
 
-		private Byte[] ConverToPcm2(ReadOnlySpan<Single> buf, Int32 sampleCount, out Int32 byteCount)
+		internal ReadOnlySpan<Byte> ReadSeconds(Span<Byte> buffer, Double requestedSeconds, out Double readSeconds)
+			{
+			return Read(buffer, (((Int32)(requestedSeconds * _File.SampleRate) / 2) * 2), out readSeconds, out _, out _);
+			}
+
+		private ReadOnlySpan<Byte> Read(Span<Byte> buffer, Int32 requestedSamples, out Double readSeconds, out Int32 readSamples, out Int32 readBytes)
+			{
+			// Calculate how many samples could fit in the provided arrays
+			var MaxInputSamples = _FloatBuffer.Length / _File.Channels;
+			var MaxOutputSamples = (Int32)((buffer.Length / sizeof(Int16)) / _File.Channels);
+			requestedSamples = Math.Min(Math.Min(requestedSamples, MaxOutputSamples), MaxInputSamples);
+
+			readSamples = _File.ReadSamples(_FloatBuffer.AsSpan(0, requestedSamples * _File.Channels));
+			readSeconds = (Double)readSamples / (Double)_File.SampleRate;
+
+			return ConvertToInt16(_FloatBuffer, buffer, readSamples, out readBytes);
+			}
+
+		/// <summary>
+		/// Converts sound data from float format used by Vorbis file to signed 16-bit integer format required by <see cref="Microsoft.Xna.Framework.Audio.DynamicSoundEffectInstance"/>.
+		/// </summary>
+		/// <param name="inputBuffer">Samples as array of floats, interleaved by channel.</param>
+		/// <param name="sampleCount">Number of samples in the buffer.</param>
+		/// <param name="byteCount">Outputs number of bytes </param>
+		/// <returns></returns>
+		private ReadOnlySpan<Byte> ConvertToInt16(ReadOnlySpan<Single> inputBuffer, Span<Byte> outputBuffer, Int32 sampleCount, out Int32 byteCount)
 			{
 			byteCount = sampleCount * sizeof(Int16) * _File.Channels;
-			var Out = new Byte[byteCount];
+
+			if (byteCount > outputBuffer.Length)
+				throw new Exception("Output buffer is too small");
 
 			// The sample buffer has the channels interleaved in the same way as we want in the wave data, so only need
 			// to iterate through the whole buffer and scale the values from Single to Int16
@@ -61,13 +74,16 @@ namespace Laser
 
 			for (var sampleIndex = 0; sampleIndex < TotalSampleCount; sampleIndex++)
 				{
-				var Sample = buf[sampleIndex];
+				var Sample = inputBuffer[sampleIndex];
 				var woof = (Int16)(Sample >= 0f ? Sample * Int16.MaxValue : (Sample) * Int16.MinValue * -1f);
-				Out[sampleIndex * 2 + 0] = (Byte)woof;
-				Out[sampleIndex * 2 + 1] = (Byte)(woof >> 8);
+				outputBuffer[sampleIndex * 2 + 0] = (Byte)woof;
+				outputBuffer[sampleIndex * 2 + 1] = (Byte)(woof >> 8);
 				}
 
-			return Out;
+			if (outputBuffer.Length > byteCount)
+				outputBuffer = outputBuffer.Slice(0, byteCount);
+
+			return outputBuffer;
 			}
 
 		/// <summary>
@@ -101,9 +117,11 @@ namespace Laser
 
 			while (Skipped < maxSkip)
 				{
-				// TODO:  Shoule be able to read a smaller number of samples than the size of the buffer, but this overload of ReadSamples() appears to have a bug
+				// TODO: Shoule be able to read a smaller number of samples than the size of the buffer, but this overload of ReadSamples() appears to have a bug
+				//       Instead, slice the array to pretend to be the size we want, samples*channels.
+
 				// ToSkip = _File.ReadSamples(SkipBuffer, ToSkip, 0);
-				ToSkip = _File.ReadSamples(SkipBuffer);
+				ToSkip = _File.ReadSamples(new Span<Single>(SkipBuffer, 0, ToSkip * _File.Channels));
 
 				Skipped += ToSkip;
 

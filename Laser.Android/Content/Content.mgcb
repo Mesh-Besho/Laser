@@ -790,6 +790,24 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/MeshBesho.png;MeshBesho.png
 
+#begin ../../Laser/Content/Music/MenuMusic.mi
+/copy:../../Laser/Content/Music/MenuMusic.mi;Music/MenuMusic.mi
+
+#begin ../../Laser/Content/Music/MenuMusic.ogg
+/copy:../../Laser/Content/Music/MenuMusic_Main.ogg;Music/MenuMusic_Main.ogg
+
+#begin ../../Laser/Content/Music/TitleMusic.mi
+/copy:../../Laser/Content/Music/TitleMusic.mi;Music/TitleMusic.mi
+
+#begin ../../Laser/Content/Music/TitleMusic.ogg
+/copy:../../Laser/Content/Music/TitleMusic_Main.ogg;Music/TitleMusic_Main.ogg
+
+#begin ../../Laser/Content/Music/L0Music.mi
+/copy:../../Laser/Content/Music/L0Music.mi;Music/L0Music.mi
+
+#begin ../../Laser/Content/Music/L0Music.ogg
+/copy:../../Laser/Content/Music/L0Music_Main.ogg;Music/L0Music_Main.ogg
+
 #begin ../../Laser/Content/PowerUp1.png
 /importer:TextureImporter
 /processor:TextureProcessor

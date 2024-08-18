@@ -1,13 +1,11 @@
-﻿extern alias VorbisPizza;
-
-using System;
+﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Input;
 
 namespace Laser
 	{
-	public class MusicPlayer
+	public class MusicPlayer : IDisposable
 		{
 		public MusicManager Manager { get; }
 		public MusicSong Song { get; }
@@ -24,11 +22,19 @@ namespace Laser
 		private Single _FadeScale;
 		private Single _Volume = 1f;
 
+		// Allocated enough buffer for 0.1s at 44.1kHz stereo
+		private Byte[] _Buffer = new Byte[4410 * 2 * 2];
+
 		internal MusicPlayer(MusicManager manager, MusicSong song)
 			{
 			Manager = manager;
 			Song = song;
 			_Instance = new DynamicSoundEffectInstance(41000, AudioChannels.Stereo);
+			}
+
+		public void Dispose()
+			{
+			_Instance.Dispose();
 			}
 
 		private void SubmitBuffer(Double duration = 0.1d)
@@ -41,11 +47,11 @@ namespace Laser
 
 			if (Seconds > 0f)
 				{
-				var Samples = CurrentSection.File.Read(ref Seconds, out var byteCount);
+				var byteCount = CurrentSection.File.ReadSeconds(_Buffer, duration, out Seconds).Length;
 
 				if (byteCount > 0)
 					{
-					_Instance.SubmitBuffer(Samples, 0, byteCount);
+					_Instance.SubmitBuffer(_Buffer, 0, byteCount);
 					_FilePosition += Seconds;
 					}
 
@@ -116,9 +122,7 @@ namespace Laser
 			_FilePosition = CurrentSection.File.Seek(CurrentSection.Start, true);
 			SubmitBuffer();
 
-			if (fadeInDuration > 0)
-				FadeIn(fadeInDuration);
-
+			FadeIn(fadeInDuration);
 			_Instance.Play();
 			}
 
@@ -135,11 +139,12 @@ namespace Laser
 				_FadeValue = (_FadeValue == _FadeTarget) ? 0f : _FadeValue;
 				_FadeTarget = 1f;
 				_FadeScale = 1f / fadeDuration;
-				SetVolume();
 				}
 
 			else
 				_FadeScale = _FadeTarget = _FadeValue = 1f;
+
+			SetVolume();
 			}
 
 		public void FadeOut(Int32 fadeDuration)
@@ -160,7 +165,7 @@ namespace Laser
 		internal void Update(GameTime gameTime)
 			{
 			if (_Instance.PendingBufferCount <= 1)
-				SubmitBuffer(0.05f);
+				SubmitBuffer();
 
 			// TODO: Non-linear fade?
 
@@ -180,8 +185,11 @@ namespace Laser
 				FadeIn(1000);
 
 #if DEBUG
-			if (Manager.Game.Input.GetButton(Microsoft.Xna.Framework.Input.Keys.OemCloseBrackets).IsPressing)
-				_FilePosition = CurrentSection.File.Seek(Math.Clamp(CurrentSection.End - 5, CurrentSection.Start, CurrentSection.End));
+			if (Manager.Game.Input.GetButton(Keys.OemCloseBrackets).IsPressing)
+				_FilePosition = CurrentSection.File.Seek(Math.Max(CurrentSection.End - 5, CurrentSection.Start));
+
+			else if (Manager.Game.Input.GetButton(Keys.OemOpenBrackets).IsPressing)
+				_FilePosition = CurrentSection.File.Seek(CurrentSection.Start);
 #endif
 			}
 		}

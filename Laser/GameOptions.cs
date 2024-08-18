@@ -52,6 +52,8 @@ namespace Laser
 		public Int32? CheatStartAtLevel { get; set; } = null;
 
 		public Single SoundVolumeEffects => 0.2f;
+		public Single SoundVolumeMusic => 0.1f;
+		public Boolean SoundShowMusicCredits { get; set; } = true;
 
 		internal Int32 GetStartLevel()
 			{

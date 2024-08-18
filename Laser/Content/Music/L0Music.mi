@@ -1,0 +1,26 @@
+{
+	"title": "Departing at Dawn",
+	"artist": "Of Far Different Nature",
+	"license": "CC BY",
+	"creditUrl": "https://fardifferent.bandcamp.com/",
+	"files": [
+		{
+			"name": "main",
+			"file": "L0Music_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "all",
+			"file": "main",
+			"start": 0,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "all",
+			"loop": 0
+		}
+	]
+}

@@ -42,7 +42,7 @@ namespace Laser
 		private LevelScript _Script;
 		private LevelScriptReader _Reader;
 		private Boolean _SuspendFile;
-		
+
 		private MusicSong _Music;
 		private MusicPlayer _MusicPlayer;
 
@@ -60,7 +60,7 @@ namespace Laser
 			Session = session;
 			_Background = LevelNumber > 0 && LevelNumber < 6 ? game.Content.Load<Texture2D>("Extracted07") : null;
 			_Foreground = game.Content.Load<Texture2D>($"Levels/L{LevelNumber}Back");
-			try { _Music = game.MusicManager.Load($"L{LevelNumber}Music"); } catch { }
+			_Music = LoadMusic(LevelNumber);
 
 			AddEntity(_Player = new PlayerEntity(this, session.LocalPlayer));
 			AddEntity(_Hud = new HudEntity(this));
@@ -72,6 +72,13 @@ namespace Laser
 				_Script = new LevelScript(scriptStream, game.Options.IsStrictClassicMode);
 				_Reader = new LevelScriptReader(_Script);
 				}
+			}
+
+		private MusicSong LoadMusic(Int32 LevelNumber)
+			{
+			// Try to load music for this level. If there is none, try to fall back to level 0 music.
+			try { return Game.MusicManager.Load($"L{LevelNumber}Music"); }
+			catch { return LevelNumber != 0 ? LoadMusic(0) : null; }
 			}
 
 		public override String ToString() => $"Level({LevelNumber})";
@@ -104,7 +111,7 @@ namespace Laser
 			AddEntity(_PauseOverlay = new PauseOverlayEntity(this));
 			_Paused = true;
 
-			_MusicPlayer?.FadeOut(1000);
+			_MusicPlayer?.FadeOut(500);
 			}
 
 		internal void Unpause()
@@ -116,7 +123,7 @@ namespace Laser
 			_PauseOverlay = null;
 			_Paused = false;
 
-			_MusicPlayer?.FadeIn(1000);
+			_MusicPlayer?.FadeIn(500);
 			}
 
 		internal override void Update(GameTime gameTime)
@@ -124,7 +131,7 @@ namespace Laser
 			if (!_Started)
 				{
 				_Started = true;
-				_MusicPlayer = Game.MusicManager.Play(_Music);
+				_MusicPlayer = Game.MusicManager.Play(_Music, crossfadeDuration: 500);
 				}
 
 			if (Game.Input.GetButton(Keys.Escape).IsPressing || Game.Input.GetButton(Input.HardwareButton.Back).IsPressing)
@@ -338,6 +345,8 @@ namespace Laser
 
 		protected internal override void OnStop()
 			{
+			_MusicPlayer?.Stop();
+
 			Game.DeleteSaveSlot(SaveFileSlot.Auto);
 			base.OnStop();
 			}

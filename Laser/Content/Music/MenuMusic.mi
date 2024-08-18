@@ -1,0 +1,26 @@
+{
+	"title": "Surface",
+	"artist": "Kayugames",
+	"license": "CC BY",
+	"creditUrl": "https://kayupla.bandcamp.com/",
+	"files": [
+		{
+			"name": "main",
+			"file": "MenuMusic_Main.ogg"
+		}
+	],
+	"sections": [
+		{
+			"name": "all",
+			"file": "main",
+			"start": 0,
+			"end": 0
+		}
+	],
+	"schedule": [
+		{
+			"section": "all",
+			"loop": 0
+		}
+	]
+}

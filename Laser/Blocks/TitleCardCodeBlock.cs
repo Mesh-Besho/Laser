@@ -13,6 +13,13 @@ namespace Laser
 			HoldTime = null;
 			}
 
+		protected internal override void OnStart()
+			{
+			base.OnStart();
+
+			Game.MusicManager.Play("TitleMusic", 500);
+			}
+
 		private static String GetTextureName(Int32 level)
 			{
 			return $"Levels\\L{level}Title";

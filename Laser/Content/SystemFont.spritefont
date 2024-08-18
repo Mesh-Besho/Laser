@@ -55,6 +55,11 @@ with.
         <Start>&#32;</Start>
         <End>&#126;</End>
       </CharacterRegion>
+			<CharacterRegion>
+				<!-- ♫ -->
+				<Start>&#x266B;</Start>
+				<End>&#x266B;</End>
+			</CharacterRegion>
     </CharacterRegions>
   </Asset>
 </XnaContent>

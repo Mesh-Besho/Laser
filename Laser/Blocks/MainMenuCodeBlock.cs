@@ -54,14 +54,11 @@ namespace Laser
 			{
 			base.OnStart();
 
+			// Start playing menu music. We don't keep posession of the player and we don't worry about stopping it again,
+			// because choosing play will start the level music anyway, and we want the menu music to conitnue through the options
+			// screen and idle screens.
+
 			Game.MusicManager.Play(_Music);
-			}
-
-		protected internal override void OnStop()
-			{
-			Game.MusicManager.Stop();
-
-			base.OnStop();
 			}
 
 		internal override void Update(GameTime gameTime)

@@ -352,7 +352,7 @@ namespace Laser
 					return CurrentBlock;
 
 				// Different block
-				_LastBlock?.OnStop();
+				_LastBlock?.Stop();
 
 				if (CurrentBlock == null)
 					return null;
@@ -409,14 +409,18 @@ namespace Laser
 
 		protected override void Draw(GameTime gameTime)
 			{
+			// Draw everything that renders to the 'virtual' 320x200 screen
 			GraphicsDevice.SetRenderTarget(_Target);
 			_SpriteBatch.Begin();
+
 			if (_TransitionCodeBlock != null)
 				_TransitionCodeBlock.Draw(GraphicsDevice, _SpriteBatch, gameTime);
 			else
 				_CurrentBlock?.Draw(GraphicsDevice, _SpriteBatch, gameTime);
+
 			_SpriteBatch.End();
 
+			// Draw everything that renders to the actual screen
 			GraphicsDevice.SetRenderTarget(null);
 			_SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
@@ -424,6 +428,8 @@ namespace Laser
 
 			if (ShowDebug)
 				DrawDebug();
+
+			MusicManager.Draw(GraphicsDevice, _SpriteBatch, gameTime);
 
 			_SpriteBatch.End();
 
