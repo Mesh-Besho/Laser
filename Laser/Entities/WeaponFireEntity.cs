@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser.Entities
 	{
@@ -18,7 +20,7 @@ namespace Laser.Entities
 			_FrameCount = -1;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			_FrameCount++;
 
@@ -31,17 +33,17 @@ namespace Laser.Entities
 
 		public override Int32 DrawZ => LevelCodeBlock.LayerWeapon;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (_FrameCount < 0)
 				return;
 
 			var Position = _Level.Game.MousePosition;
 
-			spriteBatch.DrawLine(new Vector2(0, 0), new Vector2(Position.X, Position.Y), _Color);
-			spriteBatch.DrawLine(new Vector2(320 - 1, 0), new Vector2(Position.X, Position.Y), _Color);
-			spriteBatch.DrawLine(new Vector2(0, 200 - 1), new Vector2(Position.X, Position.Y), _Color);
-			spriteBatch.DrawLine(new Vector2(320 - 1, 200 - 1), new Vector2(Position.X, Position.Y), _Color);
+			spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(0, 0), new Vector2(Position.X, Position.Y), _Color);
+			spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(320 - 1, 0), new Vector2(Position.X, Position.Y), _Color);
+			spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(0, 200 - 1), new Vector2(Position.X, Position.Y), _Color);
+			spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(320 - 1, 200 - 1), new Vector2(Position.X, Position.Y), _Color);
 			}
 		}
 	}

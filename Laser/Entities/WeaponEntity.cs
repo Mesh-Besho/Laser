@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Threading;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Sound;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 
@@ -14,7 +17,8 @@ namespace Laser.Entities
 		public Sprite AmmoSprite { get; protected set; }
 		public SoundEffect FireSound { get; protected set; }
 		public Boolean FireSoundLoops { get; protected set; }
-		public SoundEntity.ChannelExclusivity? FireSoundExclusivity { get; protected set; }
+		public SoundChannel FireSoundChannel { get; protected set; }
+		public Int32 FireSoundPriority { get; protected set; }
 
 		public Int32 Damage { get; protected set; }
 
@@ -48,7 +52,7 @@ namespace Laser.Entities
 			Damage = 1;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (IsTriggerDown)
 				HoldCount++;
@@ -87,13 +91,13 @@ namespace Laser.Entities
 		protected virtual void OnFire()
 			{
 			if (FireSound != null && HoldCount == 0)
-				Manager.AddEntity(new SoundEntity(Manager, FireSound, FireSoundLoops, _SoundCancellationSource.Token, exclusivity: FireSoundExclusivity));
+				Manager.AddEntity(new SoundEntity(Manager, FireSound, FireSoundChannel, FireSoundPriority, FireSoundLoops, _SoundCancellationSource.Token));
 
 			var HitLocation = Level.Game.MousePosition;
 			var HitTargets = GetHitTargets(HitLocation);
 
 			foreach (var hit in HitTargets)
-				OnHitTarget(hit, (Manager.Game.Options.IsStrictClassicMode || HitTargets.Length > 1) ? hit.Position : HitLocation);
+				OnHitTarget(hit, (Level.Game.Options.IsStrictClassicMode || HitTargets.Length > 1) ? hit.Position : HitLocation);
 
 			if (!Weapon.RequiresAmmo)
 				return;

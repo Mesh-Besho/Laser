@@ -1,14 +1,22 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Blocks;
+using Laser.Entities;
 using Laser.Helpers;
+
+using MouseButtons = MeshBesho.MonoQB.Input.MouseButtons;
 
 namespace Laser
 	{
 	internal class OptionsMenuCodeBlock : EntitiesCodeBlock
 		{
+		public new LaserGame Game => (LaserGame)base.Game;
+
 		private readonly Texture2D _Background;
 		private readonly TextEntity _BackItem;
+
+		public GameOptions Options => Game.Options;
 
 		internal OptionsMenuCodeBlock(LaserGame game)
 			: base(game)
@@ -17,6 +25,7 @@ namespace Laser
 
 			var DifficultyItem = new OptionsMenuItemEntity<DifficultyLevel>(
 				this,
+				Game.GameFont,
 				"Difficulty",
 				new Vector2(24, 100),
 				new Vector2(240, 100),
@@ -34,6 +43,7 @@ namespace Laser
 
 			var MouseItem = new OptionsMenuItemEntity<MouseStyles>(
 				this,
+				Game.GameFont,
 				"Mouse Display",
 				new Vector2(24, 120),
 				new Vector2(240, 120),
@@ -45,6 +55,7 @@ namespace Laser
 
 			var ModeItem = new OptionsMenuItemEntity<Boolean>(
 				this,
+				Game.GameFont,
 				"True Classic Mode (Bugs)",
 				new Vector2(24, 140),
 				new Vector2(240, 140),
@@ -62,25 +73,6 @@ namespace Laser
 			AddEntity(_BackItem);
 			}
 
-		private Boolean HitTestBack()
-			{
-			if (Game.Input.GetButton(Input.MouseButtons.Primary).IsPressing && _BackItem.Bounds.Contains(Game.MousePosition))
-				return true;
-
-			if (Game.Input.GetButton(Input.MouseButtons.Secondary).IsPressing)
-				return true;
-
-			return false;
-			}
-
-		internal override void Update(GameTime gameTime)
-			{
-			base.Update(gameTime);
-
-			if (HitTestBack())
-				SaveAndFinish();
-			}
-
 		private void SaveAndFinish()
 			{
 			Save();
@@ -92,7 +84,26 @@ namespace Laser
 			Game.Options.Save();
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		private Boolean HitTestBack()
+			{
+			if (Game.Input.GetButton(MouseButtons.Primary).IsPressing && _BackItem.Bounds.Contains(Game.MousePosition))
+				return true;
+
+			if (Game.Input.GetButton(MouseButtons.Secondary).IsPressing)
+				return true;
+
+			return false;
+			}
+
+		protected override void Update(GameTime gameTime)
+			{
+			base.Update(gameTime);
+
+			if (HitTestBack())
+				SaveAndFinish();
+			}
+
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 

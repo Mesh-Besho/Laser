@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser.Entities
 	{
@@ -15,10 +16,10 @@ namespace Laser.Entities
 			AmmoSprite = new Sprite(Level.Game.Content.Load<Texture2D>("Rocket"));
 
 			// Sound uses explosion exclusivity channel with higher priority to avoid playing many explosion sounds at once.
-			// Priority degrades so that exclusivity lasts only 20 frames, much shorter than the actual length of the sound.
-
+			// Priority degrades so that exclusivity lasts only 15 frames, much shorter than the actual length of the sound.
 			FireSound = Manager.Content.Load<SoundEffect>("Sounds/FireRocket");
-			FireSoundExclusivity = new SoundEntity.ChannelExclusivity("Explosion", 20) { StopOtherImmediately = false, PriorityDegrades = true };
+			FireSoundChannel = level.Game.SoundManager.GetChannel("Explosion");
+			FireSoundPriority = 15;
 			}
 
 		internal override void TriggerDown()

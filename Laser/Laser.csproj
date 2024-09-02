@@ -4,18 +4,12 @@
     <AssemblyName>Laser.Core</AssemblyName>
     <RootNamespace>Laser</RootNamespace>
   </PropertyGroup>
+  
   <ItemGroup>
-		<PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.1.303" Condition="'$(TargetFramework)'=='net8.0'" />
-		<PackageReference Include="MonoGame.Framework.Android" Version="3.8.1.303" Condition="'$(TargetFramework)'=='net8.0-android'" />
-		<PackageReference Include="VorbisPizza" Version="1.4.2">
-		  <Aliases>VorbisPizza</Aliases>
-		</PackageReference>
-  </ItemGroup>
-  <ItemGroup>
-    
-		<ProjectReference Include="..\DqbReader\DqbReader.csproj" />
-    
-		
+	<PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.2.1105" Condition="'$(TargetFramework)'=='net8.0'" />
+	<PackageReference Include="MonoGame.Framework.Android" Version="3.8.2.1105" Condition="'$(TargetFramework)'=='net8.0-android'" />
+    <ProjectReference Include="..\DqbReader\DqbReader.csproj" />
+    <ProjectReference Include="..\MonoQB\Engine\MonoQB.csproj" />
   </ItemGroup>
 
 </Project>

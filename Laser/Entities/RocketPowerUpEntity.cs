@@ -18,7 +18,7 @@ namespace Laser.Entities
 			{
 			base.OnDestroy(weapon, hitLocation);
 
-			Level.GetPlayer().GiveSecondaryWeapon<RocketWeaponEntity>();
+			Level.GetPlayer().GiveSecondaryWeapon<RocketWeaponEntity>(ammo: 1);
 			}
 		}
 	}

@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Blocks;
 
 namespace Laser
 	{
@@ -16,7 +17,7 @@ namespace Laser
 			Time = time;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
 
@@ -24,7 +25,7 @@ namespace Laser
 				Finish();
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			graphicsDevice.Clear(Color.Black);
 			}

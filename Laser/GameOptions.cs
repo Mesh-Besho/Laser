@@ -1,15 +1,20 @@
 ﻿using System;
 using System.IO;
 using System.Text.Json;
+using MeshBesho.MonoQB;
+using MeshBesho.MonoQB.Storage;
 
 namespace Laser
 	{
 	internal class GameOptions
 		{
-		public GameOptions()
+		public LaserGame Game { get; }
+
+		private readonly IStorageRepository _Storage;
+
+		public GameOptions(LaserGame game)
 			{
-			MouseStyle = MouseStyles.Cursor | MouseStyles.Crosshair;
-			Difficulty = DifficultyLevel.Easy;
+			_Storage = game.Services.GetService<StorageManager>().UserData;
 			}
 
 		/// <summary>
@@ -48,12 +53,14 @@ namespace Laser
 
 		public Int32 MaxRocketAmmo => 20;
 
-		public Boolean CheatStartWithMachineGun { get; set; } = true;
+		public Boolean CheatStartWithMachineGun { get; set; } = false;
 		public Int32? CheatStartAtLevel { get; set; } = null;
 
-		public Single SoundVolumeEffects => 0.3f;
-		public Single SoundVolumeMusic => 0.2f;
+		public Single SoundVolumeEffects { get; set; }
+		public Single SoundVolumeMusic { get; set; }
 		public Boolean SoundShowMusicCredits { get; set; } = true;
+
+		public Boolean DisplayFullScreen { get; set; } = true;
 
 		internal Int32 GetStartLevel()
 			{
@@ -64,20 +71,20 @@ namespace Laser
 
 		internal void Load()
 			{
-			FileData Data;
+			FileData Data = null;
 
 			try
 				{
-				var FilePath = Path.Combine(Platform.GetUserDataPath(), "settings.json");
+				var SettingsFile = _Storage.GetFile("settings.json");
 
-				if (!File.Exists(FilePath))
-					return;
-
-				using (var file = File.OpenRead(FilePath))
-					Data = JsonSerializer.Deserialize<FileData>(file);
+				if (SettingsFile.Exists)
+					using (var file = SettingsFile.OpenRead())
+						Data = JsonSerializer.Deserialize<FileData>(file);
 				}
 
-			catch { return; }
+			catch { Data = null; }
+
+			finally { Data ??= new FileData(); }
 
 			Load(Data);
 			}
@@ -87,6 +94,11 @@ namespace Laser
 			IsStrictClassicMode = data.ClassicMode;
 			Difficulty = data.Difficulty;
 			MouseStyle = data.MouseStyle;
+
+			DisplayFullScreen = data.DisplayFullScreen;
+
+			SoundVolumeEffects = data.SoundVolumeEffects;
+			SoundVolumeMusic = data.SoundVolumeMusic;
 			}
 
 		internal void Save()
@@ -95,25 +107,35 @@ namespace Laser
 				{
 				ClassicMode = IsStrictClassicMode,
 				Difficulty = Difficulty,
-				MouseStyle = MouseStyle
+				MouseStyle = MouseStyle,
+
+				DisplayFullScreen = DisplayFullScreen,
+
+				SoundVolumeEffects = SoundVolumeEffects,
+				SoundVolumeMusic = SoundVolumeMusic
 				};
 
 			Save(Data);
 			}
 
 		private void Save(FileData data)
-			{ 
-			var FilePath = Path.Combine(Platform.GetUserDataPath(), "settings.json");
+			{
+			var SettingsFile = _Storage.GetFile("settings.json");
 
-			using (var file = File.OpenWrite(FilePath))
+			using (var file = SettingsFile.OpenWrite())
 				JsonSerializer.Serialize(file, data);
 			}
 
 		private class FileData
 			{
-			public Boolean ClassicMode { get; set; }
-			public DifficultyLevel Difficulty { get; set; }
-			public MouseStyles MouseStyle { get; set; }
+			public Boolean ClassicMode { get; set; } = false;
+			public DifficultyLevel Difficulty { get; set; } = DifficultyLevel.Easy;
+			public MouseStyles MouseStyle { get; set; } = MouseStyles.Cursor | MouseStyles.Crosshair;
+
+			public Boolean DisplayFullScreen { get; set; } = true;
+
+			public Single SoundVolumeEffects { get; set; } = 0.3f;
+			public Single SoundVolumeMusic { get; set; } = 0.2f;
 			}
 
 		#endregion

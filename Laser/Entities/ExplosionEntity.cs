@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser.Entities
 	{
@@ -16,10 +17,10 @@ namespace Laser.Entities
 			Sprite.SetOriginCenter();
 
 			var Sound = Manager.Content.Load<SoundEffect>("Sounds/Explosion");
-			Manager.AddEntity(new SoundEntity(Manager, Sound, false, exclusivity: new SoundEntity.ChannelExclusivity("Explosion", 0) { StopOtherImmediately = true }));
+			Manager.AddEntity(new SoundEntity(Manager, Sound, "Explosion"));
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (FrameCount >= Sprite.FrameCount - 1)
 				{

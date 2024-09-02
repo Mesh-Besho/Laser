@@ -2,13 +2,19 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Music;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Blocks;
+using MeshBesho.MonoQB.Blocks.Transitions;
+using MeshBesho.MonoQB.Entities;
 using Laser.Entities;
-using Microsoft.Xna.Framework.Media;
 
 namespace Laser
 	{
 	internal class MainMenuCodeBlock : EntitiesCodeBlock
 		{
+		public new LaserGame Game => (LaserGame)base.Game;
+
 		private const Int32 CreditsSeconds = 10;
 
 		private readonly Texture2D _Background;
@@ -50,7 +56,7 @@ namespace Laser
 			_Music = Game.MusicManager.Load("MenuMusic");
 			}
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
@@ -61,7 +67,7 @@ namespace Laser
 			Game.MusicManager.Play(_Music);
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -77,7 +83,7 @@ namespace Laser
 				}
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 

@@ -1,6 +1,9 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Storage.Save;
 using Laser.Levels;
 
 namespace Laser.Entities
@@ -17,18 +20,19 @@ namespace Laser.Entities
 			{
 			}
 
-		protected LevelEntity(SaveFileSection data, StateDependencyResolver dependencyResolver)
-			: base(dependencyResolver.Get<LevelCodeBlock>())
+		protected LevelEntity(SaveFileSection data, IEntityLoadContext loadContext)
+			: base(loadContext.Get<LevelCodeBlock>())
 			{
 			Position = data.GetVector2("P");
 			}
 
-		internal void SaveState(SaveFileSection data)
+		protected override void SaveState(SaveFileSection data)
 			{
+			base.SaveState(data);
 			data.SetVector2("P", Position);
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (Level.Movement == MovementDirection.Up)
 				Position += Vector2.UnitY;
@@ -62,7 +66,7 @@ namespace Laser.Entities
 			{
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (Sprite != null)
 				spriteBatch.Draw(Sprite, FrameCount % Sprite.FrameCount, Position, GetDrawTint());

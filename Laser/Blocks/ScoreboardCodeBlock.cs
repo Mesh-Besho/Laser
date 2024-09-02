@@ -1,11 +1,14 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
+using MeshBesho.MonoQB.Blocks;
 using Laser.Entities;
 
 namespace Laser
 	{
 	internal class ScoreboardCodeBlock : EntitiesCodeBlock
 		{
+		public new LaserGame Game => (LaserGame)base.Game;
+
 		private readonly TimeSpan? _AutoFinish;
 		private Double _ElapsedSeconds;
 
@@ -41,7 +44,7 @@ namespace Laser
 			return String.Empty;
 			}
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
@@ -50,7 +53,7 @@ namespace Laser
 				Game.MusicManager.Play("ScoreboardMusic");
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 

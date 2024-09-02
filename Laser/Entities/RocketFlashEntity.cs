@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
 using Laser.Helpers;
 
 namespace Laser.Entities
@@ -12,7 +14,7 @@ namespace Laser.Entities
 			{
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (FrameCount == 5)
 				Manager.DestroyEntity(this);
@@ -22,12 +24,12 @@ namespace Laser.Entities
 
 		public override Int32 DrawZ => LevelCodeBlock.LayerPauseOverlay;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (FrameCount % 2 != 0)
 				return;
 
-			spriteBatch.DrawRectangle(new Rectangle(0, 0, 320, 200), ColorHelper.GetVgaColor(27));
+			spriteBatch.FillRectangle(Manager.Game.Pen, new Rectangle(0, 0, 320, 200), ColorHelper.GetVgaColor(27));
 			}
 		}
 	}

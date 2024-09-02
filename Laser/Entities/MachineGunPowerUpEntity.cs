@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using Laser.Helpers;
 using Microsoft.Xna.Framework.Audio;
+using MeshBesho.MonoQB.Entities;
+using Laser.Helpers;
 
 namespace Laser.Entities
 	{

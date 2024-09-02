@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser.Entities
 	{
@@ -20,7 +22,7 @@ namespace Laser.Entities
 			_Sprite.SetOriginCenter();
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			_Position = _Level.Game.MousePosition;
 
@@ -35,7 +37,7 @@ namespace Laser.Entities
 
 		public override Int32 DrawZ => LevelCodeBlock.LayerMouse;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			var Color = Helpers.ColorHelper.GetVgaColor(_ColorIndex);
 
@@ -44,8 +46,8 @@ namespace Laser.Entities
 
 			if (_Level.Game.Options.IsMouseCrosshairEnabled)
 				{
-				spriteBatch.DrawLine(new Vector2(_Position.X, 0), new Vector2(_Position.X, 199), Color);
-				spriteBatch.DrawLine(new Vector2(0, _Position.Y), new Vector2(319, _Position.Y), Color);
+				spriteBatch.DrawLine(_Level.Game.Pen, new Vector2(_Position.X, 0), new Vector2(_Position.X, 199), Color);
+				spriteBatch.DrawLine(_Level.Game.Pen, new Vector2(0, _Position.Y), new Vector2(319, _Position.Y), Color);
 				}
 			}
 		}

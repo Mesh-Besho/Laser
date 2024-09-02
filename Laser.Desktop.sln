@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Laser", "Laser\Laser.csproj
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Laser.Desktop", "Laser.Desktop\Laser.Desktop.csproj", "{EEFAE732-3517-417C-B489-F9FF9759E91A}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MonoQB", "MonoQB\Engine\MonoQB.csproj", "{7B071A8A-1692-44DD-9128-760944F513CA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EEFAE732-3517-417C-B489-F9FF9759E91A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B071A8A-1692-44DD-9128-760944F513CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B071A8A-1692-44DD-9128-760944F513CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B071A8A-1692-44DD-9128-760944F513CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B071A8A-1692-44DD-9128-760944F513CA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

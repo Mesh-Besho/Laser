@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser
 	{
@@ -22,7 +23,7 @@ namespace Laser
 				}
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -46,10 +47,10 @@ namespace Laser
 		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime, Color blend)
 			{
 			for (var starIndex = 0; starIndex < _DarkStars.Length; starIndex++)
-				spriteBatch.Draw(Game.Pixel, _DarkStars[starIndex], blend * 0.5f);
+				spriteBatch.DrawPixel(Game.Pen, _DarkStars[starIndex], blend * 0.5f);
  
 			for (var starIndex = 0; starIndex < _LightStars.Length; starIndex++)
-				spriteBatch.Draw(Game.Pixel, _LightStars[starIndex], blend);
+				spriteBatch.DrawPixel(Game.Pen, _LightStars[starIndex], blend);
 
 			base.Draw(graphicsDevice, spriteBatch, gameTime, blend);
 			}

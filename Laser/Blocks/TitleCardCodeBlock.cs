@@ -13,7 +13,7 @@ namespace Laser
 			HoldTime = null;
 			}
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
@@ -22,7 +22,7 @@ namespace Laser
 
 		private static String GetTextureName(Int32 level)
 			{
-			return $"Levels\\L{level}Title";
+			return $"Levels/L{level}Title";
 			}
 
 		public override String ToString() => $"TitleCard({LevelNumber})";

@@ -2,8 +2,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Audio;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Input;
+using MeshBesho.MonoQB.Graphics;
 using Laser.Entities;
-using Laser.Input;
 
 namespace Laser
 	{
@@ -31,7 +33,7 @@ namespace Laser
 			_SelectSound = Manager.Content.Load<SoundEffect>("Sounds/FireLaser");
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -45,7 +47,7 @@ namespace Laser
 				_Callback();
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			spriteBatch.Draw(_Sprite, _IsHovered ? 1 : 0, _Position, Color.White);
 			}

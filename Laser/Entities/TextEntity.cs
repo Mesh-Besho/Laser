@@ -1,14 +1,18 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Laser.Entities;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Storage.Save;
 using Laser.Helpers;
 
-namespace Laser
+namespace Laser.Entities
 	{
-	internal class TextEntity : Entity
+	internal class TextEntity : Entity, IPersistableEntity
 		{
 		public static readonly Guid TypeId = Guid.Parse("98D1E2A2-22F7-4D0C-A1D6-C6479407BE82");
+
+		public LaserGame Game => (LaserGame)Manager.Game;
 
 		public const Int32 Center = -1;
 
@@ -52,12 +56,12 @@ namespace Laser
 			Bounds = CalculateBounds(position, Size);
 			}
 
-		public TextEntity(SaveFileSection data, StateDependencyResolver dependencyResolver)
-			: base(dependencyResolver.Get<IEntityManager>())
+		public TextEntity(SaveFileSection data, IEntityLoadContext loadContext)
+			: base(loadContext.Get<IEntityManager>())
 			{
 			_Text = data.GetString("T");
 			_Position = data.GetVector2("P");
-			_Font = GetFont(dependencyResolver.Get<LaserGame>(), data.GetString("F"));
+			_Font = GetFont(loadContext.Get<LaserGame>(), data.GetString("F"));
 			_Color = data.GetColor("C");
 			_Effect3D = data.GetBoolean("3D");
 
@@ -65,14 +69,14 @@ namespace Laser
 			Bounds = CalculateBounds(_Position, Size);
 			}
 
-		internal override SaveFileSection SaveState()
+		public SaveFileSection SaveState()
 			{
 			var Data = new SaveFileSection(TypeId);
 
 			Data.SetString("T", _Text);
 			Data.SetColor("C", _Color);
 			Data.SetVector2("P", _Position);
-			Data.SetString("F", GetFontName(Manager.Game, _Font));
+			Data.SetString("F", GetFontName(Game, _Font));
 			Data.SetVector2("S", Bounds.Size.ToVector2());
 			Data.SetBoolean("3D", _Effect3D);
 
@@ -83,7 +87,7 @@ namespace Laser
 
 		public override Int32 DrawZ => OverrideDrawZ ?? LevelCodeBlock.LayerText;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			if (_Effect3D)
 				spriteBatch.DrawString3D(_Font, _Text, (Int32)_Position.X, (Int32)_Position.Y, _Color);

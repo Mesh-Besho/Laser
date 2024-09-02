@@ -1,4 +1,5 @@
 ﻿using System;
+using MeshBesho.MonoQB.Storage.Save;
 
 namespace Laser
 	{
@@ -20,11 +21,11 @@ namespace Laser
 			Player = player;
 			}
 
-		public SessionWeapon(SessionPlayer player, WeaponType type)
+		public SessionWeapon(SessionPlayer player, WeaponType type, Int32? ammo = default)
 			: this(player)
 			{
 			Type = type;
-			Ammo = WeaponInfo.GetInitialAmmo(type, Game.Options);
+			Ammo = ammo ?? WeaponInfo.GetInitialAmmo(type, Game.Options);
 			MaxAmmo = WeaponInfo.GetMaxAmmo(type, Game.Options);
 			}
 

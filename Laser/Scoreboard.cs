@@ -3,25 +3,40 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using MeshBesho.MonoQB;
+using MeshBesho.MonoQB.Storage;
 
 namespace Laser
 	{
 	public class Scoreboard
 		{
+		public LaserGame Game { get; }
 		public ScoreboardEntry[] Entries { get; private set; }
 
-		private String GetFileName() => Path.Combine(Platform.GetUserDataPath(), "Scores.dat");
+		private StorageFile GetFileName() => Game.StorageManager.UserData.GetFile("Scores.dat");
 
-		internal void Load()
+		public Scoreboard(LaserGame game)
 			{
-			try
+			Game = game;
+			}
+
+        internal void Load()
+			{
+			if (GetFileName().Exists)
 				{
-				using (var file = File.OpenRead(GetFileName()))
-				using (var reader = new BinaryReader(file, Encoding.UTF8, true))
-					Entries = Load(reader);
+				try
+					{
+					using (var file = GetFileName().OpenRead())
+					using (var reader = new BinaryReader(file, Encoding.UTF8, true))
+						Entries = Load(reader);
+
+					return;
+					}
+
+				catch { /* Fall through to creating defaults */ }
 				}
 
-			catch { Entries = CreateDefaults(); }
+			Entries = CreateDefaults();
 			}
 
 		private ScoreboardEntry[] Load(BinaryReader reader)
@@ -53,7 +68,7 @@ namespace Laser
 			{
 			try
 				{
-				using (var file = File.Create(GetFileName()))
+				using (var file = GetFileName().OpenWrite())
 				using (var writer = new BinaryWriter(file, Encoding.UTF8, true))
 					Save(writer);
 				}

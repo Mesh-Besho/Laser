@@ -19,7 +19,7 @@ namespace Laser
 			HoldTime = TimeSpan.FromSeconds(1.5f);
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -33,7 +33,7 @@ namespace Laser
 				_SoundInstance.Volume = FadeValue;
 			}
 
-		protected internal override void OnStop()
+		protected override void OnStop()
 			{
 			_SoundInstance?.Stop();
 

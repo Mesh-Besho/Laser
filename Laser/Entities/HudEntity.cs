@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
 using Laser.Helpers;
 
 namespace Laser.Entities
@@ -18,7 +20,7 @@ namespace Laser.Entities
 			_Level = level;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			var Player = _Level.Session.LocalPlayer;
 			var Font = _Level.Game.GameFont;
@@ -29,7 +31,7 @@ namespace Laser.Entities
 
 		public override Int32 DrawZ => LevelCodeBlock.LayerText;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			var Player = _Level.Session.LocalPlayer;
 			var Font = _Level.Game.GameFont;
@@ -72,8 +74,8 @@ namespace Laser.Entities
 
 		private void DrawBar(SpriteBatch spriteBatch, Int32 x, Int32 y, Int32 fill, Int32 max, Single scale, Int32 vgaColor)
 			{
-			spriteBatch.DrawRectangle(new Rectangle(x, y, 2 + (Int32)(max * scale), 5), Color.Black);
-			spriteBatch.DrawRectangle(new Rectangle(x+1, y+1, (Int32)(fill * scale), 3), ColorHelper.GetVgaColor(vgaColor));
+			spriteBatch.FillRectangle(Manager.Game.Pen, new Rectangle(x, y, 2 + (Int32)(max * scale), 5), Color.Black);
+			spriteBatch.FillRectangle(Manager.Game.Pen, new Rectangle(x+1, y+1, (Int32)(fill * scale), 3), ColorHelper.GetVgaColor(vgaColor));
 			}
 		}
 	}

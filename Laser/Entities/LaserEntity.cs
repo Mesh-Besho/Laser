@@ -1,15 +1,17 @@
 ﻿using System;
 using System.Linq;
-using Laser.Helpers;
+using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Storage.Save;
+using Laser.Helpers;
 
 namespace Laser.Entities
 	{
-	internal class LaserEntity : TargetBaseEntity
+	[Guid("91F3AE4A-A387-40A8-9406-224CD6C5A226")]
+	internal class LaserEntity : TargetBaseEntity, IPersistableEntity
 		{
-		public static readonly Guid TypeId = Guid.Parse("91F3AE4A-A387-40A8-9406-224CD6C5A226");
-
 		public LaserType Type { get; private set; }
 		public Int32 ChargeMax { get; private set; }
 		public Int32 Charge { get; private set; }
@@ -28,8 +30,8 @@ namespace Laser.Entities
 			Position = level.GetStartPosition(instruction.Offset, Sprite);
 			}
 
-		public LaserEntity(SaveFileSection data, StateDependencyResolver dependencyResolver)
-			: base(data, dependencyResolver)
+		public LaserEntity(SaveFileSection data, IEntityLoadContext loadContext)
+			: base(data, loadContext)
 			{
 			Type = (LaserType)data.GetInt32("T");
 			Charge = data.GetInt32("Ch");
@@ -38,15 +40,12 @@ namespace Laser.Entities
 			SetDefaults(Type);
 			}
 
-		internal override SaveFileSection SaveState()
+		protected override void SaveState(SaveFileSection data)
 			{
-			var Data = new SaveFileSection(TypeId);
-			SaveState(Data);
+			base.SaveState(data);
 
-			Data.SetInt32("T", (Int32)Type);
-			Data.SetInt32("Ch", Charge);
-			
-			return Data;
+			data.SetInt32("T", (Int32)Type);
+			data.SetInt32("Ch", Charge);
 			}
 
 		private void SetDefaults(LaserType type)
@@ -92,30 +91,30 @@ namespace Laser.Entities
 
 			if (type == LaserType.Blue)
 				return "LaserFrameBlue";
-			
-			if(type == LaserType.Green)
+
+			if (type == LaserType.Green)
 				return "LaserFrameGreen";
-			
+
 			throw new ArgumentOutOfRangeException();
 			}
 
 		private Sprite[] GetBeamSprites(String suffix, Int32 count)
 			{
 			return Enumerable.Range(1, count)
-				.Select(i => 
+				.Select(i =>
 					{
-					var BeamSprite = new Sprite(Manager.Content.Load<Texture2D>($"LaserBeam{suffix}{i}"));
-					BeamSprite.SetOriginCenter();
-					return BeamSprite;
+						var BeamSprite = new Sprite(Manager.Content.Load<Texture2D>($"LaserBeam{suffix}{i}"));
+						BeamSprite.SetOriginCenter();
+						return BeamSprite;
 					})
 				.ToArray();
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			Charge++;
 
-			if(Charge >= ChargeMax)
+			if (Charge >= ChargeMax)
 				{
 				Charge = 0;
 
@@ -128,7 +127,7 @@ namespace Laser.Entities
 
 		public override Int32 DrawZ => LevelCodeBlock.LayerTargets;
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			base.Draw(graphicsDevice, spriteBatch);
 

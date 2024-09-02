@@ -4,12 +4,19 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Blocks;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Music;
 using Laser.Entities;
 using Laser.Levels;
 
+using HardwareButton = MeshBesho.MonoQB.Input.HardwareButton;
+using MeshBesho.MonoQB.Storage.Save;
+
 namespace Laser
 	{
-	internal class LevelCodeBlock : EntitiesCodeBlock
+	internal class LevelCodeBlock : EntitiesCodeBlock, IEntityLoadContext
 		{
 		public static readonly Guid TypeId = Guid.Parse("D606C865-2040-4AFC-A481-D4F5E18CF977");
 
@@ -21,6 +28,8 @@ namespace Laser
 		public const Int32 LayerText = 070;
 		public const Int32 LayerMouse = 100;
 		public const Int32 LayerPauseOverlay = 110;
+
+		public new LaserGame Game => (LaserGame)base.Game;
 
 		public Session Session { get; }
 		public Int32 LevelNumber => Session.LevelNumber;
@@ -66,8 +75,8 @@ namespace Laser
 			AddEntity(_Hud = new HudEntity(this));
 			AddEntity(_Mouse = new MouseCrosshairEntity(this));
 
-			var _ScriptPath = Path.Combine(game.Content.RootDirectory, "Levels", $"L{LevelNumber}.lvl");
-			using (var scriptStream = Platform.GetAssetStream(_ScriptPath))
+			var _ScriptFile = Game.StorageManager.Assets.GetFile($"Levels/L{LevelNumber}.lvl");
+			using (var scriptStream = _ScriptFile.OpenRead())
 				{
 				_Script = new LevelScript(scriptStream, game.Options.IsStrictClassicMode);
 				_Reader = new LevelScriptReader(_Script);
@@ -83,7 +92,7 @@ namespace Laser
 
 		public override String ToString() => $"Level({LevelNumber})";
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
@@ -126,7 +135,7 @@ namespace Laser
 			_MusicPlayer?.FadeIn(500);
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (!_Started)
 				{
@@ -134,7 +143,7 @@ namespace Laser
 				_MusicPlayer = Game.MusicManager.Play(_Music, crossfadeDuration: 500);
 				}
 
-			if (Game.Input.GetButton(Keys.Escape).IsPressing || Game.Input.GetButton(Input.HardwareButton.Back).IsPressing)
+			if (Game.Input.GetButton(Keys.Escape).IsPressing || Game.Input.GetButton(HardwareButton.Back).IsPressing)
 				{
 				if (!_Paused)
 					Pause();
@@ -145,7 +154,7 @@ namespace Laser
 
 			if (_Paused)
 				{
-				_PauseOverlay.Update(gameTime);
+				_PauseOverlay.InvokeUpdate(gameTime);
 				return;
 				}
 
@@ -179,8 +188,14 @@ namespace Laser
 				}
 
 #if DEBUG
-			else if (Game.Input.GetButton(Keys.M).IsPressing)
+			else if (Game.Input.GetButton(Keys.D1).IsPressing)
+				_Player.GivePrimaryWeapon(new LaserWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Laser)));
+
+			else if (Game.Input.GetButton(Keys.D2).IsPressing)
 				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
+
+			else if (Game.Input.GetButton(Keys.D3).IsPressing)
+				_Player.GiveSecondaryWeapon(new RocketWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Rocket, ammo: 1)));
 
 			else if (Game.Input.GetButton(Keys.X).IsPressing)
 				_Player.Die();
@@ -302,7 +317,7 @@ namespace Laser
 			throw new ArgumentOutOfRangeException(nameof(direction));
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			var ViewSize = graphicsDevice.Viewport.Bounds.Size;
 
@@ -343,7 +358,7 @@ namespace Laser
 			Finish(new WinCodeBlock(Game, Session));
 			}
 
-		protected internal override void OnStop()
+		protected override void OnStop()
 			{
 			_MusicPlayer?.Stop();
 
@@ -453,14 +468,25 @@ namespace Laser
 
 			_Reader.LoadState(data.GetSection("LR"));
 
-			LoadEntities(data.GetSectionArray("E"), LoadStateResolveDependency);
+			LoadEntities(data.GetSectionArray("E"), this);
 
 			if (data.TryGetSection("Te", out var textSection))
 				{
-				_Text = new TextEntity(textSection, (type, id, _) => LoadStateResolveDependency(type, id));
+				_Text = new TextEntity(textSection, this);
 				_TextTtl = data.GetInt32("TeTTL");
 				AddEntity(_Text);
 				}
+			}
+
+		Entity IEntityLoadContext.CreateObject(SaveFileSection data, IEntityLoadContext loadContext)
+			{
+			return data.TypeId switch
+				{
+				var value when value == typeof(TargetEntity).GUID => new TargetEntity(data, loadContext),
+				var value when value == typeof(LaserEntity).GUID => new LaserEntity(data, loadContext),
+				var value when value == typeof(TextEntity).GUID => new TextEntity(data, loadContext),
+				_ => throw new Exception($"Unknown entity type ID '{data.TypeId}'")
+				};
 			}
 
 		private Object LoadStateResolveDependency(Type type, Guid guid)

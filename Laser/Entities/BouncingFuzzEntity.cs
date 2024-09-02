@@ -1,6 +1,8 @@
 ﻿using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
 
 namespace Laser.Entities
 	{
@@ -22,7 +24,7 @@ namespace Laser.Entities
 				.ToArray();
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -42,20 +44,20 @@ namespace Laser.Entities
 				_MoveY = -_Speed;
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			base.Draw(graphicsDevice, spriteBatch);
 
 			for (var x = 0; x < 319; x++)
 				{
-				spriteBatch.DrawLine(new Vector2(x, 0), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
-				spriteBatch.DrawLine(new Vector2(x, 199), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
+				spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(x, 0), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
+				spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(x, 199), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
 				}
 
 			for (var y = 0; y < 199; y++)
 				{
-				spriteBatch.DrawLine(new Vector2(0, y), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
-				spriteBatch.DrawLine(new Vector2(319, y), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
+				spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(0, y), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
+				spriteBatch.DrawLine(Manager.Game.Pen, new Vector2(319, y), new Vector2(_SpotX, _SpotY), _Palette[LaserGame.Chaos.Next(_Palette.Length)]);
 				}
 			}
 		}

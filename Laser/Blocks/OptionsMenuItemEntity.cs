@@ -2,13 +2,17 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Audio;
-using Laser.Entities;
+using MeshBesho.MonoQB;
+using MeshBesho.MonoQB.Entities;
 using Laser.Helpers;
+using MeshBesho.MonoQB.Input;
+using Laser.Entities;
 
 namespace Laser
 	{
 	internal class OptionsMenuItemEntity<T> : Entity
 		{
+		private readonly SpriteFont _Font;
 		private readonly String _Label;
 		private readonly Vector2 _LabelPosition;
 		private readonly Vector2 _ValuePosition;
@@ -17,7 +21,7 @@ namespace Laser
 		private readonly T[] _Values;
 		private readonly Func<T, String> _TextProvider;
 		private readonly Func<T, Color> _ColorProvider;
-		
+
 		private readonly SoundEffect _SelectSound;
 
 		private T _Value;
@@ -26,9 +30,12 @@ namespace Laser
 		private Color _ValueColor;
 		private Rectangle _LabelBounds;
 
-		public OptionsMenuItemEntity(OptionsMenuCodeBlock menu, String label, Vector2 labelPosition, Vector2 valuePosition, Func<GameOptions, T> getter, Action<GameOptions, T> setter, T[] values, Func<T, String> textProvider = null, Func<T, Color> colorProvider = null)
+		public OptionsMenuCodeBlock Menu => Manager as OptionsMenuCodeBlock;
+
+		public OptionsMenuItemEntity(OptionsMenuCodeBlock menu, SpriteFont font, String label, Vector2 labelPosition, Vector2 valuePosition, Func<GameOptions, T> getter, Action<GameOptions, T> setter, T[] values, Func<T, String> textProvider = null, Func<T, Color> colorProvider = null)
 			: base(menu)
 			{
+			_Font = font;
 			_Label = label;
 			_LabelPosition = labelPosition;
 			_ValuePosition = valuePosition;
@@ -45,7 +52,7 @@ namespace Laser
 
 		private void Compute()
 			{
-			_Value = _Getter(Manager.Game.Options);
+			_Value = _Getter(Menu.Options);
 			_ValueIndex = Array.IndexOf(_Values, _Value);
 
 			if (_ValueIndex == -1)
@@ -59,15 +66,15 @@ namespace Laser
 				_ValueColor = _ColorProvider?.Invoke(_Value) ?? Color.White;
 				}
 
-			var LabelSize = Manager.Game.GameFont.MeasureString(_Label);
+			var LabelSize = _Font.MeasureString(_Label);
 			_LabelBounds = new Rectangle(_LabelPosition.ToPoint(), LabelSize.ToPoint());
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
-			if (Manager.Game.Input.GetButton(Input.MouseButtons.Primary).IsPressing && _LabelBounds.Contains(Manager.Game.MousePosition))
+			if (Manager.Game.Input.GetButton(MouseButtons.Primary).IsPressing && _LabelBounds.Contains(Menu.Game.MousePosition))
 				OnClick();
 			}
 
@@ -79,16 +86,16 @@ namespace Laser
 			if (++_ValueIndex >= _Values.Length)
 				_ValueIndex = 0;
 
-			_Setter(Manager.Game.Options, _Values[_ValueIndex]);
+			_Setter(Menu.Options, _Values[_ValueIndex]);
 			Compute();
 
 			Manager.AddEntity(new SoundEntity(Manager, _SelectSound));
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
-			spriteBatch.DrawString(Manager.Game.GameFont, _Label, _LabelPosition, Color.White);
-			spriteBatch.DrawString(Manager.Game.GameFont, _ValueText, _ValuePosition, _ValueColor);
+			spriteBatch.DrawString(_Font, _Label, _LabelPosition, Color.White);
+			spriteBatch.DrawString(_Font, _ValueText, _ValuePosition, _ValueColor);
 			}
 		}
 	}

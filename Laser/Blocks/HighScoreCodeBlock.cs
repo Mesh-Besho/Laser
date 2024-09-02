@@ -2,15 +2,20 @@
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using MeshBesho.MonoQB.Blocks;
 using Laser.Entities;
+
+using ButtonState = MeshBesho.MonoQB.Input.ButtonState;
 
 namespace Laser
 	{
 	internal class HighScoreCodeBlock : EntitiesCodeBlock
 		{
+		public new LaserGame Game => (LaserGame)base.Game;
+
 		private TextEntity _EntryText;
 		private Session _Session;
-
+		
 		public HighScoreCodeBlock(LaserGame game, Session session)
 			: base(game)
 			{
@@ -25,14 +30,14 @@ namespace Laser
 
 		private Boolean ShowKb = true;
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
 			Game.MusicManager.Play("ScoreboardMusic");
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			base.Update(gameTime);
 
@@ -40,7 +45,7 @@ namespace Laser
 			if (ShowKb)
 				{
 				ShowKb = false;
-				var InputTask = KeyboardInput.Show(String.Empty, String.Empty);
+				var InputTask = KeyboardInput.Show("Enter name", String.Empty);
 				InputTask.ContinueWith(t => OnNameEntered(t.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
 				InputTask.ContinueWith(t => OnNameNotProvided(), TaskContinuationOptions.NotOnRanToCompletion);
 				}
@@ -50,7 +55,7 @@ namespace Laser
 
 			foreach (var key in Game.Input.GetKeyboard())
 				{
-				if (key.Value.State != Input.ButtonState.Pressing)
+				if (key.Value.State != ButtonState.Pressing)
 					continue;
 
 				if (key.Key == Keys.Delete || key.Key == Keys.Back)

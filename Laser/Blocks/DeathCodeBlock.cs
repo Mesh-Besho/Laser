@@ -1,8 +1,11 @@
 ﻿using System;
-using Laser.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Blocks;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Graphics;
+using Laser.Entities;
 
 namespace Laser
 	{
@@ -11,6 +14,8 @@ namespace Laser
 		private const Double ExplodeSeconds = 1;
 		private const Double SwitchBackgroundSeconds = 1.1;
 		private const Double FinishSeconds = 4.5;
+
+		public new LaserGame Game => (LaserGame)base.Game;
 
 		private readonly Session _Session;
 		private readonly Texture2D _Background1;
@@ -40,7 +45,7 @@ namespace Laser
 				Finish(new ScoreboardCodeBlock(Game));
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			_ElapsedSeconds += gameTime.ElapsedGameTime.TotalSeconds;
 
@@ -53,7 +58,7 @@ namespace Laser
 			base.Update(gameTime);
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			var Background = (_ElapsedSeconds < SwitchBackgroundSeconds) ? _Background1 : _Background2;
 
@@ -76,7 +81,7 @@ namespace Laser
 				AddEntity(new SpriteEntity(this, ExplosionSprite, new Vector2(RandomX, RandomY)));
 				}
 
-			AddEntity(new SoundEntity(this, _Sound));
+			AddEntity(new SoundEntity(this, _Sound, Game.SoundManager.DefaultChannel));
 			}
 		}
 	}

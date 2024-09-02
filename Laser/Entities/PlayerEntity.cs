@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
-using Laser.Input;
+using MeshBesho.MonoQB.Entities;
+using MeshBesho.MonoQB.Input;
 
 namespace Laser.Entities
 	{
@@ -24,7 +25,7 @@ namespace Laser.Entities
 			GiveSecondaryWeapon(WeaponEntity.FromSession(level, player.SecondaryWeapon));
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (Player.ApplyHealthTarget(10) <= 0)
 				{
@@ -113,26 +114,16 @@ namespace Laser.Entities
 				}
 			}
 
-		private WeaponEntity CreateWeapon<T>(Int32? ammo)
-			{
-			var Weapon = CreateWeapon<T>();
-
-			if (ammo != null)
-				Weapon.Weapon.SetAmmo(ammo.Value);
-
-			return Weapon;
-			}
-
-		private WeaponEntity CreateWeapon<T>()
+		private WeaponEntity CreateWeapon<T>(Int32? ammo = default)
 			{
 			if (typeof(T) == typeof(LaserWeaponEntity))
-				return new LaserWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Laser));
+				return new LaserWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Laser, ammo));
 
 			if (typeof(T) == typeof(MachineGunWeaponEntity))
-				return new MachineGunWeaponEntity(Level, new SessionWeapon(Player, WeaponType.MachineGun));
+				return new MachineGunWeaponEntity(Level, new SessionWeapon(Player, WeaponType.MachineGun, ammo));
 
 			if (typeof(T) == typeof(RocketWeaponEntity))
-				return new RocketWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Rocket));
+				return new RocketWeaponEntity(Level, new SessionWeapon(Player, WeaponType.Rocket, ammo));
 
 			throw new ArgumentOutOfRangeException();
 			}

@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Blocks;
 
 namespace Laser
 	{
@@ -80,7 +81,7 @@ namespace Laser
 				return 0;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			FadeValue = CalculateFadeValue();
 
@@ -107,7 +108,7 @@ namespace Laser
 				}
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			var BrightMix = new Color(FadeValue, FadeValue, FadeValue);
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Entities;
 using Laser.Entities;
 using Laser.Helpers;
 
@@ -12,7 +13,7 @@ namespace Laser
 		private readonly Vector2 _Position;
 		private readonly SpriteFont _Font;
 		private readonly Color _Color;
-		
+
 		public Boolean IsFinished { get; private set; }
 
 		public ShinyTextEntity(IEntityManager manager, String text, Int32 x, Int32 y, SpriteFont font, Int32 vgaColor)
@@ -33,7 +34,7 @@ namespace Laser
 			_Color = color;
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (FrameCount >= _Text.Length + 2)
 				{
@@ -46,7 +47,7 @@ namespace Laser
 			base.Update(gameTime);
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
 			{
 			var NormalText = SafeSubString(_Text, 0, FrameCount - 2);
 			var MediumChar = SafeSubString(_Text, FrameCount - 2, 1);

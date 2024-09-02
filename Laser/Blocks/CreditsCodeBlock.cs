@@ -1,8 +1,9 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
-using Laser.Entities;
-using Laser.Helpers;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Blocks;
+using MeshBesho.MonoQB.Entities;
+using Laser.Helpers;
 
 namespace Laser
 	{
@@ -23,6 +24,8 @@ namespace Laser
 			public SpriteFont Font;
 			public Color Color;
 			}
+
+		public new LaserGame Game => (LaserGame)base.Game;
 
 		private Texture2D _Background;
 		private CreditsLine[][] _Screens;
@@ -73,7 +76,7 @@ namespace Laser
 				};
 			}
 
-		protected internal override void OnStart()
+		protected override void OnStart()
 			{
 			base.OnStart();
 
@@ -137,7 +140,7 @@ namespace Laser
 			AddEntity(new ShinyTextEntity(this, Line.Text, Position, Line.Font, Line.Color));
 			}
 
-		internal override void Update(GameTime gameTime)
+		protected override void Update(GameTime gameTime)
 			{
 			if (Game.Input.IsPressingProverbialAnyKey)
 				{
@@ -148,7 +151,7 @@ namespace Laser
 			base.Update(gameTime);
 			}
 
-		internal override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
+		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
 			spriteBatch.Draw(_Background, Vector2.Zero, Color.White);
 

@@ -1,6 +1,8 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MeshBesho.MonoQB.Graphics;
+using MeshBesho.MonoQB.Storage.Save;
 
 namespace Laser.Entities
 	{
@@ -22,8 +24,8 @@ namespace Laser.Entities
 				}
 			}
 
-		protected TargetBaseEntity(SaveFileSection data, StateDependencyResolver dependencyResolver, String textureName = null)
-			: base(data, dependencyResolver)
+		protected TargetBaseEntity(SaveFileSection data, IEntityLoadContext loadContext, String textureName = null)
+			: base(data, loadContext)
 			{
 			if (textureName != null)
 				SetSprite(textureName);
@@ -38,7 +40,7 @@ namespace Laser.Entities
 			Sprite.SetOriginCenter();
 			}
 
-		new protected void SaveState(SaveFileSection data)
+		protected override void SaveState(SaveFileSection data)
 			{
 			base.SaveState(data);
 
