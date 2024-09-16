@@ -11,6 +11,7 @@ using MeshBesho.MonoQB.Music;
 using MeshBesho.MonoQB.Sound;
 using MeshBesho.MonoQB.Storage;
 using MeshBesho.MonoQB.Storage.Save;
+using MeshBesho.MonoQB.Input;
 using DqbReader.PackFiles;
 using Laser.Helpers;
 
@@ -21,6 +22,9 @@ namespace Laser
 	public class LaserGame : MqbGame
 		{
 		public static readonly Random Chaos = new Random();
+
+		private Int32 _DebugActivateStage;
+		private Int32 _DebugActivateTimer;
 
 		internal GameOptions Options { get; }
 		internal Scoreboard Scoreboard { get; private set; }
@@ -123,8 +127,34 @@ namespace Laser
 			if (Input.GetButton(Keys.F12).State == ButtonState.Pressing)
 				SaveScreenshot();
 
-			if (Input.GetButton(Keys.D).State == ButtonState.Pressing)
-				ShowDebug = !ShowDebug;
+			if (Input.GetButton(Keys.F2).State == ButtonState.Pressing)
+				DebugVisible = !DebugVisible;
+
+#if ANDROID
+			if (_DebugActivateTimer > 0)
+				_DebugActivateTimer--;
+
+			if (_DebugActivateTimer == 0)
+				_DebugActivateStage = 0;
+
+			if (_DebugActivateStage == 0 && Input.GetButton(MouseButtons.Primary).IsPressing && MousePosition.X > 280 && MousePosition.Y > 160)
+				{
+				_DebugActivateStage = 1;
+				_DebugActivateTimer = 30;
+				}
+
+			else if (_DebugActivateStage == 1 && Input.GetButton(MouseButtons.Primary).IsPressing && MousePosition.X < 40 && MousePosition.Y < 40)
+				{
+				_DebugActivateStage = 2;
+				_DebugActivateTimer = 30;
+				}
+
+			else if (_DebugActivateStage == 2 && Input.GetButton(MouseButtons.Secondary).IsPressing)
+				{
+				DebugVisible = !DebugVisible;
+				_DebugActivateStage = 0;
+				}
+#endif
 
 			if (Input.GetButton(Keys.LeftAlt).IsDown && Input.GetButton(Keys.Enter).IsPressing)
 				{
