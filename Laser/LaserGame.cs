@@ -36,6 +36,8 @@ namespace Laser
 		public SpriteFont EgaBoldItalicFont { get; private set; }
 		internal RenderLayer Overlay { get; private set; }
 
+		private SaveFile _RecoverySave;
+
 		/// <summary>
 		/// Create a new Laser game controller.
 		/// </summary>
@@ -91,25 +93,12 @@ namespace Laser
 			{
 			var InitialBlocks = new List<CodeBlock>();
 
-			// If we have a recovered session, jump right back into it. Skip all logos and things
+			try { _RecoverySave = OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Read); }
+			catch { _RecoverySave = null; }
 
-			SaveFile RecoverySave;
-			try { RecoverySave = OpenSaveSlot(SaveFileSlot.Auto, FileAccess.Read); }
-			catch { RecoverySave = null; }
-
-			if (RecoverySave != null)
+			// If we have a recovered session, skip logos etc
+			if (_RecoverySave == null)
 				{
-				using (RecoverySave)
-					{
-					var RecoveredBlock = LevelCodeBlock.Load(this, RecoverySave);
-					InitialBlocks.Add(RecoveredBlock);
-					}
-				}
-
-			else
-				{
-				// Otherwise start with logos
-
 				InitialBlocks.Add(new BlackPauseCodeBlock(this, TimeSpan.FromSeconds(1)));
 				InitialBlocks.Add(Options.IsStrictClassicMode ? new LogoClassicCodeBlock(this) : new LogoModernCodeBlock(this));
 				}
@@ -118,6 +107,23 @@ namespace Laser
 			InitialBlocks.Add(new MainMenuCodeBlock(this));
 
 			return InitialBlocks.ToArray();
+			}
+
+		protected override void OnStarting()
+			{
+			base.OnStarting();
+
+			// If we have a recovered session, resume it immediately as a child of the menu
+			if (_RecoverySave != null)
+				{
+				using (_RecoverySave)
+					{
+					var RecoveredBlock = LevelCodeBlock.Load(this, _RecoverySave);
+					((ICodeBlockScheduler)this).ScheduleChild(RecoveredBlock);
+					}
+				
+				_RecoverySave = null;
+				}
 			}
 
 		protected override void Update(GameTime gameTime)
