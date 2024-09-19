@@ -13,6 +13,19 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin ../../Laser/Content/Fonts/EGA.fnt
+/copy:../../Laser/Content/Fonts/EGA.fnt;EGA.fnt
+
+#begin ../../Laser/Content/Fonts/HITECH.fnt
+/copy:../../Laser/Content/Fonts/HITECH.fnt;HITECH.fnt
+
+#begin ../../Laser/Content/Fonts/SystemFont.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:../../Laser/Content/Fonts/SystemFont.spritefont;SystemFont.spritefont
+
 #begin ../../Laser/Content/CursorCrosshair.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -24,9 +37,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/CursorCrosshair.png;CursorCrosshair.png
-
-#begin ../../Laser/Content/EGA.fnt
-/copy:../../Laser/Content/EGA.fnt;EGA.fnt
 
 #begin ../../Laser/Content/Extracted00.png
 /importer:TextureImporter
@@ -123,9 +133,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Extracted13.png;Extracted13.png
-
-#begin ../../Laser/Content/HITECH.fnt
-/copy:../../Laser/Content/HITECH.fnt;HITECH.fnt
 
 #begin ../../Laser/Content/LaserBeamFast1.png
 /importer:TextureImporter
@@ -972,13 +979,6 @@
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:../../Laser/Content/Sounds/PowerUpMachineGun.wav;Sounds/PowerUpMachineGun.wav
-
-#begin ../../Laser/Content/SystemFont.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/build:../../Laser/Content/SystemFont.spritefont;SystemFont.spritefont
 
 #begin ../../Laser/Content/Target.png
 /importer:TextureImporter

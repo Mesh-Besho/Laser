@@ -73,7 +73,7 @@ namespace Laser
 		protected override void LoadContent()
 			{
 			SystemFont = Content.Load<SpriteFont>("SystemFont");
-			GameFont = FontHelper.LoadDqbFont(GraphicsDevice, StorageManager.Assets.GetFile("HITECH.fnt").ReadAll());
+			GameFont = FontHelper.LoadDqbFont(GraphicsDevice, StorageManager.Assets.GetFile("HITECH.fnt"));
 
 			var EgaFontBytes = StorageManager.Assets.GetFile("EGA.fnt").ReadAll();
 			EgaFont = FontHelper.LoadFonFont(GraphicsDevice, EgaFontBytes);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using DqbReader;
+using MeshBesho.MonoQB.Storage;
 
 namespace Laser
 	{
@@ -13,7 +14,13 @@ namespace Laser
 			var File = new DqbFont(filePath);
 			return LoadDqbFont(device, File, bold: bold, italic: italic);
 			}
-		
+
+		public static SpriteFont LoadDqbFont(GraphicsDevice device, StorageFile file, Boolean bold = false, Boolean italic = false)
+			{
+			var File = new DqbFont(file.ReadAll());
+			return LoadDqbFont(device, File, bold: bold, italic: italic);
+			}
+
 		public static SpriteFont LoadDqbFont(GraphicsDevice device, Byte[] data, Boolean bold = false, Boolean italic = false)
 			{
 			var File = new DqbFont(data);
