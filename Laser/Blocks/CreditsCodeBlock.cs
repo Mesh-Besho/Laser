@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MeshBesho.MonoQB.Blocks;
@@ -37,43 +38,82 @@ namespace Laser
 			{
 			_Background = game.Content.Load<Texture2D>("Extracted13");
 
-			_Screens = new[]
-				{
-				new CreditsLine[]
-					{
+			_Screens = game.Options.IsStrictClassicMode
+				? GetCreditsClassic()
+				: GetCreditsModern();
+			}
+
+		private CreditsLine[][] GetCreditsClassic()
+			{
+			return 
+				[
+					[
 					new CreditsLine("L - A - S - E - R", 84, 90, Game.EgaBoldFont, 9),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("PROGRAMMING and GRAPHICS", 56, 80, Game.EgaBoldFont,9),
 					new CreditsLine("Ashley Oliver", 100, 90, Game.EgaItalicFont, 12),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("SOUND and LEVELS", 88, 80, Game.EgaBoldFont, 9),
 					new CreditsLine("Graham Street", 101, 90, Game.EgaItalicFont, 12),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("PRE-RELASE TESTING", 80, 80, Game.EgaBoldFont, 9),
 					new CreditsLine("Adam Sinicki", 104, 90, Game.EgaItalicFont, 12),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("Uses DirectQB Library", 68, 80, Game.EgaFont, 9),
 					new CreditsLine("by Angelo Mottola", 84, 90, Game.EgaFont, 9),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("(C) 2001, Interplanitary Productions", 10, 90, Game.EgaBoldItalicFont, 10),
-					},
-				new CreditsLine[]
-					{
+					],
+					[
 					new CreditsLine("Please visit", 104, 80, Game.EgaFont, 2),
 					new CreditsLine("www.keeble46.freeserve.co.uk", 40, 90, Game.EgaBoldItalicFont, 10),
 					new CreditsLine("for latest upgrades", 76, 100, Game.EgaFont, 2),
-					},
-				};
+					],
+				];
+			}
+
+		private CreditsLine[][] GetCreditsModern()
+			{
+			var MusicCreditsNames = Game.StorageManager.Assets.ListFiles("Music")
+				.Where(f => f.Path.EndsWith(".mi"))
+				.Select(f => Game.MusicManager.LoadMetadata(f))
+				.Select(m => m.Artist)
+				.Distinct()
+				.Order()
+				.ToArray();
+
+			var MusicCredits = MusicCreditsNames
+				.Select((a, i) => new CreditsLine(a, -1, (90 - MusicCreditsNames.Length * 5) + i * 10, Game.EgaItalicFont, 12))
+				.ToArray();
+
+			return
+				[
+					[
+					new CreditsLine("L - A - S - E - R", -1, 90, Game.EgaBoldFont, 9),
+					],
+					[
+					new CreditsLine("PROGRAMMING and GRAPHICS", -1, 80, Game.EgaBoldFont,9),
+					new CreditsLine("Ashley Oliver", -1, 90, Game.EgaItalicFont, 12),
+					],
+					[
+					new CreditsLine("SOUND and LEVELS", -1, 80, Game.EgaBoldFont, 9),
+					new CreditsLine("Graham Street", -1, 90, Game.EgaItalicFont, 12),
+					],
+					[
+					new CreditsLine("MUSIC", -1, 80 - MusicCredits.Length * 5, Game.EgaBoldFont, 9),
+					.. MusicCredits
+					],
+					[
+					new CreditsLine("Visit", -1, 80, Game.EgaFont, 2),
+					new CreditsLine("www.meshbesho.games", -1, 90, Game.EgaFont, 10),
+					new CreditsLine("for news and updates!", -1, 100, Game.EgaFont, 2),
+					],
+				];
 			}
 
 		protected override void OnStart()
