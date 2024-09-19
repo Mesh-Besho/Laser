@@ -127,9 +127,6 @@
 #begin ../../Laser/Content/HITECH.fnt
 /copy:../../Laser/Content/HITECH.fnt;HITECH.fnt
 
-#begin ../../Laser/Content/Laser.ldt
-/copy:../../Laser/Content/Laser.ldt;Laser.ldt
-
 #begin ../../Laser/Content/LaserBeamFast1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -994,4 +991,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Target.png;Target.png
+
+#begin ../../Laser/Content/Palette00.pal
+/copy:../../Laser/Content/Palette00.pal;Palette00.pal
 

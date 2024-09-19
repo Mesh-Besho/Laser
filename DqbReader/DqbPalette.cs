@@ -1,18 +1,17 @@
-﻿using SixLabors.ImageSharp.PixelFormats;
-using DqbReader.PackFiles;
+﻿using DqbReader.PackFiles;
 
 namespace DqbReader
 	{
 	public class DqbPalette
 		{
-		public Rgb24[] Colors { get; }
+		public Rgb18[] Colors { get; }
 
 		public DqbPalette()
 			{
-			Colors = Enumerable.Repeat(new Rgb24(), 256).ToArray();
+			Colors = Enumerable.Repeat(new Rgb18(), 256).ToArray();
 			}
 
-		public DqbPalette(Rgb24[] colors)
+		public DqbPalette(Rgb18[] colors)
 			{
 			if (colors == null || colors.Length != 256)
 				throw new ArgumentOutOfRangeException(nameof(colors));
@@ -21,18 +20,79 @@ namespace DqbReader
 			}
 
 		public DqbPalette(PackPaletteItem pack)
-			{
-			Colors = new Rgb24[256];
+			: this(pack.ReadData()) { }
 
-			var Data = pack.ReadData();
+		public DqbPalette(Byte[] data)
+			{
+			if (data == null)
+				throw new ArgumentNullException(nameof(data));
+
+			if (data.Length != 768)
+				throw new ArgumentException("Palette data must be exactly 768 bytes");
+
+			Colors = new Rgb18[256];
 
 			for (var i = 0; i < 256; i++)
 				{
-				var R = (Byte)(Data[i * 3] * 4);
-				var G = (Byte)(Data[i * 3 + 1] * 4);
-				var B = (Byte)(Data[i * 3 + 2] * 4);
-				Colors[i] = new Rgb24(R, G, B);
+				var R = data[i * 3];
+				var G = data[(i * 3) + 1];
+				var B = data[(i * 3) + 2];
+				Colors[i] = new Rgb18(R, G, B);
 				}
 			}
+
+		/// <summary>
+		/// Finds the 'best' color in the palette for the given RGB values.
+		/// </summary>
+		/// <param name="r">Red value from 0 to 63.</param>
+		/// <param name="g">Green value from 0 to 63.</param>
+		/// <param name="b">Blue value from 0 to 63.</param>
+		/// <returns>Best color match.</returns>
+		/// <remarks>Ported from DirectQB 'DQBFindCol' function assembly source, PALETTE.ASM.</remarks>
+		public Int32 FindColorIndex(Byte r, Byte g, Byte b)
+			{
+			var BestR = 64;
+			var BestB = 64;
+			var BestG = 64;
+			var BestIndex = 0;
+			var TryIndex = 0;
+
+			while (TryIndex < 256)
+				{
+				var TryR = (Int32)Colors[TryIndex].R;
+				var TryG = (Int32)Colors[TryIndex].G;
+				var TryB = (Int32)Colors[TryIndex].B;
+
+				TryR -= r;
+				TryG -= g;
+				TryB -= b;
+
+				if (TryR < 0) TryR = 0 - TryR;
+				if (TryG < 0) TryG = 0 - TryG;
+				if (TryB < 0) TryB = 0 - TryB;
+
+				if (TryG <= BestG && TryB <= BestB && TryR <= BestR)
+					{
+					BestG = TryG;
+					BestB = TryB;
+					BestR = TryR;
+					BestIndex = TryIndex;
+					}
+
+				TryIndex++;
+				}
+
+			return BestIndex;
+			}
+
+		/// <summary>
+		/// Finds the 'best' color in the palette for the given RGB values.
+		/// </summary>
+		/// <param name="r">Red value from 0 to 63.</param>
+		/// <param name="g">Green value from 0 to 63.</param>
+		/// <param name="b">Blue value from 0 to 63.</param>
+		/// <returns>Best color match.</returns>
+		/// <remarks>Ported from DirectQB 'DQBFindCol' function assembly source, PALETTE.ASM.</remarks>
+		public Rgb18 FindColor(Byte r, Byte g, Byte b) => Colors[FindColorIndex(r, g, b)];
 		}
 	}

@@ -81,12 +81,8 @@ namespace Laser
 			EgaItalicFont = FontHelper.LoadFonFont(GraphicsDevice, EgaFontBytes, italic: true);
 			EgaBoldItalicFont = FontHelper.LoadFonFont(GraphicsDevice, EgaFontBytes, bold: true, italic: true);
 
-			using (var packFile = StorageManager.Assets.GetFile("Laser.ldt").OpenRead(randomAccess: true))
-			using (var pack = PackFile.Open(packFile))
-				{
-				var VgaPalette = pack.Contents.OfType<PackPaletteItem>().First().GetValue();
-				ColorHelper.Initialize(VgaPalette);
-				}
+			var VgaPalette = ColorHelper.LoadDqbPalette(StorageManager.Assets.GetFile("Palette00.pal"));
+			ColorHelper.Initialize(VgaPalette);
 			}
 
 		protected override CodeBlock[] GetInitialBlocks()

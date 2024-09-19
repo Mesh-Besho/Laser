@@ -9,8 +9,6 @@
 
 		protected virtual Int32 DataOffset => _Offset + 4;
 
-		public virtual String PreferredExtension => "dat";
-
 		public virtual Int32 Size => 0;
 
 		internal PackItem(PackFile pack, Int32 offset, PackItemType type)
@@ -26,13 +24,6 @@
 			{
 			var OutputData = ReadData();
 			File.WriteAllBytes(outputFile, OutputData);
-			}
-
-		public virtual Boolean CanConvert => false;
-
-		public virtual void SaveConverted(String outputFile)
-			{
-			throw new NotSupportedException();
 			}
 		}
 	}

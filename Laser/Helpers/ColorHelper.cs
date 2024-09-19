@@ -1,9 +1,8 @@
-﻿using DqbReader;
-using Microsoft.Xna.Framework;
-using System;
+﻿using System;
 using System.Linq;
-using System.Runtime.InteropServices;
-using static System.Net.Mime.MediaTypeNames;
+using Microsoft.Xna.Framework;
+using DqbReader;
+using MeshBesho.MonoQB.Storage;
 
 namespace Laser.Helpers
 	{
@@ -11,12 +10,16 @@ namespace Laser.Helpers
 		{
 		private static Color[] _CgaColors;
 		private static Color[] _VgaColors;
-		
+
+		internal static DqbPalette LoadDqbPalette(StorageFile file) => new DqbPalette(file.ReadAll());
+
 		internal static Color GetCgaColor(Int32 color) => _CgaColors[color];
 
 		internal static Color GetVgaColor(Int32 color) => _VgaColors[color];
 
-		internal static Color GetPaletteColor(DqbPalette palette, Int32 color) => new Color(palette.Colors[color].R, palette.Colors[color].G, palette.Colors[color].B);
+		internal static Color GetPaletteColor(DqbPalette palette, Int32 index) => ToColor(palette.Colors[index]);
+
+		public static Color ToColor(Rgb18 color) => new Color(color.R * 4, color.G * 4, color.B * 4);
 
 		internal static Color[] LaserChargeColorsRed { get; private set; }
 		internal static Color[] LaserChargeColorsBlue { get; private set; }
@@ -24,8 +27,8 @@ namespace Laser.Helpers
 
 		internal static void Initialize(DqbPalette vgaPalette)
 			{
-			_CgaColors = new[]
-				{
+			_CgaColors =
+				[
 				new Color(0x00, 0x00, 0x00), // 00
 				new Color(0x00, 0x00, 0xAA), // 01
 				new Color(0x00, 0xAA, 0x00), // 02
@@ -42,10 +45,10 @@ namespace Laser.Helpers
 				new Color(0xFF, 0x55, 0xFF), // 13
 				new Color(0xFF, 0xFF, 0x55), // 14
 				new Color(0xFF, 0xFF, 0xFF)  // 15
-				};
+				];
 
 			_VgaColors = vgaPalette.Colors
-				.Select(c => new Color(c.R, c.G, c.B))
+				.Select(ToColor)
 				.ToArray();
 
 			LaserChargeColorsRed = new Color[150];
@@ -84,11 +87,11 @@ namespace Laser.Helpers
 				var TryR = _VgaColors[TryIndex].R / 4;
 				var TryG = _VgaColors[TryIndex].G / 4;
 				var TryB = _VgaColors[TryIndex].B / 4;
-				
+
 				TryR -= r;
 				TryG -= g;
 				TryB -= b;
-				
+
 				if (TryR < 0) TryR = 0 - TryR;
 				if (TryG < 0) TryG = 0 - TryG;
 				if (TryB < 0) TryB = 0 - TryB;

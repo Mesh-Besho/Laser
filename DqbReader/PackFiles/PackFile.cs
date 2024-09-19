@@ -9,6 +9,13 @@ namespace DqbReader.PackFiles
 		private Boolean _OwnStream;
 
 		public PackItem[] Contents { get; }
+		public IEnumerable<PackSoundItem> Sounds => Contents.OfType<PackSoundItem>();
+		public IEnumerable<PackCursorItem> Cursors => Contents.OfType<PackCursorItem>();
+		public IEnumerable<PackBlendMapItem> BlendMaps => Contents.OfType<PackBlendMapItem>();
+		public IEnumerable<PackFontItem> Fonts => Contents.OfType<PackFontItem>();
+		public IEnumerable<PackPaletteItem> Palettes => Contents.OfType<PackPaletteItem>();
+		public IEnumerable<PackImageItem> Images => Contents.OfType<PackImageItem>();
+		public IEnumerable<PackUserItem> UserObjects => Contents.OfType<PackUserItem>();
 
 		public static PackFile Open(String filename)
 			{

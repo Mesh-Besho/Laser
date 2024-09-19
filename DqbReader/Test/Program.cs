@@ -7,34 +7,45 @@ namespace DqbReader
 		static void Main(string[] args)
 			{
 			var Directory = "../../../../../OldAssets";
-			/*
-			using (var f = Pack.Open(Path.Combine(Directory, "Laser.ldt")))
+
+			using (var f = PackFile.Open(Path.Combine(Directory, "Laser.ldt")))
 				{
 				foreach (var item in f.Contents)
 					Console.WriteLine($"{item.Type}, {item.Size}");
 
-				var Palettes = ReadPalettes(f);
-
-				var FileIndex = 0;
-
-				foreach (var img in f.Contents.OfType<ImageItem>())
-					{
-					for (var pi = 0; pi < Palettes.Length; pi++)
-						{
-						var OutputFile = Path.Combine(Directory, $"Output{FileIndex:00}-{pi:00}.{img.PreferredExtension}");
-						img.SaveConverted(OutputFile, Palettes[pi]);
-						}
-
-					FileIndex++;
-					}
+				SavePalettes(f, Directory);
+				//SaveImages(f, Directory);
 				}
-			*/
+			}
 
-			var Font = new DqbFont(Path.Combine(Directory, "HiTech.fnt"));
+		private static void SavePalettes(PackFile f, String outDir)
+			{
+			var FileIndex = 0;
 
-			Font.RenderConsole('H');
-			Font.RenderConsole('i');
-			Font.RenderConsole('!');
+			foreach(var palette in  f.Palettes)
+				{
+				var OutputFile = Path.Combine(outDir, $"Palette{FileIndex:00}.pal");
+				palette.SaveRaw(OutputFile);
+
+				FileIndex++;
+				}
+			}
+
+		private static void SaveImages(PackFile f, String outDir)
+			{
+			var Palettes = ReadPalettes(f);
+			var FileIndex = 0;
+
+			foreach (var img in f.Images)
+				{
+				for (var pi = 0; pi < Palettes.Length; pi++)
+					{
+					var OutputFile = Path.Combine(outDir, $"Image{FileIndex:00}-{pi:00}.png");
+					img.SavePng(OutputFile, Palettes[pi]);
+					}
+
+				FileIndex++;
+				}
 			}
 
 		private static DqbPalette[] ReadPalettes(PackFile pack)
