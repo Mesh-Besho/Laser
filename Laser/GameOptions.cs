@@ -116,7 +116,11 @@ namespace Laser
 				};
 
 			Save(Data);
+
+			Saved?.Invoke();
 			}
+
+		public event Action Saved;
 
 		private void Save(FileData data)
 			{

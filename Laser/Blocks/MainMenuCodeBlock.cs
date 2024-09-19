@@ -17,7 +17,8 @@ namespace Laser
 
 		private const Int32 CreditsSeconds = 10;
 
-		private readonly Texture2D _Background;
+		private Texture2D _Background;
+
 		private readonly Sprite _StartItemSprite;
 		private readonly Sprite _OptionsItemSprite;
 		private readonly Sprite _QuitItemSprite;
@@ -31,8 +32,10 @@ namespace Laser
 		internal MainMenuCodeBlock(LaserGame game)
 			: base(game)
 			{
-			_Background = game.Content.Load<Texture2D>("Extracted00");
 			_IdleTransition = (a, b) => new CrossFadeTransitionCodeBlock(a, b, TimeSpan.FromSeconds(0.5));
+
+			// Triggers background load according to class or modern mode
+			OnOptionsSaved();
 
 			var ItemsTexture = game.Content.Load<Texture2D>("MainMenu");
 
@@ -54,6 +57,8 @@ namespace Laser
 
 			_SelectSound = Game.Content.Load<SoundEffect>("Sounds/Explosion");
 			_Music = Game.MusicManager.Load("MenuMusic");
+
+			Game.Options.Saved += OnOptionsSaved;
 			}
 
 		protected override void OnStart()
@@ -65,6 +70,13 @@ namespace Laser
 			// screen and idle screens.
 
 			Game.MusicManager.Play(_Music);
+			}
+
+		protected override void OnFinish()
+			{
+			Game.Options.Saved -= OnOptionsSaved;
+
+			base.OnFinish();
 			}
 
 		protected override void Update(GameTime gameTime)
@@ -88,6 +100,11 @@ namespace Laser
 			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
 
 			base.Draw(graphicsDevice, spriteBatch, gameTime);
+			}
+
+		private void OnOptionsSaved()
+			{
+			_Background = Game.Content.Load<Texture2D>(Game.Options.IsStrictClassicMode ? "TitleClassic" : "TitleModern");
 			}
 
 		private void OnIdleTrigger()

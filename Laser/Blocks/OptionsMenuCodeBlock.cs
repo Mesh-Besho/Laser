@@ -13,7 +13,8 @@ namespace Laser
 		{
 		public new LaserGame Game => (LaserGame)base.Game;
 
-		private readonly Texture2D _Background;
+		private readonly Texture2D _BackgroundClassic;
+		private readonly Texture2D _BackgroundModern;
 		private readonly TextEntity _BackItem;
 
 		public GameOptions Options => Game.Options;
@@ -21,7 +22,8 @@ namespace Laser
 		internal OptionsMenuCodeBlock(LaserGame game)
 			: base(game)
 			{
-			_Background = game.Content.Load<Texture2D>("Extracted00");
+			_BackgroundClassic = game.Content.Load<Texture2D>("TitleClassic");
+			_BackgroundModern = game.Content.Load<Texture2D>("TitleModern");
 
 			var DifficultyItem = new OptionsMenuItemEntity<DifficultyLevel>(
 				this,
@@ -50,7 +52,7 @@ namespace Laser
 				o => o.MouseStyle,
 				(o, v) => o.MouseStyle= v,
 				new[] { MouseStyles.Both, MouseStyles.Cursor, MouseStyles.Crosshair },
-				textProvider: v => v == MouseStyles.Crosshair ? "Crosshares" : v.ToString()
+				textProvider: v => v == MouseStyles.Crosshair ? (Game.Options.IsStrictClassicMode ? "Crosshares" : "Crosshairs") : v.ToString()
 				);
 
 			var ModeItem = new OptionsMenuItemEntity<Boolean>(
@@ -105,9 +107,19 @@ namespace Laser
 
 		protected override void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, GameTime gameTime)
 			{
-			spriteBatch.Draw(_Background, graphicsDevice.Viewport.Bounds, Color.White);
+			var BackgroundImage = Game.Options.IsStrictClassicMode
+				? _BackgroundClassic
+				: _BackgroundModern;
+
+			spriteBatch.Draw(BackgroundImage, graphicsDevice.Viewport.Bounds, Color.White);
 
 			base.Draw(graphicsDevice, spriteBatch, gameTime);
+			}
+
+		internal void OnOptionChanged()
+			{
+			foreach (var entity in GetEntities<OptionsMenuItemEntity>())
+				entity.Compute();
 			}
 		}
 	}

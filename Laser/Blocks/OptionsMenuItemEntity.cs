@@ -2,15 +2,24 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Audio;
-using MeshBesho.MonoQB;
 using MeshBesho.MonoQB.Entities;
-using Laser.Helpers;
 using MeshBesho.MonoQB.Input;
 using Laser.Entities;
+using Laser.Helpers;
 
 namespace Laser
 	{
-	internal class OptionsMenuItemEntity<T> : Entity
+	internal abstract class OptionsMenuItemEntity : Entity
+		{
+		public OptionsMenuCodeBlock Menu => Manager as OptionsMenuCodeBlock;
+
+		protected OptionsMenuItemEntity(OptionsMenuCodeBlock menu)
+			: base(menu) { }
+
+		internal abstract void Compute();
+		}
+
+	internal class OptionsMenuItemEntity<T> : OptionsMenuItemEntity
 		{
 		private readonly SpriteFont _Font;
 		private readonly String _Label;
@@ -30,8 +39,6 @@ namespace Laser
 		private Color _ValueColor;
 		private Rectangle _LabelBounds;
 
-		public OptionsMenuCodeBlock Menu => Manager as OptionsMenuCodeBlock;
-
 		public OptionsMenuItemEntity(OptionsMenuCodeBlock menu, SpriteFont font, String label, Vector2 labelPosition, Vector2 valuePosition, Func<GameOptions, T> getter, Action<GameOptions, T> setter, T[] values, Func<T, String> textProvider = null, Func<T, Color> colorProvider = null)
 			: base(menu)
 			{
@@ -50,7 +57,7 @@ namespace Laser
 			Compute();
 			}
 
-		private void Compute()
+		internal override void Compute()
 			{
 			_Value = _Getter(Menu.Options);
 			_ValueIndex = Array.IndexOf(_Values, _Value);
@@ -87,7 +94,7 @@ namespace Laser
 				_ValueIndex = 0;
 
 			_Setter(Menu.Options, _Values[_ValueIndex]);
-			Compute();
+			Menu.OnOptionChanged();
 
 			Manager.AddEntity(new SoundEntity(Manager, _SelectSound));
 			}

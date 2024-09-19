@@ -38,7 +38,7 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/CursorCrosshair.png;CursorCrosshair.png
 
-#begin ../../Laser/Content/Extracted00.png
+#begin ../../Laser/Content/Graphics/TitleClassic.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -48,7 +48,19 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Extracted00.png;Extracted00.png
+/build:../../Laser/Content/Graphics/TitleClassic.png;TitleClassic.png
+
+#begin ../../Laser/Content/Graphics/TitleModern.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Graphics/TitleModern.png;TitleModern.png
 
 #begin ../../Laser/Content/Extracted02.png
 /importer:TextureImporter
