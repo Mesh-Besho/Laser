@@ -130,7 +130,7 @@ namespace Laser
 				SaveScreenshot();
 
 			if (Input.GetButton(Keys.F2).State == ButtonState.Pressing)
-				DebugVisible = !DebugVisible;
+				DebugMode = !DebugMode;
 
 #if ANDROID
 			if (_DebugActivateTimer > 0)
@@ -153,7 +153,7 @@ namespace Laser
 
 			else if (_DebugActivateStage == 2 && Input.GetButton(MouseButtons.Secondary).IsPressing)
 				{
-				DebugVisible = !DebugVisible;
+				DebugMode = !DebugMode;
 				_DebugActivateStage = 0;
 				}
 #endif

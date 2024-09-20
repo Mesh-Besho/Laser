@@ -187,38 +187,42 @@ namespace Laser
 				return false;
 				}
 
-#if DEBUG
-			else if (Game.Input.GetButton(Keys.D1).IsPressing)
-				_Player.GivePrimaryWeapon(new LaserWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Laser)));
-
-			else if (Game.Input.GetButton(Keys.D2).IsPressing)
-				_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
-
-			else if (Game.Input.GetButton(Keys.D3).IsPressing)
-				_Player.GiveSecondaryWeapon(new RocketWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Rocket, ammo: 1)));
-
-			else if (Game.Input.GetButton(Keys.X).IsPressing)
-				_Player.Die();
-
-			else if (Game.Input.GetButton(Keys.S).IsPressing)
+			else if (Game.DebugMode)
 				{
-				OnLevelFinished();
-				return false;
+				if (Game.Input.GetButton(Keys.D1).IsPressing)
+					_Player.GivePrimaryWeapon(new LaserWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Laser)));
+
+				else if (Game.Input.GetButton(Keys.D2).IsPressing)
+					_Player.GivePrimaryWeapon(new MachineGunWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.MachineGun)));
+
+				else if (Game.Input.GetButton(Keys.D3).IsPressing)
+					_Player.GiveSecondaryWeapon(new RocketWeaponEntity(this, new SessionWeapon(_Player.Player, WeaponType.Rocket, ammo: 1)));
+
+				else if (Game.Input.GetButton(Keys.I).IsPressing)
+					_Player.Player.Invincible = !_Player.Player.Invincible;
+
+				else if (Game.Input.GetButton(Keys.X).IsPressing)
+					_Player.Die();
+
+				else if (Game.Input.GetButton(Keys.S).IsPressing)
+					{
+					OnLevelFinished();
+					return false;
+					}
+
+				else if (Game.Input.GetButton(Keys.W).IsPressing)
+					{
+					Session.LevelNumber = 15;
+					OnLevelFinished();
+					return false;
+					}
+
+				else if (Game.Input.GetButton(Keys.Scroll).IsPressing)
+					_SuspendFile = !_SuspendFile;
+
+				else if (Game.Input.GetButton(Keys.D0).IsPressing)
+					_Player.Player.AdjustScore(5000);
 				}
-
-			else if (Game.Input.GetButton(Keys.W).IsPressing)
-				{
-				Session.LevelNumber = 15;
-				OnLevelFinished();
-				return false;
-				}
-
-			else if (Game.Input.GetButton(Keys.Scroll).IsPressing)
-				_SuspendFile = !_SuspendFile;
-
-			else if (Game.Input.GetButton(Keys.D0).IsPressing)
-				_Player.Player.AdjustScore(5000);
-#endif
 
 			return true;
 			}

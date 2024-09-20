@@ -14,6 +14,7 @@ namespace Laser
 
 		public Int32 Health { get; set; }
 		public Int32 HealthTarget { get; set; }
+		public Boolean Invincible { get; set; }
 
 		public Int64 Score { get; set; }
 		public ScoreboardEntryFlags ScoreFlags { get; set; }
@@ -42,6 +43,9 @@ namespace Laser
 		/// <returns>Player's health after any adjustment applied.</returns>
 		public Int32 ApplyHealthTarget(Int32 step)
 			{
+			if (Invincible)
+				return Health = Game.Options.MaxHealth;
+
 			if (Health < HealthTarget)
 				Health += Math.Min(step, HealthTarget - Health);
 
@@ -86,6 +90,7 @@ namespace Laser
 			{
 			Health = data.GetInt32("H");
 			HealthTarget = data.GetInt32("HT");
+			Invincible = data.GetBoolean("I");
 			Score = data.GetInt64("S");
 
 			if (data.TryGetSection("W1", out var primaryWeaponSection))
@@ -101,6 +106,7 @@ namespace Laser
 
 			Data.SetInt32("H", Health);
 			Data.SetInt32("HT", HealthTarget);
+			Data.SetBoolean("I", Invincible);
 			Data.SetInt64("S", Score);
 
 			if (PrimaryWeapon != null)
