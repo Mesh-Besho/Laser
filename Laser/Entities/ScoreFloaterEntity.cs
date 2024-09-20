@@ -37,7 +37,7 @@ namespace Laser.Entities
 			// Classic just starts at 32 and kept incrementing color index which causes some abrupt changes.
 			// Fix makes it loop around the second (brighter) 'rainbow strip' in the VGA palette instead.
 
-			var ColorIndex = Game.Options.IsStrictClassicMode ? Math.Max(FrameCount, 200) : FrameCount % 23;
+			var ColorIndex = Game.Options.IsStrictClassicMode ? Math.Min(FrameCount, 200) : FrameCount % 23;
 			var ColorOffset = Game.Options.IsStrictClassicMode ? 32 : 56;
 
 			spriteBatch.DrawString(_Font, _Text, Position, ColorHelper.GetVgaColor(ColorOffset + ColorIndex));
