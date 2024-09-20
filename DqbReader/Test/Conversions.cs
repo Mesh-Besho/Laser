@@ -62,5 +62,44 @@ namespace DqbReader
 			}
 
 		#endregion
+
+		#region Cursor
+
+		public static void SavePng(this PackCursorItem item, String outputFile)
+			{
+			var Value = new DqbCursor(item);
+			SavePng(Value, outputFile);
+			}
+
+		public static void SavePng(this DqbCursor cursor, String outputFile)
+			{
+			var Img = new Image<Rgba32>(16, 16);
+
+			Img.ProcessPixelRows(p =>
+				{
+				for (var y = 0; y < 16; y++)
+					{
+					var r = p.GetRowSpan(y);
+
+					for (var x = 0; x < 16; x++)
+						{
+						if (cursor.ScreenMask[x, y])
+							{
+							// ScreenMask == 1 and CursorMask == 1 is supposed to mean 'inverted', but no way to represent that in a PNG.
+							// Simply treat all screen-masked pixels as transparent.
+
+							r[x] = new Rgba32();
+							}
+
+						else
+							r[x] = cursor.CursorMask[x, y] ? new Rgba32(255, 255, 255) : new Rgba32(0, 0, 0);
+						}
+					}
+				});
+
+			Img.Save(outputFile, new SixLabors.ImageSharp.Formats.Png.PngEncoder());
+			}
+
+		#endregion
 		}
 	}

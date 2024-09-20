@@ -13,8 +13,11 @@ namespace DqbReader
 				foreach (var item in f.Contents)
 					Console.WriteLine($"{item.Type}, {item.Size}");
 
-				SavePalettes(f, Directory);
+				//SavePalettes(f, Directory);
 				//SaveImages(f, Directory);
+				//SaveCursors(f, Directory);
+				DqbCursor.Default.RenderConsole('*');
+				DqbCursor.Default.SavePng(Path.Combine(Directory, "DefaultCursor.png"));
 				}
 			}
 
@@ -43,6 +46,19 @@ namespace DqbReader
 					var OutputFile = Path.Combine(outDir, $"Image{FileIndex:00}-{pi:00}.png");
 					img.SavePng(OutputFile, Palettes[pi]);
 					}
+
+				FileIndex++;
+				}
+			}
+
+		private static void SaveCursors(PackFile f, String outDir)
+			{
+			var FileIndex = 0;
+
+			foreach (var cursor in f.Cursors)
+				{
+				var OutputFile = Path.Combine(outDir, $"Cursor{FileIndex:00}.png");
+				cursor.SavePng(OutputFile);
 
 				FileIndex++;
 				}

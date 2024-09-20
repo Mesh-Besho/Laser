@@ -6,5 +6,7 @@
 			: base(pack, offset, PackItemType.Cursor)
 			{
 			}
+
+		public DqbPalette GetValue() => new DqbCursor(this);
 		}
 	}
