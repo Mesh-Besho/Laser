@@ -7,7 +7,8 @@
 	"files": [
 		{
 			"name": "main",
-			"file": "{File}_Main.ogg"
+			"file": "{File}_Main.ogg",
+			"length": 162.6770748
 		}
 	],
 	"sections": [

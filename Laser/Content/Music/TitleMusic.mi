@@ -6,7 +6,8 @@
 	"files": [
 		{
 			"name": "main",
-			"file": "TitleMusic_Main.ogg"
+			"file": "{File}_Main.ogg",
+			"length": 87.272721
 		}
 	]
 }

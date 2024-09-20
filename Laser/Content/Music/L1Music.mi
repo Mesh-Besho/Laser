@@ -6,7 +6,8 @@
 	"files": [
 		{
 			"name": "main",
-			"file": "{File}_Main.ogg"
+			"file": "{File}_Main.ogg",
+			"length": 246.0473469
 		}
 	],
 	"sections": [
@@ -14,13 +15,13 @@
 			"name": "intro",
 			"file": "main",
 			"start": 0,
-			"end": 25.531
+			"end": 25.431
 		},
 		{
 			"name": "loop",
 			"file": "main",
-			"start": 23.531,
-			"end": 69 
+			"start": 25.431,
+			"end": 68.9 
 		}
 	],
 	"schedule": [

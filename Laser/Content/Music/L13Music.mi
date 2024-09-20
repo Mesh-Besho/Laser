@@ -6,7 +6,8 @@
 	"files": [
 		{
 			"name": "main",
-			"file": "{File}_Main.ogg"
+			"file": "{File}_Main.ogg",
+			"length": 75.0
 		}
 	]
 }

@@ -6,7 +6,8 @@
 	"files": [
 		{
 			"name": "main",
-			"file": "L0Music_Main.ogg"
+			"file": "{File}_Main.ogg",
+			"length": 43.6363718
 		}
 	],
 	"sections": [
@@ -14,7 +15,7 @@
 			"name": "all",
 			"file": "main",
 			"start": 0,
-			"end": 0
+			"end": 44
 		}
 	],
 	"schedule": [
