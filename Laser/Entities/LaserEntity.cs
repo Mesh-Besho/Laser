@@ -150,7 +150,7 @@ namespace Laser.Entities
 			// and the damage would have destroyed the laser, it has a 50% chance to survive with 1 hit point instead.
 			// Classic does not care about the current hit points.
 
-			if (weapon.Damage > 1 && (HitPoints > 1 || Level.IsClassic) && (HitPoints - weapon.Damage) <= 0 && LaserGame.Chaos.NextBoolean())
+			if (weapon.Damage > 1 && (HitPoints > 1 || Level.Game.Options.IsStrictClassicMode) && (HitPoints - weapon.Damage) <= 0 && LaserGame.Chaos.NextBoolean())
 				HitPoints = 1;
 
 			else

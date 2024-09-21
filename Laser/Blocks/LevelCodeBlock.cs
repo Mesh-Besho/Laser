@@ -104,6 +104,9 @@ namespace Laser
 
 		public override CodeBlockMouseMode MouseMode => _Paused ? CodeBlockMouseMode.SystemCursor : CodeBlockMouseMode.Captured;
 
+		/// <summary>
+		/// Whether the current level is a 'classic' level from the original game. Not the same as <see cref="GameOptions.IsStrictClassicMode"/>!
+		/// </summary>
 		// Currently all levels are classic
 		internal Boolean IsClassic => true;
 
