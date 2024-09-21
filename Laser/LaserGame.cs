@@ -12,7 +12,6 @@ using MeshBesho.MonoQB.Sound;
 using MeshBesho.MonoQB.Storage;
 using MeshBesho.MonoQB.Storage.Save;
 using MeshBesho.MonoQB.Input;
-using DqbReader.PackFiles;
 using Laser.Helpers;
 
 using ButtonState = MeshBesho.MonoQB.Input.ButtonState;
@@ -83,6 +82,11 @@ namespace Laser
 
 			var VgaPalette = ColorHelper.LoadDqbPalette(StorageManager.Assets.GetFile("Palette00.pal"));
 			ColorHelper.Initialize(VgaPalette);
+
+#if !ANDROID
+			var DefaultCursor = Content.Load<Texture2D>("CursorDefault");
+			SetMouseCursor(DefaultCursor, 0, 0);
+#endif
 			}
 
 		protected override CodeBlock[] GetInitialBlocks()

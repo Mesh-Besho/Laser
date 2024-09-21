@@ -1,4 +1,6 @@
-﻿namespace Laser
+﻿using MeshBesho.MonoQB.Blocks;
+
+namespace Laser
 	{
 	internal class LogoClassicCodeBlock : StarfieldBitmapCodeBlock
 		{
@@ -6,5 +8,7 @@
 			: base(game, "Extracted02")
 			{
 			}
+
+		public override CodeBlockMouseMode MouseMode => CodeBlockMouseMode.SystemHidden;
 		}
 	}

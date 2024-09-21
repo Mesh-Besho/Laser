@@ -38,6 +38,18 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/CursorCrosshair.png;CursorCrosshair.png
 
+#begin ../../Laser/Content/CursorDefault.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/CursorDefault.png;CursorDefault.png
+
 #begin ../../Laser/Content/Graphics/TitleClassic.png
 /importer:TextureImporter
 /processor:TextureProcessor

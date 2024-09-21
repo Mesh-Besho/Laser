@@ -1,4 +1,5 @@
 ﻿using System;
+using MeshBesho.MonoQB.Blocks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 
@@ -18,6 +19,8 @@ namespace Laser
 			FadeOutTime = TimeSpan.FromSeconds(0.5f);
 			HoldTime = TimeSpan.FromSeconds(1.5f);
 			}
+
+		public override CodeBlockMouseMode MouseMode => CodeBlockMouseMode.SystemHidden;
 
 		protected override void Update(GameTime gameTime)
 			{
