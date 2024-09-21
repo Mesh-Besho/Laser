@@ -68,6 +68,28 @@ namespace Laser.Levels
 				line = line.Substring(1);
 				}
 
+			// Also allow some changes depending on mobile or desktop.
+
+			else if (line.StartsWith("@Mobile:", StringComparison.OrdinalIgnoreCase))
+				{
+#if !ANDROID
+				return null;
+#else
+				// Strip the prefix and parse as normal
+				line = line.Substring("@Mobile:".Length);
+#endif
+				}
+
+			else if (line.StartsWith("@Desktop:", StringComparison.OrdinalIgnoreCase))
+				{
+#if ANDROID
+				return null;
+#else
+				// Strip the prefix and parse as normal
+				line = line.Substring("@Desktop:".Length);
+#endif
+				}
+
 			// Parse the line:
 
 			var Bits = line
