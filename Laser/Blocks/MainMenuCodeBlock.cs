@@ -109,11 +109,15 @@ namespace Laser
 
 		private void OnIdleTrigger()
 			{
+			var CurrentIdleTransition = Game.Options.IsStrictClassicMode
+				? null
+				: _IdleTransition;
+
 			if (!_IdleMode || Game.Options.IsStrictClassicMode)
-				ScheduleChild(new CreditsCodeBlock(Game), _IdleTransition, _IdleTransition);
+				ScheduleChild(new CreditsCodeBlock(Game), CurrentIdleTransition, CurrentIdleTransition);
 
 			else
-				ScheduleChild(new ScoreboardCodeBlock(Game, TimeSpan.FromSeconds(10)), _IdleTransition, _IdleTransition);
+				ScheduleChild(new ScoreboardCodeBlock(Game, TimeSpan.FromSeconds(10)), CurrentIdleTransition, CurrentIdleTransition);
 
 			_ElapsedSeconds = 0;
 			_IdleMode = !_IdleMode;
