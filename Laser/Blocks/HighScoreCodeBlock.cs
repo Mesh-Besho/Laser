@@ -15,7 +15,7 @@ namespace Laser
 
 		private TextEntity _EntryText;
 		private Session _Session;
-		
+
 		public HighScoreCodeBlock(LaserGame game, Session session)
 			: base(game)
 			{
@@ -49,6 +49,9 @@ namespace Laser
 				InputTask.ContinueWith(t => OnNameEntered(t.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
 				InputTask.ContinueWith(t => OnNameNotProvided(), TaskContinuationOptions.NotOnRanToCompletion);
 				}
+
+			if (Game.Input.GetButton(MeshBesho.MonoQB.Input.HardwareButton.Back).IsPressing)
+				OnNameNotProvided();
 
 			return;
 #endif
@@ -95,10 +98,17 @@ namespace Laser
 
 		private void OnNameEntered(String text)
 			{
+			// Null means user cancelled. Empty string is literal empty string.
+			if (text == null)
+				{
+				OnNameNotProvided();
+				return;
+				}
+
 			var SafeText = text.Trim().Replace("\n", "");
 			SafeText = SafeText.Substring(0, Math.Min(SafeText.Length, 20));
 
-			if (SafeText != text)
+			if (SafeText != text || SafeText.Length == 0)
 				{
 				ShowKb = true;
 				return;
