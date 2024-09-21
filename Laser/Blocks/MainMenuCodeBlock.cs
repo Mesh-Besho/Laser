@@ -104,7 +104,8 @@ namespace Laser
 
 		private void OnOptionsSaved()
 			{
-			_Background = Game.Content.Load<Texture2D>(Game.Options.IsStrictClassicMode ? "TitleClassic" : "TitleModern");
+			// Redirection for classic or modern is set in LaserGame constructor
+			_Background = Game.Content.Load<Texture2D>("Graphics/Title");
 			}
 
 		private void OnIdleTrigger()

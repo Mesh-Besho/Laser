@@ -22,8 +22,8 @@ namespace Laser
 		internal OptionsMenuCodeBlock(LaserGame game)
 			: base(game)
 			{
-			_BackgroundClassic = game.Content.Load<Texture2D>("TitleClassic");
-			_BackgroundModern = game.Content.Load<Texture2D>("TitleModern");
+			_BackgroundClassic = game.Content.Load<Texture2D>("Graphics/Title_Classic");
+			_BackgroundModern = game.Content.Load<Texture2D>("Graphics/Title_Modern");
 
 			var DifficultyItem = new OptionsMenuItemEntity<DifficultyLevel>(
 				this,

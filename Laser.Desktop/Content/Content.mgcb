@@ -50,7 +50,7 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/CursorDefault.png;CursorDefault.png
 
-#begin ../../Laser/Content/Graphics/TitleClassic.png
+#begin ../../Laser/Content/Graphics/Title_Classic.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -60,7 +60,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Graphics/TitleClassic.png;TitleClassic.png
+/build:../../Laser/Content/Graphics/Title_Classic.png;Graphics/Title_Classic.png
 
 #begin ../../Laser/Content/Graphics/TitleModern.png
 /importer:TextureImporter
@@ -72,7 +72,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Graphics/TitleModern.png;TitleModern.png
+/build:../../Laser/Content/Graphics/Title_Modern.png;Graphics/Title_Modern.png
 
 #begin ../../Laser/Content/Extracted02.png
 /importer:TextureImporter
@@ -170,18 +170,6 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/LaserBeamFast1.png;LaserBeamFast1.png
 
-#begin ../../Laser/Content/LaserBeamFast10.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/LaserBeamFast10.png;LaserBeamFast10.png
-
 #begin ../../Laser/Content/LaserBeamFast2.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -277,6 +265,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/LaserBeamFast9.png;LaserBeamFast9.png
+
+#begin ../../Laser/Content/LaserBeamFast10.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/LaserBeamFast10.png;LaserBeamFast10.png
 
 #begin ../../Laser/Content/LaserBeamSlow1.png
 /importer:TextureImporter
@@ -391,6 +391,366 @@
 
 #begin ../../Laser/Content/Levels/L1.lvl
 /copy:../../Laser/Content/Levels/L1.lvl;Levels/L1.lvl
+
+#begin ../../Laser/Content/Levels/L1Back_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L1Back_Classic.bmp;Levels/L1Back_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L1Back_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L1Back_Modern.bmp;Levels/L1Back_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L1Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L1Title_Classic.bmp;Levels/L1Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L1Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L1Title_Modern.bmp;Levels/L1Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L2.lvl
+/copy:../../Laser/Content/Levels/L2.lvl;Levels/L2.lvl
+
+#begin ../../Laser/Content/Levels/L2Back_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L2Back_Classic.bmp;Levels/L2Back_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L2Back_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L2Back_Modern.bmp;Levels/L2Back_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L2Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L2Title_Classic.bmp;Levels/L2Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L2Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L2Title_Modern.bmp;Levels/L2Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L3.lvl
+/copy:../../Laser/Content/Levels/L3.lvl;Levels/L3.lvl
+
+#begin ../../Laser/Content/Levels/L3Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L3Back.bmp;Levels/L3Back.bmp
+
+#begin ../../Laser/Content/Levels/L3Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L3Title_Classic.bmp;Levels/L3Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L3Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L3Title_Modern.bmp;Levels/L3Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L4.lvl
+/copy:../../Laser/Content/Levels/L4.lvl;Levels/L4.lvl
+
+#begin ../../Laser/Content/Levels/L4Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L4Back.bmp;Levels/L4Back.bmp
+
+#begin ../../Laser/Content/Levels/L4Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L4Title_Classic.bmp;Levels/L4Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L4Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L4Title_Modern.bmp;Levels/L4Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L5.lvl
+/copy:../../Laser/Content/Levels/L5.lvl;Levels/L5.lvl
+
+#begin ../../Laser/Content/Levels/L5Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L5Back.bmp;Levels/L5Back.bmp
+
+#begin ../../Laser/Content/Levels/L5Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L5Title_Classic.bmp;Levels/L5Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L5Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L5Title_Modern.bmp;Levels/L5Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L6.lvl
+/copy:../../Laser/Content/Levels/L6.lvl;Levels/L6.lvl
+
+#begin ../../Laser/Content/Levels/L6Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L6Back.bmp;Levels/L6Back.bmp
+
+#begin ../../Laser/Content/Levels/L6Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L6Title_Classic.bmp;Levels/L6Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L6Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L6Title_Modern.bmp;Levels/L6Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L7.lvl
+/copy:../../Laser/Content/Levels/L7.lvl;Levels/L7.lvl
+
+#begin ../../Laser/Content/Levels/L7Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L7Back.bmp;Levels/L7Back.bmp
+
+#begin ../../Laser/Content/Levels/L7Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L7Title_Classic.bmp;Levels/L7Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L7Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L7Title_Modern.bmp;Levels/L7Title_Modern.bmp
+
+#begin ../../Laser/Content/Levels/L8.lvl
+/copy:../../Laser/Content/Levels/L8.lvl;Levels/L8.lvl
+
+#begin ../../Laser/Content/Levels/L8Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L8Back.bmp;Levels/L8Back.bmp
+
+#begin ../../Laser/Content/Levels/L8Title.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L8Title.bmp;Levels/L8Title.bmp
+
+#begin ../../Laser/Content/Levels/L9.lvl
+/copy:../../Laser/Content/Levels/L9.lvl;Levels/L9.lvl
+
+#begin ../../Laser/Content/Levels/L9Back.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L9Back.bmp;Levels/L9Back.bmp
+
+#begin ../../Laser/Content/Levels/L9Title_Classic.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L9Title_Classic.bmp;Levels/L9Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L9Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L9Title_Modern.bmp;Levels/L9Title_Modern.bmp
 
 #begin ../../Laser/Content/Levels/L10.lvl
 /copy:../../Laser/Content/Levels/L10.lvl;Levels/L10.lvl
@@ -515,7 +875,7 @@
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L14Back.bmp;Levels/L14Back.bmp
 
-#begin ../../Laser/Content/Levels/L14Title.bmp
+#begin ../../Laser/Content/Levels/L14Title_Classic.bmp
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -525,7 +885,19 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L14Title.bmp;Levels/L14Title.bmp
+/build:../../Laser/Content/Levels/L14Title_Classic.bmp;Levels/L14Title_Classic.bmp
+
+#begin ../../Laser/Content/Levels/L14Title_Modern.bmp
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../../Laser/Content/Levels/L14Title_Modern.bmp;Levels/L14Title_Modern.bmp
 
 #begin ../../Laser/Content/Levels/L15.lvl
 /copy:../../Laser/Content/Levels/L15.lvl;Levels/L15.lvl
@@ -553,246 +925,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:../../Laser/Content/Levels/L15Title.bmp;Levels/L15Title.bmp
-
-#begin ../../Laser/Content/Levels/L1Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L1Back.bmp;Levels/L1Back.bmp
-
-#begin ../../Laser/Content/Levels/L1Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L1Title.bmp;Levels/L1Title.bmp
-
-#begin ../../Laser/Content/Levels/L2.lvl
-/copy:../../Laser/Content/Levels/L2.lvl;Levels/L2.lvl
-
-#begin ../../Laser/Content/Levels/L2Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L2Back.bmp;Levels/L2Back.bmp
-
-#begin ../../Laser/Content/Levels/L2Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L2Title.bmp;Levels/L2Title.bmp
-
-#begin ../../Laser/Content/Levels/L3.lvl
-/copy:../../Laser/Content/Levels/L3.lvl;Levels/L3.lvl
-
-#begin ../../Laser/Content/Levels/L3Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L3Back.bmp;Levels/L3Back.bmp
-
-#begin ../../Laser/Content/Levels/L3Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L3Title.bmp;Levels/L3Title.bmp
-
-#begin ../../Laser/Content/Levels/L4.lvl
-/copy:../../Laser/Content/Levels/L4.lvl;Levels/L4.lvl
-
-#begin ../../Laser/Content/Levels/L4Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L4Back.bmp;Levels/L4Back.bmp
-
-#begin ../../Laser/Content/Levels/L4Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L4Title.bmp;Levels/L4Title.bmp
-
-#begin ../../Laser/Content/Levels/L5.lvl
-/copy:../../Laser/Content/Levels/L5.lvl;Levels/L5.lvl
-
-#begin ../../Laser/Content/Levels/L5Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L5Back.bmp;Levels/L5Back.bmp
-
-#begin ../../Laser/Content/Levels/L5Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L5Title.bmp;Levels/L5Title.bmp
-
-#begin ../../Laser/Content/Levels/L6.lvl
-/copy:../../Laser/Content/Levels/L6.lvl;Levels/L6.lvl
-
-#begin ../../Laser/Content/Levels/L6Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L6Back.bmp;Levels/L6Back.bmp
-
-#begin ../../Laser/Content/Levels/L6Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L6Title.bmp;Levels/L6Title.bmp
-
-#begin ../../Laser/Content/Levels/L7.lvl
-/copy:../../Laser/Content/Levels/L7.lvl;Levels/L7.lvl
-
-#begin ../../Laser/Content/Levels/L7Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L7Back.bmp;Levels/L7Back.bmp
-
-#begin ../../Laser/Content/Levels/L7Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L7Title.bmp;Levels/L7Title.bmp
-
-#begin ../../Laser/Content/Levels/L8.lvl
-/copy:../../Laser/Content/Levels/L8.lvl;Levels/L8.lvl
-
-#begin ../../Laser/Content/Levels/L8Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L8Back.bmp;Levels/L8Back.bmp
-
-#begin ../../Laser/Content/Levels/L8Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L8Title.bmp;Levels/L8Title.bmp
-
-#begin ../../Laser/Content/Levels/L9.lvl
-/copy:../../Laser/Content/Levels/L9.lvl;Levels/L9.lvl
-
-#begin ../../Laser/Content/Levels/L9Back.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L9Back.bmp;Levels/L9Back.bmp
-
-#begin ../../Laser/Content/Levels/L9Title.bmp
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:../../Laser/Content/Levels/L9Title.bmp;Levels/L9Title.bmp
 
 #begin ../../Laser/Content/MainMenu.png
 /importer:TextureImporter

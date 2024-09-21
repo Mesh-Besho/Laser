@@ -45,8 +45,23 @@ namespace Laser
 			{
 			Content.RootDirectory = "Content";
 
+			Content.AddDynamicForClassic("Graphics/Title");
+			Content.AddDynamicForClassic("Levels/L1Back");
+			Content.AddDynamicForClassic("Levels/L2Back");
+			Content.AddDynamicForClassic("Levels/L1Title");
+			Content.AddDynamicForClassic("Levels/L2Title");
+			Content.AddDynamicForClassic("Levels/L3Title");
+			Content.AddDynamicForClassic("Levels/L4Title");
+			Content.AddDynamicForClassic("Levels/L5Title");
+			Content.AddDynamicForClassic("Levels/L6Title");
+			Content.AddDynamicForClassic("Levels/L7Title");
+			Content.AddDynamicForClassic("Levels/L9Title");
+			Content.AddDynamicForClassic("Levels/L14Title");
+
 			Options = new GameOptions(this);
 			Scoreboard = new Scoreboard(this);
+
+			Options.Saved += Content.ReloadDynamic;
 
 			DesiredFps = 30d;
 			}
