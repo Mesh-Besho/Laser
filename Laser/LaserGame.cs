@@ -172,7 +172,10 @@ namespace Laser
 		private void MusicManager_PlaybackStarted(MusicSong song)
 			{
 			if (Options.SoundShowMusicCredits)
+				{
+				Overlay.DestroyEntities<MusicCreditEntity>();
 				Overlay.AddEntity(new MusicCreditEntity(Overlay, this, song));
+				}
 			}
 
 		protected override void NotifyExiting()
