@@ -204,6 +204,12 @@ namespace Laser
 				else if (Game.Input.GetButton(Keys.I).IsPressing)
 					_Player.Player.Invincible = !_Player.Player.Invincible;
 
+				else if (Game.Input.GetButton(Keys.H).IsPressing)
+					{
+					_Player.Player.HealthTarget = Game.Options.MaxHealth;
+					_Player.Player.Health = Game.Options.MaxHealth;
+					}
+
 				else if (Game.Input.GetButton(Keys.X).IsPressing)
 					_Player.Die();
 
